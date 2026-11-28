@@ -18,7 +18,7 @@ export class Matches{
  send(id:string,data:unknown){const ws=this.clients.get(id);if(ws?.readyState===1&&ws.bufferedAmount<1_000_000)ws.send(JSON.stringify(data));}
  online(id:string){return this.clients.has(id);}
  active(id:string){return [...this.rooms.values()].find(r=>r.ids.includes(id));}
- attach(id:string,ws:WebSocket){this.clients.get(id)?.close(4001,'Signed in elsewhere');this.clients.set(id,ws);const room=this.active(id);if(room){room.absent.delete(id);this.send(id,{type:'match',id:room.id,seat:room.ids.indexOf(id),config:room.engine.config,snapshot:room.engine.snapshot()});}}
+ attach(id:string,ws:WebSocket){this.clients.get(id)?.close(4001,'Signed in elsewhere');this.clients.set(id,ws);const room=this.active(id);if(room){room.absent.delete(id);room.inputs.delete(id);this.send(id,{type:'match',id:room.id,seat:room.ids.indexOf(id),config:room.engine.config,snapshot:room.engine.snapshot()});}}
  detach(id:string,ws:WebSocket){if(this.clients.get(id)!==ws)return;this.clients.delete(id);this.queue.delete(id);const room=this.active(id);if(room)room.absent.set(id,Date.now());}
  requireArena(arena:unknown):ArenaId{if(!ARENAS.some(a=>a.id===arena))throw Error('Choose an arena.');return arena as ArenaId;}
  async command(id:string,data:Record<string,unknown>){
