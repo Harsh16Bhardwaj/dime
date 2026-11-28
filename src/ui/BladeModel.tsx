@@ -38,11 +38,11 @@ export function createComponentModel(id:string,slot:Slot) {
   for(let i=0;i<(f==='gyro'?12:8);i++){const a=i*Math.PI*2/(f==='gyro'?12:8),o=mesh(plate([[-r*.09,-r*.07],[r*.09,-r*.07],[r*.055,r*.08],[-r*.055,r*.08]],.0004,.00015),i%2?paint:black,root,h*.47);o.position.x=Math.sin(a)*r*.83;o.position.z=Math.cos(a)*r*.83;o.rotation.y=a+.25;}
  } else if(slot==='ring') {
   cyl(root,r*.81,h*.66,black,-h*.12,r*.9);torus(root,r*.69,.0011,edge,h*.28);
-  const count=f==='razor'||f==='hammer'?3:f==='vector'?4:f==='needle'?5:6;
+  const count=f==='titan'?8:f==='aurora'?12:f==='wraith'?5:f==='comet'?4:f==='razor'||f==='hammer'?3:f==='vector'?4:f==='needle'?5:6;
   for(let i=0;i<count;i++) {
    const a=i*Math.PI*2/count,segment=new Group();segment.rotation.y=a;root.add(segment);
    const inner=r*(f==='vector'?.40:.48),outer=r*.96,width=r*(count===3?.42:count===4?.40:.25);
-   const pts=f==='razor'?[[-width,inner],[width*.2,inner],[width*1.35,outer*.9],[width*.7,outer],[-width*.8,outer*.83]]:
+   const pts=f==='wraith'||f==='comet'||f==='razor'?[[-width,inner],[width*.2,inner],[width*1.35,outer*.9],[width*.7,outer],[-width*.8,outer*.83]]:
     [[-width*.65,inner],[width*.8,inner],[width,outer*.86],[width*.54,outer],[-width*.65,outer],[-width,outer*.81]];
    const shoulder=mesh(plate(pts,h*.55,.001),paint,segment,-h*.3);shoulder.rotation.x=f==='razor'?.04:-.045;
    // Brushed contact face and the ivory shoulder define the reference's layered armour.

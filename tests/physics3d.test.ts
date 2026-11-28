@@ -21,6 +21,6 @@ describe('3D contact and power foundation',()=>{
   const s=createPower(familyBuild('razor'));for(let tick=1;tick<=1200;tick++)powerStep(s,tick/60,1/60,true,true);expect(s.reserve).toBe(s.family.coreJ); // An early held key cannot auto-fire when ready.
   powerStep(s,21,1/60,false,true);expect(powerStep(s,21.02,1/60,true,true).started).toBe(true);for(let t=22;t<40;t+=1/60)powerStep(s,t,1/60,true,true);expect(s.reserve).toBeCloseTo(2.1);
   addHeat(s,100);expect(activatePower(s,50,true)).toBe(false);
-  const v=createPower(familyBuild('vector'));expect(activatePower(v,6,true)).toBe(true);expect(v.reserve).toBeCloseTo(3.8);counterContact(v,6.2,'tip',2,true);expect(v.phase).toBe('armed');powerStep(v,7,1/60,false,true);expect(v.phase).toBe('idle');expect(v.reserve).toBeCloseTo(3.8);
+  const v=createPower(familyBuild('vector'));expect(activatePower(v,6,true)).toBe(true);expect(v.reserve).toBeCloseTo(3.8);counterContact(v,6.2,'tip',2,true);expect(v.phase).toBe('armed');powerStep(v,7.9,1/60,false,true);expect(v.phase).toBe('idle');expect(v.reserve).toBeCloseTo(3.8);
  });
 });

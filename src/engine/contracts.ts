@@ -18,6 +18,9 @@ export interface EnergyLedger {
   remainingJ: number;
 }
 export interface BladeState {
+  inputSeq?: number;
+  powerStatus?: string;
+  powerCooldownSeconds?: number;
   forfeited?: boolean;
   discAbility?: string;
   discActive?: boolean;

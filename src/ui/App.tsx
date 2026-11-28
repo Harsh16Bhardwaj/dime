@@ -1,3 +1,4 @@
+import { Tutorial } from "./Tutorial";
 import { uiSound } from "./feedback";
 import { useAccount } from "../services/useAccount";
 import { useOnline } from "../services/useOnline";
@@ -60,6 +61,13 @@ const labels = {
 };
 
 export function App() {
+  const [tutorial, setTutorial] = useState(
+    () => localStorage.getItem("dime-tutorial-v2") !== "done",
+  );
+  const finishTutorial = () => {
+    localStorage.setItem("dime-tutorial-v2", "done");
+    setTutorial(false);
+  };
   useEffect(installModalKeyboard, []);
   useEffect(() => {
     const tap = (e: MouseEvent) => {
@@ -119,8 +127,12 @@ export function App() {
   const [muted, setMuted] = useState(
     () => localStorage.getItem("spinforge-muted") === "true",
   );
-  const [quality, setQuality] = useState<"auto" | "low">(()=>localStorage.getItem("dime-quality")==="low"?"low":"auto"),
-    [reducedMotion, setReducedMotion] = useState(()=>localStorage.getItem("dime-reduced-motion")==="true"),
+  const [quality, setQuality] = useState<"auto" | "low">(() =>
+      localStorage.getItem("dime-quality") === "low" ? "low" : "auto",
+    ),
+    [reducedMotion, setReducedMotion] = useState(
+      () => localStorage.getItem("dime-reduced-motion") === "true",
+    ),
     [hover, setHover] = useState(false);
   const [build, setBuild] = useState<BladeBuild>(structuredClone(STARTER)),
     [saved, setSaved] = useState<BladeBuild>(structuredClone(STARTER));
@@ -412,6 +424,17 @@ export function App() {
       className={`game-shell route-${route} ${reducedMotion ? "reduced-motion" : ""} ${playing || online?.session ? "match-open" : online?.lobby ? "room-open" : ""}`}
     >
       {auth.loading && <div className="game-loading account-loading">DIME</div>}
+      {tutorial && !auth.loading && (
+        <Tutorial
+          build={saved}
+          onClose={finishTutorial}
+          onPractice={() => {
+            finishTutorial();
+            location.hash = "arena";
+            start("practice", 2);
+          }}
+        />
+      )}
       <header className="game-top">
         <a href="#home" className="game-logo">
           D<span>I</span>ME<i>◆</i>
@@ -420,6 +443,12 @@ export function App() {
           {route === "home" ? "" : labels[route]}
         </div>
         <div className="game-top-actions">
+          <button
+            disabled={active || !!online?.session}
+            onClick={() => setTutorial(true)}
+          >
+            HELP
+          </button>
           {auth.profile && (
             <button
               disabled={active}
@@ -1024,9 +1053,10 @@ export function App() {
                   Graphics
                   <select
                     value={quality}
-                    onChange={(e) =>
-                      {setQuality(e.target.value as "auto" | "low");localStorage.setItem("dime-quality",e.target.value);}
-                    }
+                    onChange={(e) => {
+                      setQuality(e.target.value as "auto" | "low");
+                      localStorage.setItem("dime-quality", e.target.value);
+                    }}
                   >
                     <option value="auto">Auto</option>
                     <option value="low">Low</option>
@@ -1037,7 +1067,13 @@ export function App() {
                   <input
                     type="checkbox"
                     checked={reducedMotion}
-                    onChange={(e) => {setReducedMotion(e.target.checked);localStorage.setItem("dime-reduced-motion",String(e.target.checked));}}
+                    onChange={(e) => {
+                      setReducedMotion(e.target.checked);
+                      localStorage.setItem(
+                        "dime-reduced-motion",
+                        String(e.target.checked),
+                      );
+                    }}
                   />
                 </label>
               </div>

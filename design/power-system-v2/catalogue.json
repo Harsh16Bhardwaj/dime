@@ -1,0 +1,2441 @@
+{
+  "version": "power-design-2.0.0",
+  "status": "Runtime roster: eight original families plus four new balanced-budget families; human balance testing pending",
+  "approvedArt": {
+    "path": "docs/art/proportion-study-v2.png",
+    "sha256": "a9c408c2abc1c07979d93688de789681be6426722df41277e8120b0a78c24c48",
+    "instruction": "Preserve these eight silhouettes, proportions, colors and visible design details for next-sprint models. Resolve unseen mounts/undersides without redesigning the approved exterior."
+  },
+  "stats": [
+    "attack",
+    "defense",
+    "stamina",
+    "endurance",
+    "stability",
+    "aerodynamics",
+    "grip"
+  ],
+  "slots": [
+    "core",
+    "ring",
+    "disc",
+    "hub",
+    "tip"
+  ],
+  "weightsMilli": {
+    "core": [
+      50,
+      50,
+      350,
+      100,
+      100,
+      50,
+      50
+    ],
+    "ring": [
+      600,
+      500,
+      50,
+      150,
+      50,
+      400,
+      50
+    ],
+    "disc": [
+      200,
+      200,
+      200,
+      150,
+      200,
+      300,
+      100
+    ],
+    "hub": [
+      100,
+      200,
+      100,
+      550,
+      350,
+      100,
+      100
+    ],
+    "tip": [
+      50,
+      50,
+      300,
+      50,
+      300,
+      150,
+      700
+    ]
+  },
+  "eligible": {
+    "core": [
+      "stamina",
+      "endurance",
+      "stability"
+    ],
+    "ring": [
+      "attack",
+      "defense",
+      "endurance",
+      "aerodynamics"
+    ],
+    "disc": [
+      "defense",
+      "stamina",
+      "stability"
+    ],
+    "hub": [
+      "endurance",
+      "stability",
+      "defense"
+    ],
+    "tip": [
+      "grip",
+      "stamina",
+      "stability"
+    ]
+  },
+  "baseBudgetMilli": 444000,
+  "normalBudgetMilli": 420000,
+  "levelGrowthMilli": [
+    0,
+    1800,
+    3400,
+    4800,
+    6000,
+    7000,
+    7900,
+    8700,
+    9400,
+    10000
+  ],
+  "upgradeCosts": [
+    30,
+    45,
+    65,
+    90,
+    120,
+    160,
+    210,
+    270,
+    340
+  ],
+  "masteryCosts": [
+    120,
+    240,
+    420,
+    680
+  ],
+  "masteryPowerBonus": [
+    0,
+    5,
+    10,
+    15,
+    20
+  ],
+  "forges": [
+    {
+      "level": 1,
+      "xp": 0,
+      "statCap": 2,
+      "masteryCap": 1
+    },
+    {
+      "level": 2,
+      "xp": 400,
+      "statCap": 4,
+      "masteryCap": 2
+    },
+    {
+      "level": 3,
+      "xp": 1400,
+      "statCap": 6,
+      "masteryCap": 3
+    },
+    {
+      "level": 4,
+      "xp": 3600,
+      "statCap": 8,
+      "masteryCap": 4
+    },
+    {
+      "level": 5,
+      "xp": 8000,
+      "statCap": 10,
+      "masteryCap": 5
+    }
+  ],
+  "rewards": {
+    "participationCredits": 60,
+    "victoryBonusCredits": 30,
+    "firstThreeDailyBonusCredits": 30,
+    "participationXp": 20,
+    "victoryBonusXp": 10,
+    "practiceCredits": 0,
+    "replayCredits": 0
+  },
+  "starter": {
+    "creditsOnce": 300,
+    "chooseOneFreeCompleteFamily": [
+      "razor",
+      "gyro",
+      "viper"
+    ]
+  },
+  "initialReadyMs": 6000,
+  "strain": {
+    "activationMaximumExclusive": 85,
+    "lockAt": 100,
+    "releaseAt": 60,
+    "coolingPerSecond": 3
+  },
+  "families": [
+    {
+      "id": "bulwark",
+      "name": "BULWARK",
+      "role": "Elite defence",
+      "elite": true,
+      "forge": 3,
+      "price": 1.4,
+      "size": [
+        78,
+        28
+      ],
+      "coreJ": 4.8,
+      "power": {
+        "name": "Brace Lock",
+        "kind": "guard_brace",
+        "costJ": 1.6,
+        "durationMs": 1400,
+        "cooldownMs": 10000,
+        "strain": 28,
+        "parameter": "guardIntegrityReduction",
+        "values": [
+          0.2,
+          0.21,
+          0.22,
+          0.23,
+          0.24
+        ],
+        "mechanicalEfficiency": 0,
+        "workSplit": {
+          "axial": 0,
+          "groundDrive": 0,
+          "groundTilt": 0
+        },
+        "grounded": false,
+        "commitPenalty": 0.4,
+        "costMicroJ": 1600000
+      },
+      "counters": [
+        "gyro",
+        "razor"
+      ],
+      "weakness": "Slow pressure and wide-rim scrape; unshielded hub/driver remain exposed.",
+      "stats": {
+        "attack": 44,
+        "defense": 84,
+        "stamina": 66,
+        "endurance": 74,
+        "stability": 82,
+        "aerodynamics": 44,
+        "grip": 50
+      },
+      "budget": 444,
+      "capacityMicroJ": 4800000
+    },
+    {
+      "id": "monolith",
+      "name": "MONOLITH",
+      "role": "Structural endurance",
+      "elite": false,
+      "forge": 2,
+      "price": 1.1,
+      "size": [
+        68,
+        45
+      ],
+      "coreJ": 5.4,
+      "power": {
+        "name": "Lockdown",
+        "kind": "lock_brace",
+        "costJ": 1.8,
+        "durationMs": 1600,
+        "cooldownMs": 11000,
+        "strain": 30,
+        "parameter": "lockIntegrityReduction",
+        "values": [
+          0.24,
+          0.25,
+          0.26,
+          0.27,
+          0.28
+        ],
+        "mechanicalEfficiency": 0,
+        "workSplit": {
+          "axial": 0,
+          "groundDrive": 0,
+          "groundTilt": 0
+        },
+        "grounded": false,
+        "commitPenalty": 0.25,
+        "costMicroJ": 1800000
+      },
+      "counters": [
+        "razor",
+        "hammer"
+      ],
+      "weakness": "Tall leverage, slow turns and ordinary spin economy.",
+      "stats": {
+        "attack": 55,
+        "defense": 70,
+        "stamina": 48,
+        "endurance": 86,
+        "stability": 72,
+        "aerodynamics": 42,
+        "grip": 47
+      },
+      "budget": 420,
+      "capacityMicroJ": 5400000
+    },
+    {
+      "id": "gyro",
+      "name": "GYRO",
+      "role": "Long-spin specialist",
+      "elite": false,
+      "forge": 1,
+      "price": 1.05,
+      "size": [
+        84,
+        32
+      ],
+      "coreJ": 4.5,
+      "power": {
+        "name": "Cruise",
+        "kind": "spin_feed",
+        "costJ": 1.5,
+        "durationMs": 2000,
+        "cooldownMs": 9000,
+        "strain": 18,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.78,
+          0.8,
+          0.82,
+          0.84,
+          0.86
+        ],
+        "workSplit": {
+          "axial": 1,
+          "groundDrive": 0,
+          "groundTilt": 0
+        },
+        "grounded": true,
+        "commitPenalty": 0.3,
+        "costMicroJ": 1500000
+      },
+      "counters": [
+        "razor",
+        "viper"
+      ],
+      "weakness": "Exposed oversize lower disc, poor pursuit grip and weak strikes.",
+      "stats": {
+        "attack": 38,
+        "defense": 54,
+        "stamina": 86,
+        "endurance": 60,
+        "stability": 78,
+        "aerodynamics": 68,
+        "grip": 36
+      },
+      "budget": 420,
+      "capacityMicroJ": 4500000
+    },
+    {
+      "id": "needle",
+      "name": "NEEDLE",
+      "role": "Evasive precision",
+      "elite": false,
+      "forge": 2,
+      "price": 1,
+      "size": [
+        52,
+        46
+      ],
+      "coreJ": 3.9,
+      "power": {
+        "name": "Recenter",
+        "kind": "ground_recenter",
+        "costJ": 1.3,
+        "durationMs": 1200,
+        "cooldownMs": 8000,
+        "strain": 20,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.62,
+          0.64,
+          0.66,
+          0.68,
+          0.7
+        ],
+        "workSplit": {
+          "axial": 0.2,
+          "groundDrive": 0,
+          "groundTilt": 0.8
+        },
+        "grounded": true,
+        "commitPenalty": 0.2,
+        "costMicroJ": 1300000
+      },
+      "counters": [
+        "hammer",
+        "viper",
+        "monolith"
+      ],
+      "weakness": "High axle leverage and low protection; cannot recenter airborne.",
+      "stats": {
+        "attack": 46,
+        "defense": 40,
+        "stamina": 72,
+        "endurance": 62,
+        "stability": 52,
+        "aerodynamics": 86,
+        "grip": 62
+      },
+      "budget": 420,
+      "capacityMicroJ": 3900000
+    },
+    {
+      "id": "razor",
+      "name": "RAZOR",
+      "role": "Committed attack",
+      "elite": false,
+      "forge": 1,
+      "price": 1,
+      "size": [
+        70,
+        27
+      ],
+      "coreJ": 4.2,
+      "power": {
+        "name": "Strike Drive",
+        "kind": "spin_burst",
+        "costJ": 2.1,
+        "durationMs": 450,
+        "cooldownMs": 7000,
+        "strain": 34,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.7,
+          0.72,
+          0.74,
+          0.76,
+          0.78
+        ],
+        "workSplit": {
+          "axial": 1,
+          "groundDrive": 0,
+          "groundTilt": 0
+        },
+        "grounded": true,
+        "commitPenalty": 0.3,
+        "costMicroJ": 2100000
+      },
+      "counters": [
+        "vector",
+        "needle"
+      ],
+      "weakness": "Recoil and low skirt scraping; a mistimed burst consumes half the reserve.",
+      "stats": {
+        "attack": 84,
+        "defense": 42,
+        "stamina": 48,
+        "endurance": 56,
+        "stability": 50,
+        "aerodynamics": 66,
+        "grip": 74
+      },
+      "budget": 420,
+      "capacityMicroJ": 4200000
+    },
+    {
+      "id": "hammer",
+      "name": "HAMMER",
+      "role": "Heavy impact",
+      "elite": false,
+      "forge": 3,
+      "price": 1.15,
+      "size": [
+        72,
+        42
+      ],
+      "coreJ": 5.2,
+      "power": {
+        "name": "Ram Drive",
+        "kind": "ground_ram",
+        "costJ": 2.6,
+        "durationMs": 650,
+        "cooldownMs": 10000,
+        "strain": 40,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.58,
+          0.6,
+          0.62,
+          0.64,
+          0.66
+        ],
+        "workSplit": {
+          "axial": 0.3,
+          "groundDrive": 0.7,
+          "groundTilt": 0
+        },
+        "grounded": true,
+        "commitPenalty": 0.65,
+        "costMicroJ": 2600000
+      },
+      "counters": [
+        "bulwark",
+        "vector"
+      ],
+      "weakness": "Strong commitment, slow recovery and a costly miss; no airborne dash.",
+      "stats": {
+        "attack": 86,
+        "defense": 62,
+        "stamina": 38,
+        "endurance": 76,
+        "stability": 60,
+        "aerodynamics": 34,
+        "grip": 64
+      },
+      "budget": 420,
+      "capacityMicroJ": 5200000
+    },
+    {
+      "id": "viper",
+      "name": "VIPER",
+      "role": "Mobile pursuit",
+      "elite": false,
+      "forge": 1,
+      "price": 1.05,
+      "size": [
+        56,
+        25
+      ],
+      "coreJ": 4.8,
+      "power": {
+        "name": "Grip Sprint",
+        "kind": "ground_sprint",
+        "costJ": 1.6,
+        "durationMs": 1000,
+        "cooldownMs": 8000,
+        "strain": 26,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.65,
+          0.67,
+          0.69,
+          0.71,
+          0.73
+        ],
+        "workSplit": {
+          "axial": 0.25,
+          "groundDrive": 0.75,
+          "groundTilt": 0
+        },
+        "grounded": true,
+        "commitPenalty": 0,
+        "gripMuBonus": 0.15,
+        "gripMuCap": 1.02,
+        "costMicroJ": 1600000
+      },
+      "counters": [
+        "bulwark",
+        "monolith"
+      ],
+      "weakness": "Exposed grippy base, low structural tolerance and expensive sustained pursuit.",
+      "stats": {
+        "attack": 72,
+        "defense": 40,
+        "stamina": 48,
+        "endurance": 46,
+        "stability": 58,
+        "aerodynamics": 72,
+        "grip": 84
+      },
+      "budget": 420,
+      "capacityMicroJ": 4800000
+    },
+    {
+      "id": "vector",
+      "name": "VECTOR",
+      "role": "Elite counterplay",
+      "elite": true,
+      "forge": 4,
+      "price": 1.6,
+      "size": [
+        68,
+        36
+      ],
+      "coreJ": 4.4,
+      "power": {
+        "name": "Counterdrive",
+        "kind": "contact_counter",
+        "costJ": 2.2,
+        "armingJ": 0.6,
+        "windowMs": 1800,
+        "durationMs": 450,
+        "cooldownMs": 10000,
+        "strain": 34,
+        "armingStrain": 12,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.72,
+          0.74,
+          0.76,
+          0.78,
+          0.8
+        ],
+        "workSplit": {
+          "axial": 0.6,
+          "groundDrive": 0,
+          "groundTilt": 0.4
+        },
+        "grounded": true,
+        "commitPenalty": 0.2,
+        "eligibleContactSlots": [
+          "ring",
+          "disc"
+        ],
+        "minimumClosingSpeedMps": 0.25,
+        "costMicroJ": 2200000
+      },
+      "counters": [
+        "gyro",
+        "needle"
+      ],
+      "weakness": "A missed counter costs energy and a full cooldown; hub/driver hits cannot trigger it.",
+      "stats": {
+        "attack": 72,
+        "defense": 72,
+        "stamina": 58,
+        "endurance": 64,
+        "stability": 78,
+        "aerodynamics": 52,
+        "grip": 48
+      },
+      "budget": 444,
+      "capacityMicroJ": 4400000
+    },
+    {
+      "id": "aurora",
+      "name": "AURORA",
+      "role": "Cooling endurance",
+      "elite": false,
+      "forge": 2,
+      "price": 1.6,
+      "size": [
+        80,
+        30
+      ],
+      "coreJ": 4.8,
+      "power": {
+        "name": "Cold Start",
+        "kind": "spin_feed",
+        "costJ": 1.6,
+        "durationMs": 1600,
+        "cooldownMs": 9000,
+        "strain": 16,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.78,
+          0.8,
+          0.82,
+          0.84,
+          0.86
+        ],
+        "workSplit": {
+          "axial": 1,
+          "groundDrive": 0,
+          "groundTilt": 0
+        },
+        "grounded": true,
+        "commitPenalty": 0.3,
+        "costMicroJ": 1600000
+      },
+      "counters": [],
+      "weakness": "Low burst damage; the wide cooling disc is exposed.",
+      "stats": {
+        "attack": 42,
+        "defense": 54,
+        "stamina": 78,
+        "endurance": 66,
+        "stability": 76,
+        "aerodynamics": 58,
+        "grip": 46
+      },
+      "budget": 420,
+      "capacityMicroJ": 4800000
+    },
+    {
+      "id": "titan",
+      "name": "TITAN",
+      "role": "Heavy guard",
+      "elite": false,
+      "forge": 2,
+      "price": 2,
+      "size": [
+        82,
+        32
+      ],
+      "coreJ": 5.4,
+      "power": {
+        "name": "Iron Guard",
+        "kind": "guard_brace",
+        "costJ": 1.8,
+        "durationMs": 1600,
+        "cooldownMs": 10000,
+        "strain": 30,
+        "parameter": "guardIntegrityReduction",
+        "values": [
+          0.2,
+          0.21,
+          0.22,
+          0.23,
+          0.24
+        ],
+        "mechanicalEfficiency": 0,
+        "workSplit": {
+          "axial": 0,
+          "groundDrive": 0,
+          "groundTilt": 0
+        },
+        "grounded": false,
+        "commitPenalty": 0.4,
+        "costMicroJ": 1800000
+      },
+      "counters": [],
+      "weakness": "Heavy steering and low endurance in long chases.",
+      "stats": {
+        "attack": 64,
+        "defense": 80,
+        "stamina": 44,
+        "endurance": 78,
+        "stability": 74,
+        "aerodynamics": 36,
+        "grip": 44
+      },
+      "budget": 420,
+      "capacityMicroJ": 5400000
+    },
+    {
+      "id": "wraith",
+      "name": "WRAITH",
+      "role": "Agile escape",
+      "elite": false,
+      "forge": 2,
+      "price": 1.5,
+      "size": [
+        58,
+        38
+      ],
+      "coreJ": 3.6,
+      "power": {
+        "name": "Rebound",
+        "kind": "ground_recenter",
+        "costJ": 1.2,
+        "durationMs": 1000,
+        "cooldownMs": 8000,
+        "strain": 18,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.62,
+          0.64,
+          0.66,
+          0.68,
+          0.7
+        ],
+        "workSplit": {
+          "axial": 0.2,
+          "groundDrive": 0,
+          "groundTilt": 0.8
+        },
+        "grounded": true,
+        "commitPenalty": 0.2,
+        "costMicroJ": 1200000
+      },
+      "counters": [],
+      "weakness": "Light armour and a vulnerable narrow driver.",
+      "stats": {
+        "attack": 58,
+        "defense": 36,
+        "stamina": 66,
+        "endurance": 48,
+        "stability": 62,
+        "aerodynamics": 84,
+        "grip": 66
+      },
+      "budget": 420,
+      "capacityMicroJ": 3600000
+    },
+    {
+      "id": "comet",
+      "name": "COMET",
+      "role": "Burst attacker",
+      "elite": false,
+      "forge": 2,
+      "price": 1.8,
+      "size": [
+        76,
+        35
+      ],
+      "coreJ": 4.6,
+      "power": {
+        "name": "Meteor Drive",
+        "kind": "ground_ram",
+        "costJ": 2.3,
+        "durationMs": 550,
+        "cooldownMs": 10000,
+        "strain": 36,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.58,
+          0.6,
+          0.62,
+          0.64,
+          0.66
+        ],
+        "workSplit": {
+          "axial": 0.3,
+          "groundDrive": 0.7,
+          "groundTilt": 0
+        },
+        "grounded": true,
+        "commitPenalty": 0.65,
+        "costMicroJ": 2300000
+      },
+      "counters": [],
+      "weakness": "Only two full casts; missed charges waste reserve and heat.",
+      "stats": {
+        "attack": 88,
+        "defense": 38,
+        "stamina": 42,
+        "endurance": 56,
+        "stability": 52,
+        "aerodynamics": 76,
+        "grip": 68
+      },
+      "budget": 420,
+      "capacityMicroJ": 4600000
+    }
+  ],
+  "parts": [
+    {
+      "id": "bulwark-core",
+      "family": "bulwark",
+      "slot": "core",
+      "name": "BULWARK Core",
+      "form": "Protected cobalt cap",
+      "massTargetG": 8,
+      "unlockForge": 3,
+      "priceCredits": 250,
+      "baseContributionMilli": {
+        "attack": 2200,
+        "defense": 4200,
+        "stamina": 23100,
+        "endurance": 7400,
+        "stability": 8200,
+        "aerodynamics": 2200,
+        "grip": 2500
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": "Brace Lock"
+    },
+    {
+      "id": "bulwark-ring",
+      "family": "bulwark",
+      "slot": "ring",
+      "name": "BULWARK Strike Ring",
+      "form": "Low broad deflecting armour",
+      "massTargetG": 24,
+      "unlockForge": 3,
+      "priceCredits": 225,
+      "baseContributionMilli": {
+        "attack": 26400,
+        "defense": 42000,
+        "stamina": 3300,
+        "endurance": 11100,
+        "stability": 4100,
+        "aerodynamics": 17600,
+        "grip": 2500
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "bulwark-disc",
+      "family": "bulwark",
+      "slot": "disc",
+      "name": "BULWARK Weight Disc",
+      "form": "Compact recessed lock",
+      "massTargetG": 18,
+      "unlockForge": 3,
+      "priceCredits": 195,
+      "baseContributionMilli": {
+        "attack": 8800,
+        "defense": 16800,
+        "stamina": 13200,
+        "endurance": 11100,
+        "stability": 16400,
+        "aerodynamics": 13200,
+        "grip": 5000
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "bulwark-hub",
+      "family": "bulwark",
+      "slot": "hub",
+      "name": "BULWARK Hub / Lock",
+      "form": "Low shielded flywheel",
+      "massTargetG": 10,
+      "unlockForge": 3,
+      "priceCredits": 170,
+      "baseContributionMilli": {
+        "attack": 4400,
+        "defense": 16800,
+        "stamina": 6600,
+        "endurance": 40700,
+        "stability": 28700,
+        "aerodynamics": 4400,
+        "grip": 5000
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "bulwark-tip",
+      "family": "bulwark",
+      "slot": "tip",
+      "name": "BULWARK Drive Tip",
+      "form": "Short domed driver",
+      "massTargetG": 4,
+      "unlockForge": 3,
+      "priceCredits": 140,
+      "baseContributionMilli": {
+        "attack": 2200,
+        "defense": 4200,
+        "stamina": 19800,
+        "endurance": 3700,
+        "stability": 24600,
+        "aerodynamics": 6600,
+        "grip": 35000
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "monolith-core",
+      "family": "monolith",
+      "slot": "core",
+      "name": "MONOLITH Core",
+      "form": "Armoured bronze cap",
+      "massTargetG": 8,
+      "unlockForge": 2,
+      "priceCredits": 200,
+      "baseContributionMilli": {
+        "attack": 2750,
+        "defense": 3500,
+        "stamina": 16800,
+        "endurance": 8600,
+        "stability": 7200,
+        "aerodynamics": 2100,
+        "grip": 2350
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": "Lockdown"
+    },
+    {
+      "id": "monolith-ring",
+      "family": "monolith",
+      "slot": "ring",
+      "name": "MONOLITH Strike Ring",
+      "form": "Eight tall armour blocks",
+      "massTargetG": 22,
+      "unlockForge": 2,
+      "priceCredits": 175,
+      "baseContributionMilli": {
+        "attack": 33000,
+        "defense": 35000,
+        "stamina": 2400,
+        "endurance": 12900,
+        "stability": 3600,
+        "aerodynamics": 16800,
+        "grip": 2350
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "monolith-disc",
+      "family": "monolith",
+      "slot": "disc",
+      "name": "MONOLITH Weight Disc",
+      "form": "Deep braced lock",
+      "massTargetG": 22,
+      "unlockForge": 2,
+      "priceCredits": 155,
+      "baseContributionMilli": {
+        "attack": 11000,
+        "defense": 14000,
+        "stamina": 9600,
+        "endurance": 12900,
+        "stability": 14400,
+        "aerodynamics": 12600,
+        "grip": 4700
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "monolith-hub",
+      "family": "monolith",
+      "slot": "hub",
+      "name": "MONOLITH Hub / Lock",
+      "form": "Dense stepped counterweight",
+      "massTargetG": 17,
+      "unlockForge": 2,
+      "priceCredits": 130,
+      "baseContributionMilli": {
+        "attack": 5500,
+        "defense": 14000,
+        "stamina": 4800,
+        "endurance": 47300,
+        "stability": 25200,
+        "aerodynamics": 4200,
+        "grip": 4700
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "monolith-tip",
+      "family": "monolith",
+      "slot": "tip",
+      "name": "MONOLITH Drive Tip",
+      "form": "Broad supported contact",
+      "massTargetG": 5,
+      "unlockForge": 2,
+      "priceCredits": 110,
+      "baseContributionMilli": {
+        "attack": 2750,
+        "defense": 3500,
+        "stamina": 14400,
+        "endurance": 4300,
+        "stability": 21600,
+        "aerodynamics": 6300,
+        "grip": 32900
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "gyro-core",
+      "family": "gyro",
+      "slot": "core",
+      "name": "GYRO Core",
+      "form": "Small cyan crown",
+      "massTargetG": 7,
+      "unlockForge": 1,
+      "priceCredits": 190,
+      "baseContributionMilli": {
+        "attack": 1900,
+        "defense": 2700,
+        "stamina": 30100,
+        "endurance": 6000,
+        "stability": 7800,
+        "aerodynamics": 3400,
+        "grip": 1800
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": "Cruise"
+    },
+    {
+      "id": "gyro-ring",
+      "family": "gyro",
+      "slot": "ring",
+      "name": "GYRO Strike Ring",
+      "form": "Smooth compact strike crown",
+      "massTargetG": 10,
+      "unlockForge": 1,
+      "priceCredits": 170,
+      "baseContributionMilli": {
+        "attack": 22800,
+        "defense": 27000,
+        "stamina": 4300,
+        "endurance": 9000,
+        "stability": 3900,
+        "aerodynamics": 27200,
+        "grip": 1800
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "gyro-disc",
+      "family": "gyro",
+      "slot": "disc",
+      "name": "GYRO Weight Disc",
+      "form": "Light central spokes",
+      "massTargetG": 27,
+      "unlockForge": 1,
+      "priceCredits": 145,
+      "baseContributionMilli": {
+        "attack": 7600,
+        "defense": 10800,
+        "stamina": 17200,
+        "endurance": 9000,
+        "stability": 15600,
+        "aerodynamics": 20400,
+        "grip": 3600
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "gyro-hub",
+      "family": "gyro",
+      "slot": "hub",
+      "name": "GYRO Hub / Lock",
+      "form": "Oversize perimeter flywheel",
+      "massTargetG": 8,
+      "unlockForge": 1,
+      "priceCredits": 125,
+      "baseContributionMilli": {
+        "attack": 3800,
+        "defense": 10800,
+        "stamina": 8600,
+        "endurance": 33000,
+        "stability": 27300,
+        "aerodynamics": 6800,
+        "grip": 3600
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "gyro-tip",
+      "family": "gyro",
+      "slot": "tip",
+      "name": "GYRO Drive Tip",
+      "form": "Narrow low-loss contact",
+      "massTargetG": 4,
+      "unlockForge": 1,
+      "priceCredits": 105,
+      "baseContributionMilli": {
+        "attack": 1900,
+        "defense": 2700,
+        "stamina": 25800,
+        "endurance": 3000,
+        "stability": 23400,
+        "aerodynamics": 10200,
+        "grip": 25200
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "needle-core",
+      "family": "needle",
+      "slot": "core",
+      "name": "NEEDLE Core",
+      "form": "Narrow emerald cap",
+      "massTargetG": 5,
+      "unlockForge": 2,
+      "priceCredits": 180,
+      "baseContributionMilli": {
+        "attack": 2300,
+        "defense": 2000,
+        "stamina": 25200,
+        "endurance": 6200,
+        "stability": 5200,
+        "aerodynamics": 4300,
+        "grip": 3100
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": "Recenter"
+    },
+    {
+      "id": "needle-ring",
+      "family": "needle",
+      "slot": "ring",
+      "name": "NEEDLE Strike Ring",
+      "form": "Small scalloped head",
+      "massTargetG": 12,
+      "unlockForge": 2,
+      "priceCredits": 160,
+      "baseContributionMilli": {
+        "attack": 27600,
+        "defense": 20000,
+        "stamina": 3600,
+        "endurance": 9300,
+        "stability": 2600,
+        "aerodynamics": 34400,
+        "grip": 3100
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "needle-disc",
+      "family": "needle",
+      "slot": "disc",
+      "name": "NEEDLE Weight Disc",
+      "form": "Long tapered axle carrier",
+      "massTargetG": 10,
+      "unlockForge": 2,
+      "priceCredits": 140,
+      "baseContributionMilli": {
+        "attack": 9200,
+        "defense": 8000,
+        "stamina": 14400,
+        "endurance": 9300,
+        "stability": 10400,
+        "aerodynamics": 25800,
+        "grip": 6200
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "needle-hub",
+      "family": "needle",
+      "slot": "hub",
+      "name": "NEEDLE Hub / Lock",
+      "form": "Inset small disc",
+      "massTargetG": 9,
+      "unlockForge": 2,
+      "priceCredits": 120,
+      "baseContributionMilli": {
+        "attack": 4600,
+        "defense": 8000,
+        "stamina": 7200,
+        "endurance": 34100,
+        "stability": 18200,
+        "aerodynamics": 8600,
+        "grip": 6200
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "needle-tip",
+      "family": "needle",
+      "slot": "tip",
+      "name": "NEEDLE Drive Tip",
+      "form": "Long precision pin",
+      "massTargetG": 4,
+      "unlockForge": 2,
+      "priceCredits": 100,
+      "baseContributionMilli": {
+        "attack": 2300,
+        "defense": 2000,
+        "stamina": 21600,
+        "endurance": 3100,
+        "stability": 15600,
+        "aerodynamics": 12900,
+        "grip": 43400
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "razor-core",
+      "family": "razor",
+      "slot": "core",
+      "name": "RAZOR Core",
+      "form": "Flush crimson cap",
+      "massTargetG": 6,
+      "unlockForge": 1,
+      "priceCredits": 180,
+      "baseContributionMilli": {
+        "attack": 4200,
+        "defense": 2100,
+        "stamina": 16800,
+        "endurance": 5600,
+        "stability": 5000,
+        "aerodynamics": 3300,
+        "grip": 3700
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": "Strike Drive"
+    },
+    {
+      "id": "razor-ring",
+      "family": "razor",
+      "slot": "ring",
+      "name": "RAZOR Strike Ring",
+      "form": "Three low swept ramps",
+      "massTargetG": 20,
+      "unlockForge": 1,
+      "priceCredits": 160,
+      "baseContributionMilli": {
+        "attack": 50400,
+        "defense": 21000,
+        "stamina": 2400,
+        "endurance": 8400,
+        "stability": 2500,
+        "aerodynamics": 26400,
+        "grip": 3700
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "razor-disc",
+      "family": "razor",
+      "slot": "disc",
+      "name": "RAZOR Weight Disc",
+      "form": "Compact torque braces",
+      "massTargetG": 14,
+      "unlockForge": 1,
+      "priceCredits": 140,
+      "baseContributionMilli": {
+        "attack": 16800,
+        "defense": 8400,
+        "stamina": 9600,
+        "endurance": 8400,
+        "stability": 10000,
+        "aerodynamics": 19800,
+        "grip": 7400
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "razor-hub",
+      "family": "razor",
+      "slot": "hub",
+      "name": "RAZOR Hub / Lock",
+      "form": "Low balanced counterweights",
+      "massTargetG": 7,
+      "unlockForge": 1,
+      "priceCredits": 120,
+      "baseContributionMilli": {
+        "attack": 8400,
+        "defense": 8400,
+        "stamina": 4800,
+        "endurance": 30800,
+        "stability": 17500,
+        "aerodynamics": 6600,
+        "grip": 7400
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "razor-tip",
+      "family": "razor",
+      "slot": "tip",
+      "name": "RAZOR Drive Tip",
+      "form": "Wide rubber flat",
+      "massTargetG": 3,
+      "unlockForge": 1,
+      "priceCredits": 100,
+      "baseContributionMilli": {
+        "attack": 4200,
+        "defense": 2100,
+        "stamina": 14400,
+        "endurance": 2800,
+        "stability": 15000,
+        "aerodynamics": 9900,
+        "grip": 51800
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "hammer-core",
+      "family": "hammer",
+      "slot": "core",
+      "name": "HAMMER Core",
+      "form": "Deep orange cap",
+      "massTargetG": 9,
+      "unlockForge": 3,
+      "priceCredits": 205,
+      "baseContributionMilli": {
+        "attack": 4300,
+        "defense": 3100,
+        "stamina": 13300,
+        "endurance": 7600,
+        "stability": 6000,
+        "aerodynamics": 1700,
+        "grip": 3200
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": "Ram Drive"
+    },
+    {
+      "id": "hammer-ring",
+      "family": "hammer",
+      "slot": "ring",
+      "name": "HAMMER Strike Ring",
+      "form": "Three elevated blunt rams",
+      "massTargetG": 26,
+      "unlockForge": 3,
+      "priceCredits": 185,
+      "baseContributionMilli": {
+        "attack": 51600,
+        "defense": 31000,
+        "stamina": 1900,
+        "endurance": 11400,
+        "stability": 3000,
+        "aerodynamics": 13600,
+        "grip": 3200
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "hammer-disc",
+      "family": "hammer",
+      "slot": "disc",
+      "name": "HAMMER Weight Disc",
+      "form": "Stout tall chassis",
+      "massTargetG": 25,
+      "unlockForge": 3,
+      "priceCredits": 160,
+      "baseContributionMilli": {
+        "attack": 17200,
+        "defense": 12400,
+        "stamina": 7600,
+        "endurance": 11400,
+        "stability": 12000,
+        "aerodynamics": 10200,
+        "grip": 6400
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "hammer-hub",
+      "family": "hammer",
+      "slot": "hub",
+      "name": "HAMMER Hub / Lock",
+      "form": "Deep exposed counterweight",
+      "massTargetG": 13,
+      "unlockForge": 3,
+      "priceCredits": 140,
+      "baseContributionMilli": {
+        "attack": 8600,
+        "defense": 12400,
+        "stamina": 3800,
+        "endurance": 41800,
+        "stability": 21000,
+        "aerodynamics": 3400,
+        "grip": 6400
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "hammer-tip",
+      "family": "hammer",
+      "slot": "tip",
+      "name": "HAMMER Drive Tip",
+      "form": "Wide supported grip",
+      "massTargetG": 5,
+      "unlockForge": 3,
+      "priceCredits": 115,
+      "baseContributionMilli": {
+        "attack": 4300,
+        "defense": 3100,
+        "stamina": 11400,
+        "endurance": 3800,
+        "stability": 18000,
+        "aerodynamics": 5100,
+        "grip": 44800
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "viper-core",
+      "family": "viper",
+      "slot": "core",
+      "name": "VIPER Core",
+      "form": "Small violet cap",
+      "massTargetG": 5,
+      "unlockForge": 1,
+      "priceCredits": 190,
+      "baseContributionMilli": {
+        "attack": 3600,
+        "defense": 2000,
+        "stamina": 16800,
+        "endurance": 4600,
+        "stability": 5800,
+        "aerodynamics": 3600,
+        "grip": 4200
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": "Grip Sprint"
+    },
+    {
+      "id": "viper-ring",
+      "family": "viper",
+      "slot": "ring",
+      "name": "VIPER Strike Ring",
+      "form": "Six compact swept fins",
+      "massTargetG": 15,
+      "unlockForge": 1,
+      "priceCredits": 170,
+      "baseContributionMilli": {
+        "attack": 43200,
+        "defense": 20000,
+        "stamina": 2400,
+        "endurance": 6900,
+        "stability": 2900,
+        "aerodynamics": 28800,
+        "grip": 4200
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "viper-disc",
+      "family": "viper",
+      "slot": "disc",
+      "name": "VIPER Weight Disc",
+      "form": "Light open chassis",
+      "massTargetG": 11,
+      "unlockForge": 1,
+      "priceCredits": 145,
+      "baseContributionMilli": {
+        "attack": 14400,
+        "defense": 8000,
+        "stamina": 9600,
+        "endurance": 6900,
+        "stability": 11600,
+        "aerodynamics": 21600,
+        "grip": 8400
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "viper-hub",
+      "family": "viper",
+      "slot": "hub",
+      "name": "VIPER Hub / Lock",
+      "form": "Narrow relieved disc",
+      "massTargetG": 7,
+      "unlockForge": 1,
+      "priceCredits": 125,
+      "baseContributionMilli": {
+        "attack": 7200,
+        "defense": 8000,
+        "stamina": 4800,
+        "endurance": 25300,
+        "stability": 20300,
+        "aerodynamics": 7200,
+        "grip": 8400
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "viper-tip",
+      "family": "viper",
+      "slot": "tip",
+      "name": "VIPER Drive Tip",
+      "form": "Exposed flared rubber base",
+      "massTargetG": 4,
+      "unlockForge": 1,
+      "priceCredits": 105,
+      "baseContributionMilli": {
+        "attack": 3600,
+        "defense": 2000,
+        "stamina": 14400,
+        "endurance": 2300,
+        "stability": 17400,
+        "aerodynamics": 10800,
+        "grip": 58800
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "vector-core",
+      "family": "vector",
+      "slot": "core",
+      "name": "VECTOR Core",
+      "form": "Teal stepped cap",
+      "massTargetG": 7,
+      "unlockForge": 4,
+      "priceCredits": 290,
+      "baseContributionMilli": {
+        "attack": 3600,
+        "defense": 3600,
+        "stamina": 20300,
+        "endurance": 6400,
+        "stability": 7800,
+        "aerodynamics": 2600,
+        "grip": 2400
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": "Counterdrive"
+    },
+    {
+      "id": "vector-ring",
+      "family": "vector",
+      "slot": "ring",
+      "name": "VECTOR Strike Ring",
+      "form": "Four upper deflectors",
+      "massTargetG": 18,
+      "unlockForge": 4,
+      "priceCredits": 255,
+      "baseContributionMilli": {
+        "attack": 43200,
+        "defense": 36000,
+        "stamina": 2900,
+        "endurance": 9600,
+        "stability": 3900,
+        "aerodynamics": 20800,
+        "grip": 2400
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "vector-disc",
+      "family": "vector",
+      "slot": "disc",
+      "name": "VECTOR Weight Disc",
+      "form": "Cross-braced center",
+      "massTargetG": 19,
+      "unlockForge": 4,
+      "priceCredits": 225,
+      "baseContributionMilli": {
+        "attack": 14400,
+        "defense": 14400,
+        "stamina": 11600,
+        "endurance": 9600,
+        "stability": 15600,
+        "aerodynamics": 15600,
+        "grip": 4800
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "vector-hub",
+      "family": "vector",
+      "slot": "hub",
+      "name": "VECTOR Hub / Lock",
+      "form": "Second lower guard tier",
+      "massTargetG": 11,
+      "unlockForge": 4,
+      "priceCredits": 190,
+      "baseContributionMilli": {
+        "attack": 7200,
+        "defense": 14400,
+        "stamina": 5800,
+        "endurance": 35200,
+        "stability": 27300,
+        "aerodynamics": 5200,
+        "grip": 4800
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "vector-tip",
+      "family": "vector",
+      "slot": "tip",
+      "name": "VECTOR Drive Tip",
+      "form": "Medium semi-flat contact",
+      "massTargetG": 5,
+      "unlockForge": 4,
+      "priceCredits": 160,
+      "baseContributionMilli": {
+        "attack": 3600,
+        "defense": 3600,
+        "stamina": 17400,
+        "endurance": 3200,
+        "stability": 23400,
+        "aerodynamics": 7800,
+        "grip": 33600
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "aurora-core",
+      "family": "aurora",
+      "slot": "core",
+      "name": "AURORA core",
+      "form": "Cooling endurance",
+      "massTargetG": 9,
+      "unlockForge": 2,
+      "priceCredits": 305,
+      "baseContributionMilli": {
+        "attack": 2100,
+        "defense": 2700,
+        "stamina": 27300,
+        "endurance": 6600,
+        "stability": 7600,
+        "aerodynamics": 2900,
+        "grip": 2300
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": {
+        "name": "Cold Start",
+        "kind": "spin_feed",
+        "costJ": 1.6,
+        "durationMs": 1600,
+        "cooldownMs": 9000,
+        "strain": 16,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.78,
+          0.8,
+          0.82,
+          0.84,
+          0.86
+        ],
+        "workSplit": {
+          "axial": 1,
+          "groundDrive": 0,
+          "groundTilt": 0
+        },
+        "grounded": true,
+        "commitPenalty": 0.3,
+        "costMicroJ": 1600000
+      }
+    },
+    {
+      "id": "aurora-ring",
+      "family": "aurora",
+      "slot": "ring",
+      "name": "AURORA ring",
+      "form": "Cooling endurance",
+      "massTargetG": 16,
+      "unlockForge": 2,
+      "priceCredits": 270,
+      "baseContributionMilli": {
+        "attack": 25200,
+        "defense": 27000,
+        "stamina": 3900,
+        "endurance": 9900,
+        "stability": 3800,
+        "aerodynamics": 23200,
+        "grip": 2300
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "aurora-disc",
+      "family": "aurora",
+      "slot": "disc",
+      "name": "AURORA disc",
+      "form": "Cooling endurance",
+      "massTargetG": 25,
+      "unlockForge": 2,
+      "priceCredits": 230,
+      "baseContributionMilli": {
+        "attack": 8400,
+        "defense": 10800,
+        "stamina": 15600,
+        "endurance": 9900,
+        "stability": 15200,
+        "aerodynamics": 17400,
+        "grip": 4600
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "aurora-hub",
+      "family": "aurora",
+      "slot": "hub",
+      "name": "AURORA hub",
+      "form": "Cooling endurance",
+      "massTargetG": 12,
+      "unlockForge": 2,
+      "priceCredits": 200,
+      "baseContributionMilli": {
+        "attack": 4200,
+        "defense": 10800,
+        "stamina": 7800,
+        "endurance": 36300,
+        "stability": 26600,
+        "aerodynamics": 5800,
+        "grip": 4600
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "aurora-tip",
+      "family": "aurora",
+      "slot": "tip",
+      "name": "AURORA tip",
+      "form": "Cooling endurance",
+      "massTargetG": 4,
+      "unlockForge": 2,
+      "priceCredits": 170,
+      "baseContributionMilli": {
+        "attack": 2100,
+        "defense": 2700,
+        "stamina": 23400,
+        "endurance": 3300,
+        "stability": 22800,
+        "aerodynamics": 8700,
+        "grip": 32200
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "titan-core",
+      "family": "titan",
+      "slot": "core",
+      "name": "TITAN core",
+      "form": "Heavy guard",
+      "massTargetG": 11,
+      "unlockForge": 2,
+      "priceCredits": 500,
+      "baseContributionMilli": {
+        "attack": 3200,
+        "defense": 4000,
+        "stamina": 15400,
+        "endurance": 7800,
+        "stability": 7400,
+        "aerodynamics": 1800,
+        "grip": 2200
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": {
+        "name": "Iron Guard",
+        "kind": "guard_brace",
+        "costJ": 1.8,
+        "durationMs": 1600,
+        "cooldownMs": 10000,
+        "strain": 30,
+        "parameter": "guardIntegrityReduction",
+        "values": [
+          0.2,
+          0.21,
+          0.22,
+          0.23,
+          0.24
+        ],
+        "mechanicalEfficiency": 0,
+        "workSplit": {
+          "axial": 0,
+          "groundDrive": 0,
+          "groundTilt": 0
+        },
+        "grounded": false,
+        "commitPenalty": 0.4,
+        "costMicroJ": 1800000
+      }
+    },
+    {
+      "id": "titan-ring",
+      "family": "titan",
+      "slot": "ring",
+      "name": "TITAN ring",
+      "form": "Heavy guard",
+      "massTargetG": 28,
+      "unlockForge": 2,
+      "priceCredits": 450,
+      "baseContributionMilli": {
+        "attack": 38400,
+        "defense": 40000,
+        "stamina": 2200,
+        "endurance": 11700,
+        "stability": 3700,
+        "aerodynamics": 14400,
+        "grip": 2200
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "titan-disc",
+      "family": "titan",
+      "slot": "disc",
+      "name": "TITAN disc",
+      "form": "Heavy guard",
+      "massTargetG": 24,
+      "unlockForge": 2,
+      "priceCredits": 390,
+      "baseContributionMilli": {
+        "attack": 12800,
+        "defense": 16000,
+        "stamina": 8800,
+        "endurance": 11700,
+        "stability": 14800,
+        "aerodynamics": 10800,
+        "grip": 4400
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "titan-hub",
+      "family": "titan",
+      "slot": "hub",
+      "name": "TITAN hub",
+      "form": "Heavy guard",
+      "massTargetG": 18,
+      "unlockForge": 2,
+      "priceCredits": 340,
+      "baseContributionMilli": {
+        "attack": 6400,
+        "defense": 16000,
+        "stamina": 4400,
+        "endurance": 42900,
+        "stability": 25900,
+        "aerodynamics": 3600,
+        "grip": 4400
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "titan-tip",
+      "family": "titan",
+      "slot": "tip",
+      "name": "TITAN tip",
+      "form": "Heavy guard",
+      "massTargetG": 7,
+      "unlockForge": 2,
+      "priceCredits": 280,
+      "baseContributionMilli": {
+        "attack": 3200,
+        "defense": 4000,
+        "stamina": 13200,
+        "endurance": 3900,
+        "stability": 22200,
+        "aerodynamics": 5400,
+        "grip": 30800
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "wraith-core",
+      "family": "wraith",
+      "slot": "core",
+      "name": "WRAITH core",
+      "form": "Agile escape",
+      "massTargetG": 7,
+      "unlockForge": 2,
+      "priceCredits": 270,
+      "baseContributionMilli": {
+        "attack": 2900,
+        "defense": 1800,
+        "stamina": 23100,
+        "endurance": 4800,
+        "stability": 6200,
+        "aerodynamics": 4200,
+        "grip": 3300
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": {
+        "name": "Rebound",
+        "kind": "ground_recenter",
+        "costJ": 1.2,
+        "durationMs": 1000,
+        "cooldownMs": 8000,
+        "strain": 18,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.62,
+          0.64,
+          0.66,
+          0.68,
+          0.7
+        ],
+        "workSplit": {
+          "axial": 0.2,
+          "groundDrive": 0,
+          "groundTilt": 0.8
+        },
+        "grounded": true,
+        "commitPenalty": 0.2,
+        "costMicroJ": 1200000
+      }
+    },
+    {
+      "id": "wraith-ring",
+      "family": "wraith",
+      "slot": "ring",
+      "name": "WRAITH ring",
+      "form": "Agile escape",
+      "massTargetG": 12,
+      "unlockForge": 2,
+      "priceCredits": 240,
+      "baseContributionMilli": {
+        "attack": 34800,
+        "defense": 18000,
+        "stamina": 3300,
+        "endurance": 7200,
+        "stability": 3100,
+        "aerodynamics": 33600,
+        "grip": 3300
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "wraith-disc",
+      "family": "wraith",
+      "slot": "disc",
+      "name": "WRAITH disc",
+      "form": "Agile escape",
+      "massTargetG": 14,
+      "unlockForge": 2,
+      "priceCredits": 210,
+      "baseContributionMilli": {
+        "attack": 11600,
+        "defense": 7200,
+        "stamina": 13200,
+        "endurance": 7200,
+        "stability": 12400,
+        "aerodynamics": 25200,
+        "grip": 6600
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "wraith-hub",
+      "family": "wraith",
+      "slot": "hub",
+      "name": "WRAITH hub",
+      "form": "Agile escape",
+      "massTargetG": 8,
+      "unlockForge": 2,
+      "priceCredits": 180,
+      "baseContributionMilli": {
+        "attack": 5800,
+        "defense": 7200,
+        "stamina": 6600,
+        "endurance": 26400,
+        "stability": 21700,
+        "aerodynamics": 8400,
+        "grip": 6600
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "wraith-tip",
+      "family": "wraith",
+      "slot": "tip",
+      "name": "WRAITH tip",
+      "form": "Agile escape",
+      "massTargetG": 4,
+      "unlockForge": 2,
+      "priceCredits": 150,
+      "baseContributionMilli": {
+        "attack": 2900,
+        "defense": 1800,
+        "stamina": 19800,
+        "endurance": 2400,
+        "stability": 18600,
+        "aerodynamics": 12600,
+        "grip": 46200
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "comet-core",
+      "family": "comet",
+      "slot": "core",
+      "name": "COMET core",
+      "form": "Burst attacker",
+      "massTargetG": 9,
+      "unlockForge": 2,
+      "priceCredits": 370,
+      "baseContributionMilli": {
+        "attack": 4400,
+        "defense": 1900,
+        "stamina": 14700,
+        "endurance": 5600,
+        "stability": 5200,
+        "aerodynamics": 3800,
+        "grip": 3400
+      },
+      "upgradeStats": [
+        "stamina",
+        "endurance",
+        "stability"
+      ],
+      "power": {
+        "name": "Meteor Drive",
+        "kind": "ground_ram",
+        "costJ": 2.3,
+        "durationMs": 550,
+        "cooldownMs": 10000,
+        "strain": 36,
+        "parameter": "mechanicalEfficiency",
+        "values": [
+          0.58,
+          0.6,
+          0.62,
+          0.64,
+          0.66
+        ],
+        "workSplit": {
+          "axial": 0.3,
+          "groundDrive": 0.7,
+          "groundTilt": 0
+        },
+        "grounded": true,
+        "commitPenalty": 0.65,
+        "costMicroJ": 2300000
+      }
+    },
+    {
+      "id": "comet-ring",
+      "family": "comet",
+      "slot": "ring",
+      "name": "COMET ring",
+      "form": "Burst attacker",
+      "massTargetG": 23,
+      "unlockForge": 2,
+      "priceCredits": 335,
+      "baseContributionMilli": {
+        "attack": 52800,
+        "defense": 19000,
+        "stamina": 2100,
+        "endurance": 8400,
+        "stability": 2600,
+        "aerodynamics": 30400,
+        "grip": 3400
+      },
+      "upgradeStats": [
+        "attack",
+        "defense",
+        "endurance",
+        "aerodynamics"
+      ],
+      "power": null
+    },
+    {
+      "id": "comet-disc",
+      "family": "comet",
+      "slot": "disc",
+      "name": "COMET disc",
+      "form": "Burst attacker",
+      "massTargetG": 20,
+      "unlockForge": 2,
+      "priceCredits": 290,
+      "baseContributionMilli": {
+        "attack": 17600,
+        "defense": 7600,
+        "stamina": 8400,
+        "endurance": 8400,
+        "stability": 10400,
+        "aerodynamics": 22800,
+        "grip": 6800
+      },
+      "upgradeStats": [
+        "defense",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    },
+    {
+      "id": "comet-hub",
+      "family": "comet",
+      "slot": "hub",
+      "name": "COMET hub",
+      "form": "Burst attacker",
+      "massTargetG": 13,
+      "unlockForge": 2,
+      "priceCredits": 250,
+      "baseContributionMilli": {
+        "attack": 8800,
+        "defense": 7600,
+        "stamina": 4200,
+        "endurance": 30800,
+        "stability": 18200,
+        "aerodynamics": 7600,
+        "grip": 6800
+      },
+      "upgradeStats": [
+        "endurance",
+        "stability",
+        "defense"
+      ],
+      "power": null
+    },
+    {
+      "id": "comet-tip",
+      "family": "comet",
+      "slot": "tip",
+      "name": "COMET tip",
+      "form": "Burst attacker",
+      "massTargetG": 6,
+      "unlockForge": 2,
+      "priceCredits": 205,
+      "baseContributionMilli": {
+        "attack": 4400,
+        "defense": 1900,
+        "stamina": 12600,
+        "endurance": 2800,
+        "stability": 15600,
+        "aerodynamics": 11400,
+        "grip": 47600
+      },
+      "upgradeStats": [
+        "grip",
+        "stamina",
+        "stability"
+      ],
+      "power": null
+    }
+  ]
+}

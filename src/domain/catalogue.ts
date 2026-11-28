@@ -1,6 +1,6 @@
 import { FAMILY_PARTS } from "./families";
 /** SI units internally. Definitions are immutable; levels belong to owned parts. */
-export const CATALOGUE_VERSION = "0.8.0";
+export const CATALOGUE_VERSION = "0.10.0";
 export const SLOTS = ["core", "ring", "disc", "hub", "tip"] as const;
 export type Slot = (typeof SLOTS)[number];
 export const STATS = [

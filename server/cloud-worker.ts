@@ -26,6 +26,7 @@ export class CloudWorker {
   private heartbeat = 0;
   private leaseAt = 0;
   private cleanupAt = 0;
+  private statusSignature = "";
   private polledAt = 0;
   private timer: ReturnType<typeof setInterval> | undefined;
   draining = false;
@@ -37,7 +38,7 @@ export class CloudWorker {
   }
   start() {
     this.heartbeat = Date.now();
-    this.timer = setInterval(() => void this.poll(), 80);
+    this.timer = setInterval(() => void this.poll(), 40);
     void this.poll();
   }
   private buffer(connection_id: string, raw: string) {
@@ -63,7 +64,7 @@ export class CloudWorker {
     this.outbox.push({ connection_id, message });
   }
   private async poll() {
-    const interval = !this.peers.size && !this.matches.rooms.size ? 1000 : 80;
+    const interval = !this.peers.size && !this.matches.rooms.size ? 1000 : 40;
     if (this.busy || Date.now() - this.polledAt < interval) return;
     this.polledAt = Date.now();
     this.busy = true;
@@ -200,12 +201,15 @@ export class CloudWorker {
         user: p.user_id,
         room: this.matches.active(p.user_id)?.id ?? null,
       }));
-      if (status.length)
+      const signature = JSON.stringify(status);
+      if (status.length && signature !== this.statusSignature) {
         await this.store.run(
           'UPDATE dime.rt_presence p SET room_id=r.room FROM jsonb_to_recordset(?::jsonb) AS r("user" text,room text) WHERE p.namespace=? AND p.user_id=r."user"',
           JSON.stringify(status),
           this.namespace,
         );
+        this.statusSignature = signature;
+      }
       const batch = this.outbox.splice(0);
       if (batch.length) {
         try {
@@ -256,7 +260,7 @@ export class CloudWorker {
   async close() {
     if (this.timer) clearInterval(this.timer);
     while (this.busy) await new Promise((r) => setTimeout(r, 20));
-    this.polledAt=0;
+    this.polledAt = 0;
     await this.poll();
     this.matches.close();
     await this.store.run(

@@ -6,4 +6,5 @@ COPY server ./server
 COPY src/domain ./src/domain
 COPY src/engine ./src/engine
 COPY design/power-system-v1/catalogue.json ./design/power-system-v1/catalogue.json
+COPY design/power-system-v2/catalogue.json ./design/power-system-v2/catalogue.json
 CMD ["node", "--import=tsx", "server/cloud-worker.ts"]

@@ -1,3 +1,4 @@
+import { receiveInput, consumeInput, type PlayerInput } from "./player-input";
 import { randomUUID } from "node:crypto";
 import type { WebSocket } from "ws";
 import { createMatch3D } from "../src/engine/physics3d";
@@ -24,7 +25,7 @@ interface Room {
   ids: string[];
   mode: "online" | "offline";
   engine: MatchEngine;
-  inputs: Map<string, { input: ControlInput; at: number; seq: number }>;
+  inputs: Map<string, PlayerInput>;
   frames: Record<string, ControlInput>[];
   start: number;
   timer: ReturnType<typeof setInterval>;
@@ -111,27 +112,8 @@ export class Matches {
     if (data.type === "input") {
       const room = this.active(id);
       if (!room || data.matchId !== room.id) return;
-      const input = data.input as ControlInput,
-        seq = Number(data.seq),
-        old = room.inputs.get(id);
-      if (
-        !input ||
-        ![input.x, input.z, seq].every(Number.isFinite) ||
-        !Number.isInteger(seq) ||
-        (old && seq <= old.seq)
-      )
-        return;
-      room.inputs.set(id, {
-        seq,
-        at: Date.now(),
-        input: {
-          x: Math.max(-1, Math.min(1, input.x)),
-          z: Math.max(-1, Math.min(1, input.z)),
-          discharge: input.discharge === true,
-          dash: input.dash === true,
-          brace: input.brace === true,
-        },
-      });
+      const packet = receiveInput(room.inputs.get(id), data, Date.now());
+      if (packet) room.inputs.set(id, packet);
       return;
     }
     if (data.type === "leave") {
@@ -376,10 +358,7 @@ export class Matches {
         inputs: Record<string, ControlInput> = {};
       r.ids.forEach((uid, i) => {
         const packet = r.inputs.get(uid);
-        inputs[bladeId(i)] =
-          packet && Date.now() - packet.at < 300
-            ? packet.input
-            : { x: 0, z: 0, discharge: false };
+        inputs[bladeId(i)] = consumeInput(packet, Date.now());
       });
       if (r.mode === "offline")
         inputs.rival = botInput(
@@ -391,8 +370,11 @@ export class Matches {
         );
       r.engine.step(1 / 60, inputs);
       r.frames.push(inputs);
-      const snapshot = r.engine.snapshot(),
-        events = r.engine.drainEvents();
+      const snapshot = r.engine.snapshot();
+      snapshot.blades.forEach((b, i) => {
+        b.inputSeq = r.inputs.get(r.ids[i])?.seq;
+      });
+      const events = r.engine.drainEvents();
       if (snapshot.tick % 4 === 0 || events.length || snapshot.result)
         r.ids.forEach((uid) =>
           this.send(uid, { type: "snapshot", id: r.id, snapshot, events }),

@@ -1,4 +1,4 @@
-import spec from "../../design/power-system-v1/catalogue.json" with { type: "json" };
+import spec from "../../design/power-system-v2/catalogue.json" with { type: "json" };
 import type { BladeBuild, ComponentDefinition, Slot, Stat } from "./catalogue";
 
 export const POWER_SPEC = spec;
@@ -11,8 +11,16 @@ export type FamilyId =
   | "razor"
   | "hammer"
   | "viper"
-  | "vector";
+  | "vector"
+  | "aurora"
+  | "titan"
+  | "wraith"
+  | "comet";
 export const FAMILY_COLORS: Record<string, [string, string]> = {
+  aurora: ["#175c86", "#b4f5ff"],
+  titan: ["#4b525d", "#dfad68"],
+  wraith: ["#493b78", "#d3c9ff"],
+  comet: ["#b34225", "#7affdf"],
   bulwark: ["#1854ad", "#e6ab38"],
   monolith: ["#b75d24", "#ffb22d"],
   gyro: ["#ded8bd", "#00bdc9"],
@@ -54,6 +62,34 @@ export function powerFor(build: BladeBuild) {
 }
 /** Axisymmetric collision envelopes share the model's tier heights and radii. Millimetres. */
 const shapes: Record<FamilyId, Record<Slot, [number, number, number]>> = {
+  aurora: {
+    tip: [4, 4, 8],
+    hub: [16, 14, 12],
+    disc: [40, 13, 5],
+    ring: [30, 23, 12],
+    core: [15, 29, 6],
+  },
+  titan: {
+    tip: [8, 4, 8],
+    hub: [25, 15, 16],
+    disc: [35, 11, 6],
+    ring: [41, 25, 16],
+    core: [17, 33, 6],
+  },
+  wraith: {
+    tip: [3, 5, 10],
+    hub: [12, 14, 12],
+    disc: [23, 14, 4],
+    ring: [29, 23, 10],
+    core: [13, 28, 5],
+  },
+  comet: {
+    tip: [7, 4, 8],
+    hub: [18, 14, 14],
+    disc: [29, 12, 6],
+    ring: [38, 25, 16],
+    core: [15, 33, 6],
+  },
   bulwark: {
     tip: [4, 3, 6],
     hub: [16, 11, 10],

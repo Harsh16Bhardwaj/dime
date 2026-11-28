@@ -1,0 +1,33 @@
+{
+  "traffic": "Four synthetic bot fixtures, not human balance evidence",
+  "rows": [
+    {
+      "blade": "aurora",
+      "seconds": 40.016666666666666,
+      "hits": 18,
+      "winner": "rival",
+      "reason": "burst"
+    },
+    {
+      "blade": "titan",
+      "seconds": 79.5,
+      "hits": 23,
+      "winner": "rival",
+      "reason": "spin-out"
+    },
+    {
+      "blade": "wraith",
+      "seconds": 68.98333333333333,
+      "hits": 19,
+      "winner": "rival",
+      "reason": "spin-out"
+    },
+    {
+      "blade": "comet",
+      "seconds": 81.73333333333333,
+      "hits": 23,
+      "winner": "rival",
+      "reason": "burst"
+    }
+  ]
+}

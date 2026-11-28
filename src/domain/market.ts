@@ -14,6 +14,10 @@ export const MARKET_FAMILIES = [
   "monolith",
   "bulwark",
   "vector",
+  "aurora",
+  "titan",
+  "wraith",
+  "comet",
 ] as const;
 const multipliers: Record<string, number> = {
   razor: 1,
@@ -24,6 +28,10 @@ const multipliers: Record<string, number> = {
   monolith: 1.75,
   bulwark: 2.5,
   vector: 3,
+  aurora: 1.6,
+  titan: 2,
+  wraith: 1.5,
+  comet: 1.8,
 };
 export const MARKET_PRICES = Object.fromEntries(
   MARKET_FAMILIES.flatMap((f) =>

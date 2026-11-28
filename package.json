@@ -1,6 +1,6 @@
 {
   "name": "dime",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -19,7 +19,8 @@
     "test:server": "tsx --env-file=.env.server --test --test-concurrency=1 server-tests/integration.ts server-tests/rewards.ts server-tests/storefront.ts",
     "market:report": "tsx --env-file=.env.server server/report.ts",
     "sim:duels": "tsx design/simulate-duels.ts",
-    "test:rooms": "tsx --env-file=.env.server --test server-tests/rooms.ts"
+    "test:rooms": "tsx --env-file=.env.server --test server-tests/rooms.ts",
+    "test:power": "tsx --env-file=.env.server --test server-tests/power.ts"
   },
   "dependencies": {
     "@dimforge/rapier2d-compat": "0.21.0",

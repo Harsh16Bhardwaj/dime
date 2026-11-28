@@ -1,3 +1,4 @@
+import { powerStatus } from "./powers";
 import {
   createDisc,
   armDisc,
@@ -330,6 +331,7 @@ export function createMatch3D(source: MatchConfig): MatchEngine {
   const tipTraumaUntil = config.builds.map(() => 0);
   const powers = config.builds.map(createPower),
     grounded = config.builds.map(() => true),
+    lastGrip = config.builds.map(() => -Infinity),
     lastHits = new Map<string, number>();
   const bodies = mass.map((m, i) => {
     const a = (i * 2 * Math.PI) / mass.length,
@@ -559,6 +561,9 @@ export function createMatch3D(source: MatchConfig): MatchEngine {
         s.inputZ = input.z;
         b.resetForces(false);
         b.resetTorques(false);
+        if (grounded[i]) lastGrip[i] = t;
+        const powerGrip =
+          grounded[i] || (t - lastGrip[i] < 0.12 && s.wobble < 0.4);
         const power = powerStep(
           p,
           t,
@@ -566,7 +571,7 @@ export function createMatch3D(source: MatchConfig): MatchEngine {
           !!raw.discharge &&
             tactic.phase !== "dash" &&
             tactic.phase !== "recovery",
-          grounded[i],
+          powerGrip,
         );
         if (power.started) {
           armDisc(discs[i]);
@@ -1316,6 +1321,13 @@ export function createMatch3D(source: MatchConfig): MatchEngine {
         s.thermalLatched = p.latched;
         s.wobble = Math.min(1, tilt / 1.3);
         s.powerPhase = p.phase;
+        s.powerStatus = powerStatus(
+          p,
+          t,
+          grounded[i] || (t - lastGrip[i] < 0.12 && tilt < 0.52),
+          tactics[i].phase,
+        );
+        s.powerCooldownSeconds = Math.max(0, p.readyAt - t);
         s.dischargeActive = p.phase !== "idle";
         s.chargeJ = Math.max(0, p.reserve);
         s.dischargeReady =

@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {Store} from '../server/store';
 import type {LocalProfile} from '../src/domain/economy';
 test('account, garage, market and two-player arena work end to end',async({browser})=>{
- test.setTimeout(150000);const contexts=await Promise.all([browser.newContext(),browser.newContext()]);const pages=await Promise.all(contexts.map(c=>c.newPage()));const ids:string[]=[];const errors:string[]=[];pages.forEach(p=>p.on('pageerror',e=>errors.push(e.message)));
+ test.setTimeout(150000);const contexts=await Promise.all([browser.newContext(),browser.newContext()]);const pages=await Promise.all(contexts.map(c=>c.newPage()));const ids:string[]=[];const errors:string[]=[];for(const p of pages)await p.addInitScript(()=>localStorage.setItem('dime-tutorial-v2','done'));pages.forEach(p=>p.on('pageerror',e=>errors.push(e.message)));
  try{
   const [a,b]=pages;await a.goto('/');await a.getByRole('button',{name:/SIGN IN/}).click();await a.getByRole('button',{name:'CREATE ACCOUNT',exact:true}).click();
   const name='ui_'+randomUUID().replaceAll('-','').slice(0,12);await a.getByLabel('Username',{exact:true}).fill(name);await a.getByLabel('Email',{exact:true}).fill(name+'@example.test');await a.getByLabel('Password',{exact:true}).fill('Test_password_483!');await a.getByRole('button',{name:'CREATE ACCOUNT',exact:true}).first().click();await expect(a.getByRole('dialog',{name:'Account',exact:true})).toHaveCount(0,{timeout:20000});
@@ -18,6 +18,7 @@ test('account, garage, market and two-player arena work end to end',async({brows
   await b.getByRole('button',{name:'FRIENDS',exact:true}).click();await b.getByRole('button',{name:'ACCEPT',exact:true}).click();await b.getByRole('button',{name:'Close friends'}).click();
   for(const p of pages){await p.locator('.game-nav').getByRole('link',{name:'Arena',exact:true}).click();await p.getByRole('button',{name:'IRON BOWL',exact:true}).click();}
   await a.getByRole('button',{name:'Online',exact:true}).click();await expect(a.getByRole('heading',{name:'FINDING RIVAL'})).toBeVisible();await b.getByRole('button',{name:'Online',exact:true}).click();for(const p of pages)await expect(p.locator('.network-stage')).toBeVisible({timeout:20000});
+  for(const p of pages){const button=p.getByRole('button',{name:'Power',exact:true});await expect(button).toBeEnabled({timeout:20000});const core=p.getByRole('meter',{name:'Player core',exact:true}),before=Number(await core.getAttribute('aria-valuenow'));await button.click();await expect.poll(async()=>Number(await core.getAttribute('aria-valuenow')),{timeout:10000}).toBeLessThan(before-.1);}
   await a.screenshot({path:'docs/measurements/online-arena.png'});expect(await a.evaluate(()=>document.documentElement.scrollHeight<=innerHeight&&document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await a.getByRole('button',{name:'EXIT',exact:true}).click();await a.getByRole('button',{name:'LEAVE',exact:true}).click();await expect(b.getByRole('heading',{name:'VICTORY',exact:true})).toBeVisible({timeout:15000});await b.getByRole('button',{name:'ARENA',exact:true}).click();await expect(b.locator('.network-stage')).toHaveCount(0);
   await b.locator('.game-nav').getByRole('link',{name:'Results',exact:true}).click();await expect(b.getByRole('heading',{name:'VICTORY',exact:true})).toBeVisible();

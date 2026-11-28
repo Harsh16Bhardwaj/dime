@@ -1,4 +1,3 @@
-import { powerFor } from "../domain/families";
 import { discAbility } from "../domain/discs";
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { OnlineClient } from "../services/online";
@@ -43,7 +42,7 @@ export function NetworkMatch({
     const down = (e: KeyboardEvent) => {
       if (
         (e.target as HTMLElement).closest("input,textarea") ||
-        (e.code==="Space"&&!!(e.target as HTMLElement).closest("button"))||
+        (e.code === "Space" && !!(e.target as HTMLElement).closest("button")) ||
         document.querySelector(".game-scrim")
       )
         return;
@@ -189,6 +188,13 @@ export function NetworkMatch({
         >
           <span>WASD</span>
         </div>
+        <div className="network-power-info">
+          <strong>{discAbility(session.engine.config.builds[0]).name}</strong>
+          <span>
+            {discAbility(session.engine.config.builds[0]).description}
+          </span>
+          {player.powerPhase === "armed" && <b>TAKE A HIT</b>}
+        </div>
         <div className="network-actions">
           <button
             disabled={!!result || (player.dashReady ?? 1) < 1}
@@ -230,22 +236,25 @@ export function NetworkMatch({
             title={discAbility(session.engine.config.builds[0]).description}
             style={{ "--ready": player.dischargeReady } as React.CSSProperties}
             disabled={
-              !!result ||
-              !player.active ||
-              player.dischargeReady < 1 ||
-              player.chargeJ + 1e-9 <
-                powerFor(session.engine.config.builds[0]).power.costJ ||
-              player.thermalLatched ||
-              !player.pose?.grounded
+              !!result || !player.active || player.powerStatus !== "READY"
             }
+
             onClick={(e) => {
               power.current = true;
               e.currentTarget.blur();
             }}
           >
-            {player.discAbility ?? "POWER"}
+            <b>POWER</b>
+            <small>{player.powerStatus ?? "WAIT"}</small>
           </button>
         </div>
+      </div>
+      <div className="network-quality" title="Input acknowledgement round trip">
+        {session.network.snapshotAgeMs > 1000
+          ? "CONNECTION SLOW"
+          : session.network.latencyMs
+            ? "NET " + session.network.latencyMs + " ms"
+            : "CONNECTING"}
       </div>
       {!client.connected && <div className="network-banner">RECONNECTING</div>}
       {hud.tick === 0 && !result && (

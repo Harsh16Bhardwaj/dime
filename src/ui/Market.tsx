@@ -227,14 +227,14 @@ export function Market({
             <button
               className="showroom-arrow previous"
               aria-label="Previous market blade"
-              onClick={() => setFamilyIndex((familyIndex + 7) % 8)}
+              onClick={() => setFamilyIndex((familyIndex + MARKET_FAMILIES.length - 1) % MARKET_FAMILIES.length)}
             >
               ‹
             </button>
             <button
               className="showroom-arrow next"
               aria-label="Next market blade"
-              onClick={() => setFamilyIndex((familyIndex + 1) % 8)}
+              onClick={() => setFamilyIndex((familyIndex + 1) % MARKET_FAMILIES.length)}
             >
               ›
             </button>

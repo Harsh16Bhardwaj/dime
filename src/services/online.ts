@@ -25,12 +25,22 @@ export class RemoteSession implements RenderSession {
     geometries: 0,
     textures: 0,
   };
+  renderCurrent: MatchSnapshot | undefined;
+  renderPrevious: MatchSnapshot | undefined;
+  renderAlpha = 1;
+  readonly network = { latencyMs: 0, snapshotAgeMs: 0 };
+  private samples: { at: number; snapshot: MatchSnapshot }[] = [];
+  private sent = new Map<number, number>();
   private inputAge = 0;
   private sinceSnapshot = 0;
   private seq = 0;
   private pendingDash = false;
   private pendingPower = false;
   private published = -1;
+  private powerSeq = 0;
+  private dashSeq = 0;
+  private powerHeld = false;
+  private dashHeld = false;
   private readonly order: number[];
   private readonly teams?: readonly number[];
   constructor(
@@ -39,6 +49,7 @@ export class RemoteSession implements RenderSession {
     config: MatchConfig,
     snapshot: MatchSnapshot,
     private send: (data: unknown) => void,
+    private now = () => performance.now(),
   ) {
     this.teams = config.teams;
     const rest = config.builds.map((_, i) => i).filter((i) => i !== seat);
@@ -65,6 +76,7 @@ export class RemoteSession implements RenderSession {
     };
     this.current = this.map(snapshot);
     this.previous = this.current;
+    this.samples = [{ at: this.now(), snapshot: this.current }];
   }
   private alias(id: string | undefined | null) {
     if (!id) return id;
@@ -107,8 +119,17 @@ export class RemoteSession implements RenderSession {
     return clone;
   }
   update(snapshot: MatchSnapshot, events: GameEvent[] = []) {
+    if (snapshot.tick < this.current.tick) return;
     this.previous = this.current;
     this.current = this.map(snapshot);
+    const now = this.now();
+    this.samples.push({ at: now, snapshot: this.current });
+    this.samples = this.samples.slice(-40);
+    const ack = this.current.blades[0].inputSeq;
+    if (ack !== undefined && this.sent.has(ack)) {
+      this.network.latencyMs = Math.round(now - this.sent.get(ack)!);
+      for (const seq of this.sent.keys()) if (seq <= ack) this.sent.delete(seq);
+    }
     this.sinceSnapshot = 0;
     this.events.push(
       ...events.map((e) => ({
@@ -124,17 +145,56 @@ export class RemoteSession implements RenderSession {
       this.current.tick > 0 ? 1 : Math.min(1, this.launchProgress + dt / 3);
     if (this.current.tick === 0 && this.launchProgress < 1)
       onHud({ ...this.current });
+    const now = this.now(),
+      target = now - 90;
+    this.network.snapshotAgeMs = now - this.samples[this.samples.length - 1].at;
+    const right = this.samples.findIndex((s) => s.at >= target);
+    if (this.current.result) {
+      this.renderPrevious = this.renderCurrent = this.current;
+      this.renderAlpha = 1;
+    } else if (right > 0) {
+      const a = this.samples[right - 1],
+        b = this.samples[right];
+      this.renderPrevious = a.snapshot;
+      this.renderCurrent = b.snapshot;
+      this.renderAlpha = Math.min(
+        1,
+        Math.max(0, (target - a.at) / Math.max(1, b.at - a.at)),
+      );
+    } else {
+      const latest = this.samples[right === 0 ? 0 : this.samples.length - 1],
+        lead = Math.max(0, Math.min(0.1, (target - latest.at) / 1000));
+      this.renderPrevious = latest.snapshot;
+      this.renderCurrent = {
+        ...latest.snapshot,
+        blades: latest.snapshot.blades.map((b) => ({
+          ...b,
+          xM: b.xM + (b.active && latest.snapshot.tick > 0 ? b.vxMps * lead : 0),
+          zM: b.zM + (b.active && latest.snapshot.tick > 0 ? b.vzMps * lead : 0),
+        })),
+      };
+      this.renderAlpha = 1;
+    }
     this.sinceSnapshot += dt;
     this.alpha = Math.min(1, this.sinceSnapshot / (4 / 60));
     this.inputAge += dt;
+    if (input.discharge && !this.powerHeld) this.powerSeq++;
+    if (input.dash && !this.dashHeld) this.dashSeq++;
+    this.powerHeld = input.discharge;
+    this.dashHeld = !!input.dash;
     this.pendingDash ||= !!input.dash;
     this.pendingPower ||= input.discharge;
     if (this.inputAge >= 1 / 30 && !this.current.result) {
       this.inputAge = 0;
+      this.sent.set(this.seq + 1, now);
+      if (this.sent.size > 120)
+        this.sent.delete(this.sent.keys().next().value!);
       this.send({
         type: "input",
         matchId: this.id,
         seq: ++this.seq,
+        powerSeq: this.powerSeq,
+        dashSeq: this.dashSeq,
         input: {
           ...input,
           dash: this.pendingDash,

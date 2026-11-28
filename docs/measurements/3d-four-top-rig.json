@@ -1,5 +1,5 @@
 {
-  "elapsedMs": 4631.6669,
+  "elapsedMs": 8493.552199999998,
   "maxHeat": 39.79191276647717,
   "snapshot": {
     "tick": 720,
@@ -22,7 +22,7 @@
         "stressDamage": 0,
         "impactDamage": 15.845755741811216,
         "dischargeActive": false,
-        "dischargeReady": 0.5083333333333332,
+        "dischargeReady": 0.41833333333333333,
         "dischargeHeld": false,
         "dischargeRest": 0,
         "thermalLatched": false,
@@ -70,6 +70,8 @@
         "heatCauseUntil": 12.616666666666667,
         "mechanicalEnergyJ": 3.202285129988119,
         "discEffect": "",
+        "powerStatus": "WAIT 6s",
+        "powerCooldownSeconds": 5.816666666666666,
         "lastContactSlot": "ring"
       },
       {
@@ -138,6 +140,8 @@
         "heatCauseUntil": 12.616666666666667,
         "mechanicalEnergyJ": 3.611409788109181,
         "discEffect": "",
+        "powerStatus": "WAIT 6s",
+        "powerCooldownSeconds": 5.416666666666664,
         "lastContactSlot": "ring"
       },
       {
@@ -206,6 +210,8 @@
         "heatCauseUntil": 11.783333333333333,
         "mechanicalEnergyJ": 4.908772633452571,
         "discEffect": "",
+        "powerStatus": "WAIT 2s",
+        "powerCooldownSeconds": 1.4666666666666668,
         "lastContactSlot": "ring"
       },
       {
@@ -274,6 +280,8 @@
         "heatCauseUntil": 12.566666666666668,
         "mechanicalEnergyJ": 3.913649160890507,
         "discEffect": "",
+        "powerStatus": "WAIT 6s",
+        "powerCooldownSeconds": 5.016666666666666,
         "lastContactSlot": "disc"
       }
     ],

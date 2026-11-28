@@ -54,7 +54,7 @@ export class CloudGateway {
       c.id,
       Date.now(),
     );
-    if (!this.timer) this.timer = setInterval(() => void this.poll(), 80);
+    if (!this.timer) this.timer = setInterval(() => void this.poll(), 40);
     void this.poll();
   }
   async detach(user: string, ws: WebSocket) {
@@ -98,7 +98,7 @@ export class CloudGateway {
   }
   private async poll() {
     const interval = [...this.connections.values()].some((c) => c.fast)
-      ? 80
+      ? 40
       : 500;
     if (
       this.busy ||
@@ -113,7 +113,7 @@ export class CloudGateway {
         now = Date.now(),
         heartbeats = list.filter((c) => now - c.heartbeat > 1800);
       for (const c of heartbeats) c.heartbeat = now;
-      await Promise.all(
+      const heartbeatUpdates = Promise.all(
         heartbeats.map(async (c) => {
           const r = await this.store.run(
             "UPDATE dime.rt_presence SET heartbeat=? WHERE namespace=? AND user_id=? AND connection_id=?",
@@ -132,14 +132,15 @@ export class CloudGateway {
           c.input = undefined;
           return { user: c.user, connection: c.id, data };
         });
-      if (pending.length)
-        await this.store.run(
-          `INSERT INTO dime.rt_inputs(namespace,user_id,connection_id,data,updated) SELECT ?,r."user",r.connection,r.data,? FROM jsonb_to_recordset(?::jsonb) AS r("user" text,connection text,data jsonb) ON CONFLICT(namespace,user_id) DO UPDATE SET connection_id=excluded.connection_id,data=excluded.data,updated=excluded.updated`,
-          this.namespace,
-          now,
-          JSON.stringify(pending),
-        );
-      const messages = await this.store.all<{
+      const inputUpdate = pending.length
+        ? this.store.run(
+            `INSERT INTO dime.rt_inputs(namespace,user_id,connection_id,data,updated) SELECT ?,r."user",r.connection,r.data,? FROM jsonb_to_recordset(?::jsonb) AS r("user" text,connection text,data jsonb) ON CONFLICT(namespace,user_id) DO UPDATE SET connection_id=excluded.connection_id,data=excluded.data,updated=excluded.updated`,
+            this.namespace,
+            now,
+            JSON.stringify(pending),
+          )
+        : Promise.resolve();
+      const deliveries = this.store.all<{
         connection_id: string;
         message: unknown;
         id: string;
@@ -148,6 +149,9 @@ export class CloudGateway {
         this.namespace,
         list.map((c) => c.id),
       );
+      const [,,delivery]=await Promise.allSettled([heartbeatUpdates,inputUpdate,deliveries]);
+      if(delivery.status==='rejected')throw delivery.reason;
+      const messages=delivery.value;
       messages.sort((a, b) => Number(a.id) - Number(b.id));
       for (const m of messages) {
         const c = list.find((c) => c.id === m.connection_id);

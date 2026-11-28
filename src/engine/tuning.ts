@@ -1,5 +1,5 @@
 export const TUNING = Object.freeze({
-  version: "0.9.0-disc-teams",
+  version: "0.10.0-reliable-powers",
   fixedDtSeconds: 1 / 60,
   maxCatchupTicks: 5,
   hudHz: 15,
