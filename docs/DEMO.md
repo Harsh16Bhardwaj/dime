@@ -2,6 +2,8 @@
 
 Play: https://dime-kappa.vercel.app/
 
+The first visit opens LEARN. It demonstrates movement, clashes, heat and power; PRACTICE enters a free session. HELP replays it. The current roster also includes Aurora, Titan, Wraith and Comet; see RELEASE_0.10.md for their tradeoffs.
+
 ## Four-minute route
 
 1. Start on the menu, open Workshop and switch blades. Explore the component layers, select a saved owned build, then enter Market.

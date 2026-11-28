@@ -29,5 +29,11 @@
     "No large-audience or physical-device performance claim",
     "Human balance testing still needed"
   ],
-  "finalHudLayout": "Overlap correction pending final browser check and publication"
+  "finalHudLayout": "Desktop/mobile overlap assertions passed against the public site",
+  "finalDeployment": "dpl_EP3Zc9jq3MZ5CnU2yHLGtxz5XNMx",
+  "finalSource": "e3fb273",
+  "finalTutorialHandoff": "Live first-play lesson enters free practice, exits safely, persists completion and reopens through HELP",
+  "expectedBundle": "index-g9FXtfD_.js",
+  "pageStatus": 200,
+  "healthStatus": 200
 }
