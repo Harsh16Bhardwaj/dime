@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-28T17:10:28.314Z",
+  "url": "https://dime-kappa.vercel.app/",
+  "deployedGameplaySource": "1393558",
+  "deployment": "dpl_EKFp8nLjGRv2zBJYdxXGqeyvP8C1",
+  "units": {
+    "files": 34,
+    "passed": 159
+  },
+  "hosted": {
+    "powerAcknowledgementMs": 437,
+    "coalescedInputPackets": 40,
+    "powerSeats": 2,
+    "browserFlowsPassed": 5,
+    "serverScenariosPassed": 3,
+    "roomClients": 4,
+    "roomPassed": true
+  },
+  "localCrossRegionDiagnostic": {
+    "powerAcknowledgementMs": 2560,
+    "note": "Local gateways and worker connected to a remote database; separate topology, not a before/after comparison"
+  },
+  "simulation": {
+    "fixtures": 4,
+    "traffic": "Synthetic seeded bot fixtures, not human balance evidence"
+  },
+  "limits": [
+    "Single leased worker and PostgreSQL bridge",
+    "No large-audience or physical-device performance claim",
+    "Human balance testing still needed"
+  ],
+  "finalHudLayout": "Overlap correction pending final browser check and publication"
+}
