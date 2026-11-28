@@ -1,0 +1,18 @@
+{
+  "competingSpends": [
+    "fulfilled",
+    "rejected"
+  ],
+  "finalBalance": 80,
+  "ledgerEntries": 2,
+  "retryBalance": 180,
+  "retryPurchaseEvents": 1,
+  "staleUpgradeRequests": [
+    "fulfilled",
+    "rejected"
+  ],
+  "upgradeBalance": 140,
+  "upgradeLevel": 2,
+  "activeProfileUnaffected": true,
+  "recordedAt": "2026-11-27T15:40:41.828Z"
+}

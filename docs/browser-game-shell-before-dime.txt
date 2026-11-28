@@ -1,0 +1,25 @@
+import { test, expect } from "@playwright/test";
+test("game menus, saved carousel, indicators and bounded viewports", async ({ page }) => {
+ const errors: string[]=[]; page.on("pageerror",e=>errors.push(e.message));
+ await page.goto('/#home'); await expect(page.locator('.menu-play')).toBeVisible();
+ await page.waitForTimeout(1200); await page.screenshot({path:'docs/measurements/game-menu.png'});
+ await page.goto('/#workshop'); await page.getByLabel('Next component',{exact:true}).click();
+ const name=await page.locator('.carousel-choice h3').innerText(); await page.reload();
+ await expect(page.locator('.carousel-choice h3')).toHaveText(name);
+ await page.screenshot({path:'docs/measurements/game-workshop.png'});
+ await page.getByRole('button',{name:'Details',exact:true}).click(); await expect(page.getByRole('dialog')).toContainText('Inertia'); await page.getByLabel('Close details').click();
+ for(const size of [{width:1440,height:900},{width:390,height:844},{width:390,height:568},{width:844,height:390}]) {
+  await page.setViewportSize(size);
+  for(const route of ['home','workshop','market','results']) {await page.goto('/#'+route); await page.waitForTimeout(100);
+   expect(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight && document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+   if(route==='workshop') {const b=(await page.getByRole('link',{name:'USE IN ARENA ↗',exact:true}).boundingBox())!;expect(b.y+b.height).toBeLessThanOrEqual(size.height-60);
+    if(size.width===390&&size.height===844) await page.screenshot({path:'docs/measurements/game-workshop-mobile.png'});}
+  }
+ }
+ await page.setViewportSize({width:1440,height:900}); await page.goto('/#practice');
+ await page.getByRole('button',{name:'Launch',exact:true}).click(); await page.waitForTimeout(2100); await page.screenshot({path:'docs/measurements/game-launch.png'}); await expect(page.locator('.launch-countdown')).toHaveCount(0,{timeout:8000});
+ await expect(page.getByLabel('Player integrity',{exact:true})).toBeVisible();
+ await page.waitForTimeout(6500); await page.keyboard.down('Space'); await page.waitForTimeout(400); await page.keyboard.up('Space');
+ await page.screenshot({path:'docs/measurements/game-arena.png'});
+ expect(errors).toEqual([]);
+});

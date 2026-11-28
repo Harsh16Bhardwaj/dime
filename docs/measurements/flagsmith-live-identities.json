@@ -1,0 +1,55 @@
+{
+  "recordedAt": "2026-11-27T17:16:26.714Z",
+  "source": "Flagsmith Edge API live identity evaluation",
+  "traffic": "Synthetic test UUIDs; not human player behavior",
+  "samples": [
+    {
+      "id": "2c786a53-f2c9-469e-bbef-4a52e0d091eb",
+      "focus": "ring_first",
+      "adPolicy": "menu_return",
+      "adsEnabled": false
+    },
+    {
+      "id": "0febe538-e8c4-46a1-a29c-b9fe0b0e03a7",
+      "focus": "balanced",
+      "adPolicy": "menu_return",
+      "adsEnabled": false
+    },
+    {
+      "id": "1c6302c5-53ae-4301-b44d-4bdda122008c",
+      "focus": "disc_first",
+      "adPolicy": "none",
+      "adsEnabled": false
+    },
+    {
+      "id": "87fb1787-65ee-4e39-b6f7-4161de0ec8df",
+      "focus": "ring_first",
+      "adPolicy": "post_match",
+      "adsEnabled": false
+    },
+    {
+      "id": "1d8eb5b3-ca1b-4b95-9040-22eba669a773",
+      "focus": "balanced",
+      "adPolicy": "post_match",
+      "adsEnabled": false
+    },
+    {
+      "id": "933ca7e4-d2e6-459d-a163-4f6c24926d6f",
+      "focus": "balanced",
+      "adPolicy": "menu_return",
+      "adsEnabled": false
+    },
+    {
+      "id": "7f218c40-7dc9-4d3a-93b2-5654f39e9af4",
+      "focus": "disc_first",
+      "adPolicy": "post_win",
+      "adsEnabled": false
+    },
+    {
+      "id": "ef361590-1f28-4fb5-8da1-f491d9a83e3c",
+      "focus": "disc_first",
+      "adPolicy": "menu_return",
+      "adsEnabled": false
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { Scene } from "./Scene";
+import { Results } from "./Results";
+const Practice = lazy(() =>
+  import("./Practice").then((module) => ({ default: module.Practice })),
+);
+import type { PracticeReport } from "./Practice";
+import { STARTER, CHALLENGER } from "../domain/catalogue";
+import type { BladeBuild } from "../domain/catalogue";
+import { Workshop } from "./Workshop";
+import { ownedBuild } from "../domain/economy";
+import { useProfiles } from "../services/useProfiles";
+import { ProfileBar } from "./ProfileBar";
+import { Market } from "./Market";
+import type { MatchConfig } from "../engine/contracts";
+import { deriveBuild } from "../domain/build";
+type Route = "home" | "workshop" | "practice" | "battle" | "market" | "results";
+function routeFromHash(): Route {
+  const value = window.location.hash.slice(1);
+  return ["home", "workshop", "practice", "battle", "market", "results"].includes(value)
+    ? (value as Route)
+    : "home";
+}
+const labels: Record<Route, string> = {
+  home: "Home",
+  workshop: "Workshop",
+  practice: "Practice arena",
+  results: "Results",
+  battle: "Battle",
+  market: "Market & garage",
+};
+export function App() {
+  const account = useProfiles();
+  const [rewardNotice, setRewardNotice] = useState("");
+  const [muted, setMuted] = useState(() => localStorage.getItem("spinforge-muted") !== "false");
+  const [volume, setVolume] = useState(() => Math.max(0, Math.min(1, Number(localStorage.getItem("spinforge-volume") ?? 0.4))));
+  const [lastResult, setLastResult] = useState<PracticeReport | null>(null);
+  const [route, setRoute] = useState<Route>(routeFromHash);
+  const [quality, setQuality] = useState<"auto" | "low">("auto");
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [metrics, setMetrics] = useState({ calls: 0, triangles: 0 });
+  useEffect(() => {
+    const change = () => setRoute(routeFromHash());
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+  const updateMetrics = useCallback(
+    (calls: number, triangles: number) =>
+      setMetrics((prev) =>
+        prev.calls === calls && prev.triangles === triangles
+          ? prev
+          : { calls, triangles },
+      ),
+    [],
+  );
+  const [build, setBuild] = useState<BladeBuild>(() => structuredClone(STARTER));
+  const registerBattle = async (config: MatchConfig) => {
+    if (!account.profile) throw new Error("Choose a local profile first.");
+    const matchId = crypto.randomUUID();
+    await account.act(account.profile.id, { type: "register-match", matchId, mode: "career", config }, "start:" + matchId);
+    setRewardNotice(""); return matchId;
+  };
+  const finish = useCallback((report: PracticeReport) => {
+    setLastResult(report);
+    if (report.mode !== "career" || report.isReplay || !report.profileId || !report.matchId || !report.snapshot.result) return;
+    const result = report.snapshot.result;
+    setRewardNotice("Saving local match reward…");
+    void account.act(report.profileId, { type: "reward", matchId: report.matchId, result }, "reward:" + report.matchId)
+      .then(() => setRewardNotice("Match reward saved: +" + (15 + (result.winnerId === "player" ? 25 : 0)) + " credits. Replays cannot reward again."))
+      .catch(e => setRewardNotice("Reward could not be saved: " + String(e) + ". Keep the result open and use Retry reward."));
+  }, [account.act]);
+  return (
+    <div className="app">
+      <header className="header">
+        <a href="#home" className="brand" aria-label="SpinForge home">
+          <span className="brand-mark">
+            S<span>F</span>
+          </span>
+          <span>
+            SPIN<span>FORGE</span>
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          {(Object.keys(labels) as Route[]).map((r) => (
+            <a
+              key={r}
+              href={`#${r}`}
+              aria-current={route === r ? "page" : undefined}
+            >
+              {labels[r]}
+            </a>
+          ))}
+        </nav>
+        <span className="edition">
+          TRACK 01 <b> / </b> LOCAL ARENA
+        </span>
+      </header>
+      <main>
+        <ProfileBar account={account} />
+        {rewardNotice && <div className="reward-notice" role="status">{rewardNotice}{rewardNotice.includes("could not") && lastResult && <button onClick={() => finish(lastResult)}>Retry reward</button>}</div>}
+        <div className="page-heading">
+          <div>
+            <p className="eyebrow">ORIGINAL BLADES. YOUR OWN EDGE.</p>
+            <h1>
+              {route === "workshop" ? (
+                <>
+                  Built from <em>the core up.</em>
+                </>
+              ) : (route === "practice" || route === "battle") ? (
+                <>
+                  Find your <em>rhythm.</em>
+                </>
+              ) : route === "results" ? (
+                <>
+                  Every round <em>has a story.</em>
+                </>
+              ) : (
+                <>
+                  Small blades.
+                  <br className="mobile-break" /> <em>Big energy.</em>
+                </>
+              )}
+            </h1>
+          </div>
+          <div className="sprint-tag">
+            <span className="tag-symbol">◈</span>
+            <div>
+              SPRINTS 4–5<span>Arena & progression</span>
+            </div>
+          </div>
+        </div>
+        <div className="preview-notice">
+          <span className="notice-badge">PREVIEW</span>
+          <span>
+            Four-top battles, finite Discharge and a garage of your own. Practice is free; Battles use owned equipment and earn local credits.
+          </span>
+        </div>
+        {route === "market" ? <Market profile={account.profile} act={account.act} quality={quality} reducedMotion={reducedMotion} onMetrics={updateMetrics} /> : route === "battle" && !account.profile ? <section className="empty-results"><h2>Choose your local profile.</h2><p>Create or select a profile above to battle with owned components. You can enter free Practice anytime.</p><a href="#practice" className="button primary">Free practice</a></section> : (route === "practice" || route === "battle") ? (
+          <Suspense
+            fallback={
+              <div className="scene-loading">Loading practice engine…</div>
+            }
+          >
+            <Practice
+              key={route + (route === "battle" ? account.profile?.id ?? "" : "")}
+              mode={route === "battle" ? "career" : "practice"}
+              profile={account.profile ?? undefined}
+              register={registerBattle}
+              muted={muted}
+              volume={volume}
+              quality={quality}
+              reducedMotion={reducedMotion}
+              onMetrics={updateMetrics}
+              onResult={finish}
+              build={route === "battle" && account.profile ? ownedBuild(account.profile) : build}
+            />
+          </Suspense>
+        ) : route === "results" ? (
+          <Results report={lastResult} />
+        ) : route === "workshop" ? (
+          <Workshop build={build} onBuild={setBuild} quality={quality} reducedMotion={reducedMotion} onMetrics={updateMetrics} />
+        ) : (
+          <>
+            <section className="arena-layout">
+              <aside className="fighter-card cobalt">
+                <div className="fighter-tag">
+                  PLAYER BUILD <span>01</span>
+                </div>
+                <h2>Cobalt</h2>
+                <p>Balanced by design.</p>
+                <div
+                  className="blade-mini"
+                  role="img"
+                  aria-label="Cobalt original molded-plastic blade"
+                >
+                  <Scene
+                    mode="workshop"
+                    build={STARTER}
+                    thumbnail
+                    reducedMotion
+                    quality={quality}
+                    onMetrics={() => {}}
+                  />
+                </div>
+                <div className="fighter-spec">
+                  <span>
+                    CORE<strong>Pulse</strong>
+                  </span>
+                  <span>
+                    MASS
+                    <strong>
+                      45.0 <small>g</small>
+                    </strong>
+                  </span>
+                </div>
+                <div className="component-caption">
+                  Plain ring · Basic disc
+                  <br />
+                  Seed hub · Pin tip
+                </div>
+                <a
+                  href="#workshop"
+                  className="text-link"
+                  onClick={() => setBuild(structuredClone(STARTER))}
+                >
+                  Inspect build <span>＋</span>
+                </a>
+              </aside>
+              <div className="arena-panel">
+                <div className="panel-topline">
+                  <span>THE STARTING BOWL</span>
+                  <span>1.80 M DIAMETER</span>
+                </div>
+                <div
+                  className="arena-canvas"
+                  role="img"
+                  aria-label="Spacious light bowl stadium with two original 3D spinning tops and four orange ring-out pockets"
+                >
+                  <Scene
+                    mode="arena"
+                    quality={quality}
+                    reducedMotion={reducedMotion}
+                    onMetrics={updateMetrics}
+                  />
+                  <div className="arena-watermark">
+                    SPINFORGE<span>OPEN PRACTICE / DESIGN STUDY</span>
+                  </div>
+                </div>
+                <div className="arena-caption">
+                  <span>
+                    <i /> STATIC ARENA PREVIEW
+                  </span>
+                  <span>Nominal blade Ø 65 mm · physical scale</span>
+                </div>
+              </div>
+              <aside className="fighter-card ember">
+                <div className="fighter-tag">
+                  RIVAL BUILD <span>02</span>
+                </div>
+                <h2>Ember</h2>
+                <p>A sharper silhouette.</p>
+                <div
+                  className="blade-mini"
+                  role="img"
+                  aria-label="Ember original molded-plastic blade"
+                >
+                  <Scene
+                    mode="workshop"
+                    build={CHALLENGER}
+                    thumbnail
+                    reducedMotion
+                    quality={quality}
+                    onMetrics={() => {}}
+                  />
+                </div>
+                <div className="fighter-spec">
+                  <span>
+                    CORE<strong>Surge</strong>
+                  </span>
+                  <span>
+                    MASS
+                    <strong>
+                      {(deriveBuild(CHALLENGER).massKg * 1000).toFixed(1)}{" "}
+                      <small>g</small>
+                    </strong>
+                  </span>
+                </div>
+                <div className="component-caption">
+                  Fang ring · Orbit disc
+                  <br />
+                  Anchor hub · Rush tip
+                </div>
+                <a
+                  href="#workshop"
+                  className="text-link"
+                  onClick={() => setBuild(structuredClone(CHALLENGER))}
+                >
+                  Inspect build <span>＋</span>
+                </a>
+              </aside>
+            </section>
+            <section className="checkpoint-bar">
+              <div>
+                <p className="eyebrow">FIRST, FIND THE FEEL.</p>
+                <h2>A clear stage for the next round.</h2>
+                <p>
+                  Five visible layers. Two original silhouettes. Room to move.
+                </p>
+              </div>
+              <div className="checkpoint-actions">
+                <a className="button primary" href="#workshop">
+                  Open workshop <span>＋</span>
+                </a>
+                {route === "home" ? (
+                  <a className="button secondary" href="#practice">
+                    Enter practice
+                  </a>
+                ) : (
+                  <span className="not-ready">
+                    Combat & builds now available
+                  </span>
+                )}
+              </div>
+            </section>
+          </>
+        )}
+        <footer className="footer">
+          <span>
+            SPINFORGE <b> / </b> SPRINTS 4–5 CHECKPOINT
+          </span>
+          <div className="preferences">
+            <label><input type="checkbox" checked={muted} onChange={e => { setMuted(e.target.checked); localStorage.setItem("spinforge-muted", String(e.target.checked)); }} />Mute audio</label>
+            <label>Volume<input aria-label="Audio volume" type="range" min="0" max="1" step="0.05" value={volume} onChange={e => { setVolume(Number(e.target.value)); localStorage.setItem("spinforge-volume", e.target.value); }} /></label>
+            <label>
+              Quality{" "}
+              <select
+                value={quality}
+                onChange={(e) => setQuality(e.target.value as "auto" | "low")}
+              >
+                <option value="auto">Adaptive DPR 1–1.5</option>
+                <option value="low">Low · DPR 1</option>
+              </select>
+            </label>
+            <label className="motion-label">
+              <input
+                type="checkbox"
+                checked={reducedMotion}
+                onChange={(e) => setReducedMotion(e.target.checked)}
+              />
+              Reduced motion
+            </label>
+          </div>
+          <span
+            className="render-stats"
+            title="Observed renderer counters for the main 3D view; not an FPS measurement"
+          >
+            {metrics.calls
+              ? `${metrics.calls} draws · ${metrics.triangles.toLocaleString()} triangles`
+              : "Initializing WebGL"}
+          </span>
+        </footer>
+      </main>
+    </div>
+  );
+}

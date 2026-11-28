@@ -1,0 +1,9 @@
+import {test,expect} from '@playwright/test';
+test('rival choice, dash, brace and exit work through the rendered arena',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/#arena');await page.getByRole('button',{name:'IRON BOWL',exact:true}).click();
+ for(const size of [{width:1440,height:900},{width:390,height:568},{width:844,height:390}]){await page.setViewportSize(size);for(const box of await page.locator('.mode-cards button,.rival-choices button').evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {y:r.y,bottom:r.bottom};}))){expect(box.y).toBeGreaterThanOrEqual(0);expect(box.bottom).toBeLessThanOrEqual(size.height);}}
+ await page.setViewportSize({width:1440,height:900});await page.getByRole('button',{name:'WARDEN',exact:true}).click();await page.screenshot({path:'docs/measurements/tactics-rivals.png'});await page.getByRole('button',{name:'Practice',exact:true}).click();await expect(page.getByLabel('Player integrity',{exact:true})).toBeVisible();await expect(page.locator('.launch-countdown')).toBeVisible();await expect(page.locator('.launch-countdown')).toHaveCount(0,{timeout:15000});await page.waitForTimeout(250);
+ await page.keyboard.down('KeyD');await page.keyboard.down('ShiftLeft');await page.waitForTimeout(120);await page.keyboard.up('ShiftLeft');await page.keyboard.up('KeyD');await expect(page.getByRole('button',{name:'Dash',exact:true})).toBeDisabled();
+ await page.waitForTimeout(900);await page.keyboard.down('KeyQ');await expect(page.locator('.fighter-status').first()).toContainText('BRACING');await page.screenshot({path:'docs/measurements/tactics-brace.png'});await page.keyboard.up('KeyQ');
+ await page.keyboard.press('Escape');await page.getByRole('button',{name:'Return to Arena',exact:true}).click();await expect(page.getByRole('button',{name:'WARDEN',exact:true})).toHaveAttribute('aria-pressed','true');expect(errors).toEqual([]);
+});

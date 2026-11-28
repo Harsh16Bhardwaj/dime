@@ -1,0 +1,40 @@
+{
+  "at": "2026-11-28T10:51:29.691Z",
+  "unitTests": {
+    "passed": 129,
+    "failed": 0
+  },
+  "serverIntegration": {
+    "passed": 2,
+    "failed": 0,
+    "scope": [
+      "Neon accounts",
+      "idempotent purchases",
+      "friends",
+      "private invites",
+      "queue",
+      "server simulation",
+      "natural match rewards",
+      "forfeit XP protection"
+    ]
+  },
+  "browser": {
+    "passed": 1,
+    "failed": 0,
+    "scope": [
+      "registration",
+      "saved equipment",
+      "market purchase",
+      "two-player room",
+      "duel result",
+      "mobile wallet bounds"
+    ],
+    "traffic": "temporary synthetic accounts; exact IDs cleaned after tests"
+  },
+  "typecheck": "passed",
+  "lint": "passed",
+  "build": "passed with existing large-bundle warnings",
+  "databaseCredentialInClientBundle": false,
+  "launcher": "API and Vite running together; localhost and LAN health passed",
+  "publicDeployment": false
+}

@@ -1,0 +1,16 @@
+{
+  "browser": "158.0.8127.88",
+  "platform": "win32",
+  "desktop": {
+    "width": 1440,
+    "height": 1000
+  },
+  "mobileEmulation": {
+    "width": 390,
+    "height": 844
+  },
+  "resultText": "spin-out · 63.8 seconds · Seed 42",
+  "pageErrors": [],
+  "recordedAt": "2026-11-27T13:00:00.340Z",
+  "note": "Headless local Chrome with real WebGL; mouse pointer at mobile viewport, no physical touch device or FPS benchmark."
+}

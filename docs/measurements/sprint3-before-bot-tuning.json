@@ -1,0 +1,487 @@
+{
+  "generatedAt": "2026-11-27T12:49:09.640Z",
+  "environment": {
+    "node": "v22.13.1",
+    "platform": "win32"
+  },
+  "description": "Headless axial rigs and 60 deterministic bot fights; not player balance or browser FPS.",
+  "elapsedMatrixMs": 47827.1907,
+  "metrics": {
+    "Balanced": {
+      "massG": 45.00000000000001,
+      "inertia": 0.000019710000000000003,
+      "idleSeconds": 74.6,
+      "launchRpm": 7981.693377153408,
+      "acceleration": 1.699385829269886,
+      "turnSpeed": 0.38426223397254944,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "Attack": {
+      "massG": 45.50000000000001,
+      "inertia": 0.00002022,
+      "idleSeconds": 72.91666666666667,
+      "launchRpm": 7880.391184864066,
+      "acceleration": 1.831970326602459,
+      "turnSpeed": 0.41009247303009033,
+      "oneSecondTransferJ": 2.519999999999998,
+      "heatC": 37.65017014840934,
+      "remainingChargeJ": 0
+    },
+    "Tank": {
+      "massG": 56,
+      "inertia": 0.00002231,
+      "idleSeconds": 81.43333333333334,
+      "launchRpm": 7502.198777884436,
+      "acceleration": 1.324666142463684,
+      "turnSpeed": 0.30699431896209717,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "Stamina": {
+      "massG": 47.49999999999999,
+      "inertia": 0.000023840000000000002,
+      "idleSeconds": 92.16666666666667,
+      "launchRpm": 7257.4696213864945,
+      "acceleration": 1.3685538992285728,
+      "turnSpeed": 0.3168283700942993,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "Nimble": {
+      "massG": 45.00000000000001,
+      "inertia": 0.00001972,
+      "idleSeconds": 71.98333333333333,
+      "launchRpm": 7979.669364599717,
+      "acceleration": 1.8523173406720161,
+      "turnSpeed": 0.4139268398284912,
+      "oneSecondTransferJ": 2.519999999999998,
+      "heatC": 37.65017014840934,
+      "remainingChargeJ": 0
+    },
+    "Recovery": {
+      "massG": 48.99999999999999,
+      "inertia": 0.00002302,
+      "idleSeconds": 84.48333333333333,
+      "launchRpm": 7385.598464420437,
+      "acceleration": 1.513918675482273,
+      "turnSpeed": 0.3471837639808655,
+      "oneSecondTransferJ": 1.5300000000000011,
+      "heatC": 28.189545648239527,
+      "remainingChargeJ": 4.199999999999985
+    }
+  },
+  "variants": {
+    "reserve": {
+      "massG": 47,
+      "inertia": 0.00001987,
+      "idleSeconds": 76.41666666666667,
+      "launchRpm": 7949.492768299795,
+      "acceleration": 1.5782695636153221,
+      "turnSpeed": 0.35990139842033386,
+      "oneSecondTransferJ": 1.5300000000000011,
+      "heatC": 28.189545648239527,
+      "remainingChargeJ": 4.199999999999985
+    },
+    "halo": {
+      "massG": 46,
+      "inertia": 0.00002071,
+      "idleSeconds": 77.43333333333334,
+      "launchRpm": 7786.60784008123,
+      "acceleration": 1.6624751687049866,
+      "turnSpeed": 0.3771398365497589,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "dense": {
+      "massG": 52,
+      "inertia": 0.00002091,
+      "idleSeconds": 77.66666666666667,
+      "launchRpm": 7749.279687232003,
+      "acceleration": 1.4265311881899834,
+      "turnSpeed": 0.3284725546836853,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "bastion": {
+      "massG": 48.00000000000001,
+      "inertia": 0.000020110000000000002,
+      "idleSeconds": 75.63333333333334,
+      "launchRpm": 7901.914329363316,
+      "acceleration": 1.593184880912304,
+      "turnSpeed": 0.3629376292228699,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "glide": {
+      "massG": 44.50000000000001,
+      "inertia": 0.000019690000000000003,
+      "idleSeconds": 80.5,
+      "launchRpm": 7985.746027009438,
+      "acceleration": 1.460728906095028,
+      "turnSpeed": 0.33568015694618225,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "pulse": {
+      "massG": 45.00000000000001,
+      "inertia": 0.000019710000000000003,
+      "idleSeconds": 74.6,
+      "launchRpm": 7981.693377153408,
+      "acceleration": 1.699385829269886,
+      "turnSpeed": 0.38426223397254944,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "surge": {
+      "massG": 44.50000000000001,
+      "inertia": 0.0000197,
+      "idleSeconds": 74.56666666666666,
+      "launchRpm": 7983.7189306379005,
+      "acceleration": 1.7184798046946526,
+      "turnSpeed": 0.3880508840084076,
+      "oneSecondTransferJ": 2.519999999999998,
+      "heatC": 37.65017014840934,
+      "remainingChargeJ": 0
+    },
+    "plain": {
+      "massG": 45.00000000000001,
+      "inertia": 0.000019710000000000003,
+      "idleSeconds": 74.6,
+      "launchRpm": 7981.693377153408,
+      "acceleration": 1.699385829269886,
+      "turnSpeed": 0.38426223397254944,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "fang": {
+      "massG": 45.50000000000001,
+      "inertia": 0.00002021,
+      "idleSeconds": 75.56666666666666,
+      "launchRpm": 7882.340570468371,
+      "acceleration": 1.6807184368371964,
+      "turnSpeed": 0.3805948793888092,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "basic": {
+      "massG": 45.00000000000001,
+      "inertia": 0.000019710000000000003,
+      "idleSeconds": 74.6,
+      "launchRpm": 7981.693377153408,
+      "acceleration": 1.699385829269886,
+      "turnSpeed": 0.38426223397254944,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "orbit": {
+      "massG": 46,
+      "inertia": 0.00002271,
+      "idleSeconds": 82.15,
+      "launchRpm": 7435.835697930521,
+      "acceleration": 1.6625162959098816,
+      "turnSpeed": 0.3774757981300354,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "seed": {
+      "massG": 45.00000000000001,
+      "inertia": 0.000019710000000000003,
+      "idleSeconds": 74.6,
+      "launchRpm": 7981.693377153408,
+      "acceleration": 1.699385829269886,
+      "turnSpeed": 0.38426223397254944,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "anchor": {
+      "massG": 46.00000000000001,
+      "inertia": 0.000019860000000000003,
+      "idleSeconds": 74.98333333333333,
+      "launchRpm": 7951.493899298968,
+      "acceleration": 1.6624468937516212,
+      "turnSpeed": 0.37691015005111694,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "pin": {
+      "massG": 45.00000000000001,
+      "inertia": 0.000019710000000000003,
+      "idleSeconds": 74.6,
+      "launchRpm": 7981.693377153408,
+      "acceleration": 1.699385829269886,
+      "turnSpeed": 0.38426223397254944,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    },
+    "rush": {
+      "massG": 45.50000000000001,
+      "inertia": 0.000019730000000000003,
+      "idleSeconds": 72.01666666666667,
+      "launchRpm": 7977.646891024056,
+      "acceleration": 1.8319626152515411,
+      "turnSpeed": 0.410031795501709,
+      "oneSecondTransferJ": 2.4000000000000017,
+      "heatC": 32.07748577695391,
+      "remainingChargeJ": 1.0000000000000062
+    }
+  },
+  "impacts": {
+    "reserve": {
+      "dealt": 8.439028857937236,
+      "received": 8.42320638748812,
+      "contactLossJ": 0.6905203726034737,
+      "reboundMps": 0.5606487393379211,
+      "wobble": 0.1005879456600727
+    },
+    "halo": {
+      "dealt": 6.868389011664322,
+      "received": 7.570295028643063,
+      "contactLossJ": 0.6009338766708454,
+      "reboundMps": 0.5763739347457886,
+      "wobble": 0.1005879456600727
+    },
+    "dense": {
+      "dealt": 8.538770228930455,
+      "received": 8.066750708065591,
+      "contactLossJ": 0.6697271246371594,
+      "reboundMps": 0.4864974915981293,
+      "wobble": 0.1005879456600727
+    },
+    "bastion": {
+      "dealt": 8.462303285390595,
+      "received": 8.1855692678731,
+      "contactLossJ": 0.6766582072925975,
+      "reboundMps": 0.545221745967865,
+      "wobble": 0.10654187281153946
+    },
+    "glide": {
+      "dealt": 8.314399506787648,
+      "received": 8.315899528469862,
+      "contactLossJ": 0.6817235357620706,
+      "reboundMps": 0.6006243228912354,
+      "wobble": 0.1036537840590552
+    },
+    "pulse": {
+      "dealt": 8.36261904831827,
+      "received": 8.36261904831827,
+      "contactLossJ": 0.6855535238651165,
+      "reboundMps": 0.5924631953239441,
+      "wobble": 0.09986442593376539
+    },
+    "surge": {
+      "dealt": 8.314927016345502,
+      "received": 8.315899528469862,
+      "contactLossJ": 0.6817235357620706,
+      "reboundMps": 0.6006243228912354,
+      "wobble": 0.1036537840590552
+    },
+    "plain": {
+      "dealt": 8.36261904831827,
+      "received": 8.36261904831827,
+      "contactLossJ": 0.6855535238651165,
+      "reboundMps": 0.5924631953239441,
+      "wobble": 0.09986442593376539
+    },
+    "fang": {
+      "dealt": 10.679449576746405,
+      "received": 8.796386027793348,
+      "contactLossJ": 0.7715970061300206,
+      "reboundMps": 0.5843490362167358,
+      "wobble": 0.1004161612008
+    },
+    "basic": {
+      "dealt": 8.36261904831827,
+      "received": 8.36261904831827,
+      "contactLossJ": 0.6855535238651165,
+      "reboundMps": 0.5924631953239441,
+      "wobble": 0.09986442593376539
+    },
+    "orbit": {
+      "dealt": 8.703078252515814,
+      "received": 8.42320638748812,
+      "contactLossJ": 0.6905203726034737,
+      "reboundMps": 0.5763927102088928,
+      "wobble": 0.09652361510313828
+    },
+    "seed": {
+      "dealt": 8.36261904831827,
+      "received": 8.36261904831827,
+      "contactLossJ": 0.6855535238651165,
+      "reboundMps": 0.5924631953239441,
+      "wobble": 0.09986442593376539
+    },
+    "anchor": {
+      "dealt": 8.437937260682212,
+      "received": 8.42320638748812,
+      "contactLossJ": 0.6905203726034737,
+      "reboundMps": 0.5763927102088928,
+      "wobble": 0.09156758262888862
+    },
+    "pin": {
+      "dealt": 8.36261904831827,
+      "received": 8.36261904831827,
+      "contactLossJ": 0.6855535238651165,
+      "reboundMps": 0.5924631953239441,
+      "wobble": 0.09986442593376539
+    },
+    "rush": {
+      "dealt": 8.410561760562684,
+      "received": 8.408821204998095,
+      "contactLossJ": 0.6893410994008442,
+      "reboundMps": 0.5843862295150757,
+      "wobble": 0.1004161612008
+    }
+  },
+  "matrix": {
+    "recipes": {
+      "count": 243,
+      "massG": [
+        44.00000000000001,
+        58.5
+      ],
+      "uniqueSignatures": 243
+    },
+    "seeds": [
+      42,
+      137
+    ],
+    "cells": [
+      {
+        "a": "Balanced",
+        "b": "Attack",
+        "aWins": 4,
+        "bWins": 0,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Balanced",
+        "b": "Tank",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Balanced",
+        "b": "Stamina",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Balanced",
+        "b": "Nimble",
+        "aWins": 4,
+        "bWins": 0,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Balanced",
+        "b": "Recovery",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Attack",
+        "b": "Tank",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Attack",
+        "b": "Stamina",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Attack",
+        "b": "Nimble",
+        "aWins": 4,
+        "bWins": 0,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Attack",
+        "b": "Recovery",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Tank",
+        "b": "Stamina",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Tank",
+        "b": "Nimble",
+        "aWins": 4,
+        "bWins": 0,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Tank",
+        "b": "Recovery",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Stamina",
+        "b": "Nimble",
+        "aWins": 4,
+        "bWins": 0,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Stamina",
+        "b": "Recovery",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      },
+      {
+        "a": "Nimble",
+        "b": "Recovery",
+        "aWins": 0,
+        "bWins": 4,
+        "draws": 0,
+        "matches": 4
+      }
+    ]
+  }
+}

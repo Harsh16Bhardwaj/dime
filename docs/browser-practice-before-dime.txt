@@ -1,0 +1,11 @@
+import {expect,test} from "@playwright/test";
+test('arena pointer control, buildup, release and pause',async({page})=>{
+ await page.goto('/#practice');await page.getByRole('button',{name:'Launch',exact:true}).click();await expect(page.locator('.launch-countdown')).toHaveCount(0,{timeout:8000});
+ const pad=page.getByRole('group',{name:/Analog steering pad/});const b=(await pad.boundingBox())!;
+ await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width*.8,b.y+b.height/2);await page.waitForTimeout(200);await page.mouse.up();
+ await expect(page.locator('.joystick-knob')).toHaveAttribute('style',/translate\(0px,\s*0px\)/);
+ await page.waitForTimeout(6200);await expect(page.getByRole('button',{name:'Hold Discharge'})).toHaveClass(/charged/);
+ await page.keyboard.down('Space');await page.waitForTimeout(300);await page.keyboard.up('Space');await page.waitForTimeout(100);
+ await expect(page.getByRole('button',{name:'Hold Discharge'})).not.toHaveClass(/charged/);
+ await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'Resume practice',exact:true})).toBeVisible();await page.getByRole('button',{name:'Resume practice',exact:true}).click();
+});

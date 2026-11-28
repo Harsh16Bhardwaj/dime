@@ -1,0 +1,24 @@
+{
+  "connectedAt": "2026-11-27T17:15:21.095Z",
+  "organisationId": 42489,
+  "projectId": 56844,
+  "environmentId": 121614,
+  "organisationName": "DIME",
+  "environmentName": "DIME Local Demo",
+  "plan": "free",
+  "managementCredentialStoredInGame": false,
+  "weights": {
+    "onboarding_focus_v1": {
+      "ring_first": 33.33,
+      "disc_first": 33.33,
+      "balanced": 33.34
+    },
+    "ad_policy_v1": {
+      "none": 25,
+      "menu_return": 25,
+      "post_win": 25,
+      "post_match": 25
+    }
+  },
+  "adsDefaultEnabled": false
+}

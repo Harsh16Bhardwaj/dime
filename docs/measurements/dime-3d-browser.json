@@ -1,0 +1,30 @@
+{
+  "errors": [],
+  "gauges": [
+    {
+      "name": "Player integrity",
+      "value": "101.48879349268144"
+    },
+    {
+      "name": "Player core",
+      "value": "3.8000000000000003"
+    },
+    {
+      "name": "Player heat",
+      "value": "10.356792130169502"
+    },
+    {
+      "name": "Rival integrity",
+      "value": "96.0527516018115"
+    },
+    {
+      "name": "Rival core",
+      "value": "2.1"
+    },
+    {
+      "name": "Rival heat",
+      "value": "32.087361412470926"
+    }
+  ],
+  "telemetry": "Frame delivery 118.0 FPS · mean 8.47 ms · p95 16.70 ms · DPR 1.00 · simulation mean 2.653 ms/tick · max 129.500 ms · geometries 58 · textures 5 · active worlds 1"
+}

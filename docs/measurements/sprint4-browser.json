@@ -1,0 +1,14 @@
+{
+  "browser": "158.0.8127.88",
+  "counters": "Frame delivery 104.1 FPS · mean 9.61 ms · p95 21.10 ms · DPR 1.00 · simulation mean 0.723 ms/tick · max 108.300 ms · geometries 77 · textures 1 · active worlds 1",
+  "outcome": "PRACTICE OR REPLAY / NO REWARDS\n\nRival takes the round.\n\nspin-out · 68.6 seconds · Seed 42\n\nRematch\nReplay inputs\nView results",
+  "rematches": 10,
+  "afterRouteWorlds": {
+    "created": 11,
+    "disposed": 11,
+    "active": 0
+  },
+  "pageErrors": [],
+  "recordedAt": "2026-11-27T15:37:35.293Z",
+  "note": "Local headless Chrome; sampled RAF delivery and CPU step timing, not physical device or GPU frame-time proof."
+}

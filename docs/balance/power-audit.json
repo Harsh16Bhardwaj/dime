@@ -1,0 +1,197 @@
+{
+  "generatedAt": "2026-11-28T05:14:32.008Z",
+  "designVersion": "power-design-1.0.0",
+  "status": "Mathematical authoring audit only; no 3D battles or human win rates simulated",
+  "partCount": 40,
+  "combinations": 32768,
+  "legalByStatBudget": 29058,
+  "overBudget": 3710,
+  "minBasePower": 542,
+  "maxBasePower": 634,
+  "maxUpgradedPower": 754,
+  "maxRawLoadPoints": 474.4,
+  "maxStatAtFullUpgrades": {
+    "attack": 96,
+    "defense": 94,
+    "stamina": 96,
+    "endurance": 96,
+    "stability": 92,
+    "aerodynamics": 96,
+    "grip": 94
+  },
+  "strongestBaseExample": {
+    "core": "bulwark-core",
+    "ring": "bulwark-ring",
+    "disc": "bulwark-disc",
+    "hub": "bulwark-hub",
+    "tip": "bulwark-tip"
+  },
+  "ratingAndPriceParetoDominance": [],
+  "families": [
+    {
+      "family": "bulwark",
+      "base": 634,
+      "max": 754,
+      "baseStats": {
+        "attack": 44,
+        "defense": 84,
+        "stamina": 66,
+        "endurance": 74,
+        "stability": 82,
+        "aerodynamics": 44,
+        "grip": 50
+      },
+      "partSetPrice": 980,
+      "capacityJ": 4.8,
+      "power": "Brace Lock",
+      "fullCasts": 3,
+      "minimumCastsAcrossMastery": 3
+    },
+    {
+      "family": "monolith",
+      "base": 600,
+      "max": 720,
+      "baseStats": {
+        "attack": 55,
+        "defense": 70,
+        "stamina": 48,
+        "endurance": 86,
+        "stability": 72,
+        "aerodynamics": 42,
+        "grip": 47
+      },
+      "partSetPrice": 770,
+      "capacityJ": 5.4,
+      "power": "Lockdown",
+      "fullCasts": 3,
+      "minimumCastsAcrossMastery": 3
+    },
+    {
+      "family": "gyro",
+      "base": 600,
+      "max": 720,
+      "baseStats": {
+        "attack": 38,
+        "defense": 54,
+        "stamina": 86,
+        "endurance": 60,
+        "stability": 78,
+        "aerodynamics": 68,
+        "grip": 36
+      },
+      "partSetPrice": 735,
+      "capacityJ": 4.5,
+      "power": "Cruise",
+      "fullCasts": 3,
+      "minimumCastsAcrossMastery": 3
+    },
+    {
+      "family": "needle",
+      "base": 600,
+      "max": 720,
+      "baseStats": {
+        "attack": 46,
+        "defense": 40,
+        "stamina": 72,
+        "endurance": 62,
+        "stability": 52,
+        "aerodynamics": 86,
+        "grip": 62
+      },
+      "partSetPrice": 700,
+      "capacityJ": 3.9,
+      "power": "Recenter",
+      "fullCasts": 3,
+      "minimumCastsAcrossMastery": 3
+    },
+    {
+      "family": "razor",
+      "base": 600,
+      "max": 720,
+      "baseStats": {
+        "attack": 84,
+        "defense": 42,
+        "stamina": 48,
+        "endurance": 56,
+        "stability": 50,
+        "aerodynamics": 66,
+        "grip": 74
+      },
+      "partSetPrice": 700,
+      "capacityJ": 4.2,
+      "power": "Strike Drive",
+      "fullCasts": 2,
+      "minimumCastsAcrossMastery": 2
+    },
+    {
+      "family": "hammer",
+      "base": 600,
+      "max": 720,
+      "baseStats": {
+        "attack": 86,
+        "defense": 62,
+        "stamina": 38,
+        "endurance": 76,
+        "stability": 60,
+        "aerodynamics": 34,
+        "grip": 64
+      },
+      "partSetPrice": 805,
+      "capacityJ": 5.2,
+      "power": "Ram Drive",
+      "fullCasts": 2,
+      "minimumCastsAcrossMastery": 2
+    },
+    {
+      "family": "viper",
+      "base": 600,
+      "max": 720,
+      "baseStats": {
+        "attack": 72,
+        "defense": 40,
+        "stamina": 48,
+        "endurance": 46,
+        "stability": 58,
+        "aerodynamics": 72,
+        "grip": 84
+      },
+      "partSetPrice": 735,
+      "capacityJ": 4.8,
+      "power": "Grip Sprint",
+      "fullCasts": 3,
+      "minimumCastsAcrossMastery": 3
+    },
+    {
+      "family": "vector",
+      "base": 634,
+      "max": 754,
+      "baseStats": {
+        "attack": 72,
+        "defense": 72,
+        "stamina": 58,
+        "endurance": 64,
+        "stability": 78,
+        "aerodynamics": 52,
+        "grip": 48
+      },
+      "partSetPrice": 1120,
+      "capacityJ": 4.4,
+      "power": "Counterdrive",
+      "fullCasts": 2,
+      "minimumCastsAcrossMastery": 2
+    }
+  ],
+  "progression": {
+    "tracksPerCompleteBuild": 16,
+    "perTrackToL10": 1330,
+    "coreMasteryToL5": 1460,
+    "totalCompleteBuildUpgradeCredits": 22740
+  },
+  "approvedArtHashMatches": true,
+  "limits": [
+    "Budget legality does not validate geometric clearance.",
+    "Power rating is not a predicted win rate.",
+    "Counters are design hypotheses, not hidden damage multipliers.",
+    "Ability work budgets need a physical actuator/contact implementation."
+  ]
+}

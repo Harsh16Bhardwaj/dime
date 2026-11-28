@@ -1,0 +1,114 @@
+[
+  {
+    "family": "bulwark",
+    "assembly": "bulwark.glb",
+    "components": [
+      "components/bulwark-core.glb",
+      "components/bulwark-ring.glb",
+      "components/bulwark-disc.glb",
+      "components/bulwark-hub.glb",
+      "components/bulwark-tip.glb"
+    ],
+    "units": "metres",
+    "source": "src/ui/BladeModel.tsx",
+    "reference": "docs/art/proportion-study-v2.png"
+  },
+  {
+    "family": "monolith",
+    "assembly": "monolith.glb",
+    "components": [
+      "components/monolith-core.glb",
+      "components/monolith-ring.glb",
+      "components/monolith-disc.glb",
+      "components/monolith-hub.glb",
+      "components/monolith-tip.glb"
+    ],
+    "units": "metres",
+    "source": "src/ui/BladeModel.tsx",
+    "reference": "docs/art/proportion-study-v2.png"
+  },
+  {
+    "family": "gyro",
+    "assembly": "gyro.glb",
+    "components": [
+      "components/gyro-core.glb",
+      "components/gyro-ring.glb",
+      "components/gyro-disc.glb",
+      "components/gyro-hub.glb",
+      "components/gyro-tip.glb"
+    ],
+    "units": "metres",
+    "source": "src/ui/BladeModel.tsx",
+    "reference": "docs/art/proportion-study-v2.png"
+  },
+  {
+    "family": "needle",
+    "assembly": "needle.glb",
+    "components": [
+      "components/needle-core.glb",
+      "components/needle-ring.glb",
+      "components/needle-disc.glb",
+      "components/needle-hub.glb",
+      "components/needle-tip.glb"
+    ],
+    "units": "metres",
+    "source": "src/ui/BladeModel.tsx",
+    "reference": "docs/art/proportion-study-v2.png"
+  },
+  {
+    "family": "razor",
+    "assembly": "razor.glb",
+    "components": [
+      "components/razor-core.glb",
+      "components/razor-ring.glb",
+      "components/razor-disc.glb",
+      "components/razor-hub.glb",
+      "components/razor-tip.glb"
+    ],
+    "units": "metres",
+    "source": "src/ui/BladeModel.tsx",
+    "reference": "docs/art/proportion-study-v2.png"
+  },
+  {
+    "family": "hammer",
+    "assembly": "hammer.glb",
+    "components": [
+      "components/hammer-core.glb",
+      "components/hammer-ring.glb",
+      "components/hammer-disc.glb",
+      "components/hammer-hub.glb",
+      "components/hammer-tip.glb"
+    ],
+    "units": "metres",
+    "source": "src/ui/BladeModel.tsx",
+    "reference": "docs/art/proportion-study-v2.png"
+  },
+  {
+    "family": "viper",
+    "assembly": "viper.glb",
+    "components": [
+      "components/viper-core.glb",
+      "components/viper-ring.glb",
+      "components/viper-disc.glb",
+      "components/viper-hub.glb",
+      "components/viper-tip.glb"
+    ],
+    "units": "metres",
+    "source": "src/ui/BladeModel.tsx",
+    "reference": "docs/art/proportion-study-v2.png"
+  },
+  {
+    "family": "vector",
+    "assembly": "vector.glb",
+    "components": [
+      "components/vector-core.glb",
+      "components/vector-ring.glb",
+      "components/vector-disc.glb",
+      "components/vector-hub.glb",
+      "components/vector-tip.glb"
+    ],
+    "units": "metres",
+    "source": "src/ui/BladeModel.tsx",
+    "reference": "docs/art/proportion-study-v2.png"
+  }
+]

@@ -1,0 +1,17 @@
+import {expect,test} from "@playwright/test";
+test('persistent profile, purchase, equip, exact upgrade and rendered battle reward',async({page})=>{
+ test.setTimeout(150000);await page.goto('/#market');await expect(page.getByRole('button',{name:'Buy Fang · 120 credits',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Buy Fang · 120 credits',exact:true}).click();await page.getByRole('button',{name:'Equip Fang',exact:true}).click();await page.getByRole('button',{name:'Upgrade attack to L2 · 40 credits',exact:true}).click();
+ await page.goto('/#workshop');await expect(page.locator('.forge-blade-name h2')).toHaveText('Fang');await page.reload();await expect(page.locator('.forge-blade-name h2')).toHaveText('Fang');
+ await page.goto('/#battle');await page.getByLabel('Launch power').fill('0.65');await page.getByRole('button',{name:'Launch',exact:true}).click();await expect(page.locator('.launch-countdown')).toHaveCount(0,{timeout:8000});
+ await expect(page.locator('.rpm-card').first()).toContainText('FANG');await expect(page.getByRole('link',{name:'View results',exact:true})).toBeVisible({timeout:105000});await expect(page.locator('.game-toast')).toContainText(/\+(15|40) credits/);
+ await page.getByRole('link',{name:'View results',exact:true}).click();await expect(page.locator('.game-results h2')).toContainText(/VICTORY|DEFEAT|DRAW/);
+ await page.getByRole('button',{name:'Match data'}).click();await expect(page.getByRole('dialog',{name:'Match data'})).toBeVisible();
+});
+test('cross-tab spends serialize and retry purchase charges once',async({page,context})=>{
+ await page.goto('/#home');const other=await context.newPage();await other.goto('/#home');
+ const id=await page.evaluate(async()=>{const p='/src/services/repository.ts';const r=await import(p);return (await r.newProfile('Race')).id as string;});
+ const spend=(tab:typeof page,partId:string)=>tab.evaluate(async({id,partId})=>{const p='/src/services/repository.ts';const r=await import(p);return r.transact(id,{type:'purchase',partId},'buy-'+partId);},{id,partId});
+ const results=await Promise.allSettled([spend(page,'reserve'),spend(other,'surge')]);expect(results.filter(r=>r.status==='fulfilled')).toHaveLength(1);
+ const retry=await page.evaluate(async()=>{const p='/src/services/repository.ts';const r=await import(p);const a=await r.newProfile('Retry');await Promise.all([r.transact(a.id,{type:'purchase',partId:'fang'},'one'),r.transact(a.id,{type:'purchase',partId:'fang'},'one')]);return r.readProfile(a.id);});expect(retry.balance).toBe(180);await other.close();
+});

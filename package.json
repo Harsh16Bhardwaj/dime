@@ -1,0 +1,50 @@
+{
+  "name": "dime",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5183 --strictPort",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "preview": "vite preview --host 0.0.0.0",
+    "dev:open": "vite --host 127.0.0.1 --port 5183 --strictPort --open",
+    "test:browser": "playwright test",
+    "balance:design": "node --test design/power-system-v1/checks.mjs && node design/power-system-v1/audit.mjs",
+    "models:export": "node design/export-models.mjs",
+    "server": "tsx --env-file=.env.server server/index.ts",
+    "dev:game": "node scripts/dev.mjs --open",
+    "test:server": "tsx --env-file=.env.server --test --test-concurrency=1 server-tests/integration.ts server-tests/rewards.ts",
+    "market:report": "tsx --env-file=.env.server server/report.ts"
+  },
+  "dependencies": {
+    "@dimforge/rapier2d-compat": "0.21.0",
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@flagsmith/flagsmith": "12.6.0",
+    "@react-three/fiber": "9.8.2",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "tsx": "4.23.15",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^24.10.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.183.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "^9.39.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "source": "local preview",
+  "samples": [
+    {
+      "id": "preview-ring_first-any-0",
+      "focus": "ring_first",
+      "balance": 300
+    },
+    {
+      "id": "preview-disc_first-any-2",
+      "focus": "disc_first",
+      "balance": 300
+    },
+    {
+      "id": "preview-balanced-any-1",
+      "focus": "balanced",
+      "balance": 300
+    }
+  ],
+  "simulatedEngineFixtureResults": [
+    {
+      "winnerId": "rival",
+      "reason": "spin-out",
+      "tick": 3689
+    },
+    {
+      "winnerId": "rival",
+      "reason": "spin-out",
+      "tick": 3775
+    }
+  ],
+  "metrics": {
+    "completedMatches": 2,
+    "firstSubsequentSlot": "disc",
+    "spendBySlot": {
+      "disc": 130
+    },
+    "subsequentPurchases": 1,
+    "upgradeChoices": [],
+    "distinctSlots": 1
+  },
+  "note": "Fixture matches executed through the real headless engine; not human play or live Flagsmith."
+}

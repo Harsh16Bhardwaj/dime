@@ -1,0 +1,10 @@
+{
+  "source": "local preview",
+  "simulatedWarmupMatches": 2,
+  "renderedMatches": 1,
+  "delayedResultBlocksNextMatch": true,
+  "impressions": 1,
+  "cancelled": 1,
+  "refreshRepeated": false,
+  "errors": []
+}

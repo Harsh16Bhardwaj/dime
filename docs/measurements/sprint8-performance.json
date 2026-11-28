@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-11-27T17:45:13.812Z",
+  "environment": {
+    "browser": "158.0.8127.88",
+    "headless": true,
+    "viewport": "1440x900",
+    "note": "Local Windows Chrome/dev-server measurement; frame delivery is not physical-device/GPU proof."
+  },
+  "frames": {
+    "samples": 180,
+    "meanMs": 11.78166666660044,
+    "p95Ms": 25
+  },
+  "readout": "Frame delivery 83.4 FPS · mean 11.99 ms · p95 24.10 ms · DPR 1.00 · simulation mean 1.394 ms/tick · max 120.400 ms · geometries 45 · textures 1 · active worlds 1",
+  "lifecycle": {
+    "created": 4,
+    "disposed": 4,
+    "active": 0
+  },
+  "errors": []
+}

@@ -1,0 +1,13 @@
+.env*
+.server-test
+.vercel
+.git
+node_modules
+dist
+docs
+browser-tests
+server-tests
+test-results
+playwright-report
+artifacts
+design/.model-export

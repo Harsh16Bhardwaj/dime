@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+!.env.example
+artifacts/
+test-results/
+playwright-report/
+.data/
+.server-test/
+!.env.server.example
+
+.vercel/
+
+.vercel
+.env*
+design/.model-export/

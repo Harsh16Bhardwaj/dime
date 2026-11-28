@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "source": "Actual Flagsmith JS SDK and live Edge API",
+  "traffic": "Synthetic UUID test profiles; warm-up matches simulated through actual engine",
+  "profiles": [
+    {
+      "id": "2c786a53-f2c9-469e-bbef-4a52e0d091eb",
+      "focus": "ring_first",
+      "adPolicy": "menu_return",
+      "balance": 300,
+      "assignmentFrom": "flagsmith",
+      "refreshStable": true
+    },
+    {
+      "id": "1c6302c5-53ae-4301-b44d-4bdda122008c",
+      "focus": "disc_first",
+      "adPolicy": "none",
+      "balance": 300,
+      "assignmentFrom": "flagsmith",
+      "refreshStable": true
+    },
+    {
+      "id": "1d8eb5b3-ca1b-4b95-9040-22eba669a773",
+      "focus": "balanced",
+      "adPolicy": "post_match",
+      "balance": 300,
+      "assignmentFrom": "flagsmith",
+      "refreshStable": true
+    }
+  ],
+  "errors": [],
+  "ad": {
+    "policy": "post_match",
+    "simulatedWarmupMatches": 2,
+    "renderedMatches": 1,
+    "impressions": 1,
+    "cancelled": 1,
+    "killObservedWithinMs": 4277,
+    "repeatedOnRefresh": false
+  },
+  "finishedAt": "2026-11-27T17:20:14.624Z",
+  "finalAdsEnabled": false
+}

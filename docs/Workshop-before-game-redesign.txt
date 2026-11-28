@@ -1,0 +1,85 @@
+import { useEffect, useRef, useState } from "react";
+import { CATALOGUE, ELIGIBLE, PARTS, PRESETS, SLOTS, SLOT_NAMES, STARTER, STATS } from "../domain/catalogue";
+import type { BladeBuild, Slot } from "../domain/catalogue";
+import { deriveBuild } from "../domain/build";
+import type { matchupMatrix } from "../engine/balance";
+import { Scene } from "./Scene";
+type Matrix = Awaited<ReturnType<typeof matchupMatrix>>;
+export function Workshop({ build, onBuild, quality, reducedMotion, onMetrics }: {
+  build: BladeBuild; onBuild: (b: BladeBuild) => void; quality: "auto" | "low";
+  reducedMotion: boolean; onMetrics: (calls: number, triangles: number) => void;
+}) {
+  const [slot, setSlot] = useState<Slot>("ring"), [exploded, setExploded] = useState(false),
+    [rotate, setRotate] = useState(true), [baseline, setBaseline] = useState(STARTER),
+    [matrix, setMatrix] = useState<Matrix | null>(null), [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  const worker = useRef<Worker | null>(null);
+  useEffect(() => () => worker.current?.terminate(), []);
+  const d = deriveBuild(build), comparison = deriveBuild(baseline), selected = PARTS[build[slot].definitionId];
+  const changePart = (id: string) => onBuild({ ...build, [slot]: { definitionId: id, statLevels: {} } });
+  const run = () => {
+    worker.current?.terminate(); setBusy(true); setError("");
+    const w = new Worker(new URL("../engine/balance.worker.ts", import.meta.url), { type: "module" });
+    worker.current = w;
+    w.onmessage = e => { setBusy(false); if (e.data.error) setError(e.data.error); else setMatrix(e.data.result); w.terminate(); };
+    w.onerror = e => { setError(e.message); setBusy(false); w.terminate(); };
+    w.postMessage({});
+  };
+  return <>
+    <section className="workshop-layout">
+      <div className="workshop-view">
+        <div className="panel-topline"><span>ASSEMBLY BAY</span><span>15 PARTS / 243 RECIPES</span></div>
+        <div className="workshop-canvas" aria-label="Rotatable five component blade preview">
+          <Scene mode="workshop" build={build} exploded={exploded} rotate={rotate}
+            quality={quality} reducedMotion={reducedMotion} onMetrics={onMetrics} />
+        </div>
+        <div className="workshop-controls">
+          <button onClick={() => setExploded(!exploded)} aria-pressed={exploded}>{exploded ? "Assemble blade" : "Explode assembly"}</button>
+          <button onClick={() => setRotate(!rotate)} aria-pressed={rotate}>{rotate ? "Pause turntable" : "Rotate turntable"}</button>
+          <span>Drag to orbit · Scroll to zoom</span>
+        </div>
+        <p className="visual-label">Preview rotation is visual only. Every selection is free in practice.</p>
+        <div className="preset-buttons">{Object.entries(PRESETS).map(([name, b]) =>
+          <button key={name} onClick={() => onBuild(structuredClone(b))}>{name}</button>)}</div>
+        <div className="comparison-panel">
+          <h3>Compare assemblies</h3><button onClick={() => setBaseline(structuredClone(build))}>Pin current as comparison</button>
+          <table><thead><tr><th>Physical property</th><th>Selected</th><th>Pinned</th></tr></thead><tbody>
+            <tr><th>Fixed mass (g)</th><td>{(d.massKg * 1000).toFixed(1)}</td><td>{(comparison.massKg * 1000).toFixed(1)}</td></tr>
+            <tr><th>Inertia (×10⁻⁶ kg·m²)</th><td>{(d.axialInertiaKgM2 * 1e6).toFixed(2)}</td><td>{(comparison.axialInertiaKgM2 * 1e6).toFixed(2)}</td></tr>
+            {STATS.map(s => <tr key={s}><th>{s} / 100</th><td>{d.ratings[s]}</td><td>{comparison.ratings[s]}</td></tr>)}
+            {(["capacityJ", "powerW", "efficiency", "coolingPerSecond"] as const).map(s =>
+              <tr key={s}><th>{s}</th><td>{d.core[s]}</td><td>{comparison.core[s]}</td></tr>)}
+          </tbody></table>
+        </div>
+      </div>
+      <aside className="build-panel">
+        <div className="panel-title"><p className="eyebrow">PRACTICE BLUEPRINT</p><h2>Build your edge.</h2>
+          <p>Free test catalogue · no owned inventory or purchases</p></div>
+        <div className="component-list">{SLOTS.map((s, i) => <button key={s} onClick={() => setSlot(s)} className={s === slot ? "selected" : ""}>
+          <span className="part-index">0{i + 1}</span><span>{SLOT_NAMES[s]}<strong>{PARTS[build[s].definitionId].name}</strong></span>
+          <span className="part-swatch" style={{ background: PARTS[build[s].definitionId].visual.color }} /></button>)}</div>
+        <label className="part-picker">{SLOT_NAMES[slot]}<select aria-label="Component variant" value={selected.id} onChange={e => changePart(e.target.value)}>
+          {CATALOGUE.filter(p => p.slot === slot).map(p => <option key={p.id} value={p.id}>{p.name} · {(p.massKg * 1000).toFixed(1)} g</option>)}
+        </select></label><p className="part-description">{selected.description}</p>
+        <p className="part-description">Component inertia {(selected.axialInertiaKgM2 * 1e6).toFixed(2)} ×10⁻⁶ kg·m²</p>
+        <h3>Independent attribute preview</h3>
+        <div className="attribute-list">{STATS.map(stat => <label key={stat} className="attribute-row">
+          <span>{stat}</span>{ELIGIBLE[slot].includes(stat) ? <select aria-label={`${stat} level`} value={build[slot].statLevels[stat] ?? 1}
+            onChange={e => onBuild({ ...build, [slot]: { ...build[slot], statLevels: { ...build[slot].statLevels, [stat]: Number(e.target.value) } } })}>
+            {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>L{n} (+{(n - 1) * (selected.upgradeSteps[stat] ?? 0)})</option>)}
+          </select> : <strong>N/A</strong>}</label>)}</div>
+        <p className="fixed-note">Levels apply to this component’s selected attribute. Mass, inertia and core specs stay fixed. Practice selection lasts until reload.</p>
+        <a href="#practice" className="button primary">Test this assembly</a>
+      </aside>
+    </section>
+    <section className="balance-panel"><p className="eyebrow">HEADLESS BALANCE LAB</p><h2>Measure the matchup.</h2>
+      <p>Six presets, seeds 42 and 137, both spawn assignments. 60 actual bot fights in a local worker. Small sample; no balance or dominance guarantee.</p>
+      <button onClick={run} disabled={busy}>{busy ? "Simulating 60 matches…" : "Run matchup simulator"}</button>
+      {error && <p role="alert">{error}</p>}
+      {matrix && <><p>{matrix.recipes.count} validated recipes · {matrix.recipes.uniqueSignatures} distinct derived signatures · mass {matrix.recipes.massG.map(v => v.toFixed(1)).join("–")} g</p>
+        <table><thead><tr><th>Assembly A</th><th>Assembly B</th><th>A wins</th><th>B wins</th><th>Draws</th></tr></thead><tbody>
+          {matrix.cells.map(c => <tr key={c.a + c.b}><td>{c.a}</td><td>{c.b}</td><td>{c.aWins}</td><td>{c.bWins}</td><td>{c.draws}</td></tr>)}
+        </tbody></table></>}
+    </section>
+  </>;
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "width": 390,
+    "height": 568,
+    "scrollHeight": 359,
+    "clientHeight": 359,
+    "top": 103.5,
+    "bottom": 464.5,
+    "controls": [
+      {
+        "text": "Close",
+        "top": 116.5,
+        "bottom": 160.5
+      },
+      {
+        "text": "Enable mock ads",
+        "top": 260.5,
+        "bottom": 273.5
+      },
+      {
+        "text": "Newer events",
+        "top": 409.5,
+        "bottom": 439.5
+      },
+      {
+        "text": "Older events",
+        "top": 409.5,
+        "bottom": 439.5
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "scrollHeight": 319,
+    "clientHeight": 319,
+    "top": 34.5,
+    "bottom": 355.5,
+    "controls": [
+      {
+        "text": "Close",
+        "top": 47.5,
+        "bottom": 91.5
+      },
+      {
+        "text": "Enable mock ads",
+        "top": 179.5,
+        "bottom": 192.5
+      },
+      {
+        "text": "Newer events",
+        "top": 304.5,
+        "bottom": 334.5
+      },
+      {
+        "text": "Older events",
+        "top": 304.5,
+        "bottom": 334.5
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scrollHeight": 407,
+    "clientHeight": 407,
+    "top": 245.5,
+    "bottom": 654.5,
+    "controls": [
+      {
+        "text": "Close",
+        "top": 258.5,
+        "bottom": 302.5
+      },
+      {
+        "text": "Enable mock ads",
+        "top": 426.5,
+        "bottom": 439.5
+      },
+      {
+        "text": "Newer events",
+        "top": 593.5,
+        "bottom": 623.5
+      },
+      {
+        "text": "Older events",
+        "top": 593.5,
+        "bottom": 623.5
+      }
+    ]
+  }
+]

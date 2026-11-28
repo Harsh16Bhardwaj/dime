@@ -1,0 +1,135 @@
+import { expect, test } from "@playwright/test";
+import { writeFileSync } from "node:fs";
+const started = async (page: import("@playwright/test").Page) => {
+  await page.getByRole("button", { name: "Launch match", exact: true }).click();
+  await expect(page.locator(".launch-countdown")).toHaveCount(0, { timeout: 8000 });
+};
+test("mobile marketplace preserves an independent upgrade and stays within the viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#market");
+  await page.getByLabel("New profile name").fill("Mobile garage");
+  await page.getByRole("button", { name: "Create profile", exact: true }).click();
+  await expect(page.getByLabel("Credit balance")).toContainText("300");
+  await page.getByRole("button", { name: "Buy Fang · 120 credits", exact: true }).click();
+  await page.getByRole("button", { name: "Upgrade attack to L2 · 40 credits", exact: true }).click();
+  await expect(page.getByLabel("Credit balance")).toContainText("140");
+  await page.screenshot({ path: "docs/measurements/sprint5-market-mobile.png", fullPage: true });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await page.evaluate(() => {
+    const header = document.querySelector(".header")!.getBoundingClientRect();
+    return [...document.querySelectorAll(".header nav a")].every(a => a.getBoundingClientRect().bottom <= header.bottom + 1);
+  })).toBe(true);
+  await page.reload();
+  await expect(page.getByLabel("Credit balance")).toContainText("140");
+  await page.locator(".part-cards button").filter({ hasText: "Fang" }).click();
+  await expect(page.locator(".owned-levels")).toContainText("attackL2");
+  await expect(page.locator(".owned-levels")).toContainText("defenseL1");
+});
+test("local profile → actual battle → reward → buy → independent upgrades → equip → reload → battle", async ({ page }) => {
+  test.setTimeout(160000);
+  const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto("/#battle");
+  await page.getByLabel("New profile name").fill("Harsh arena test");
+  await page.getByRole("button", { name: "Create profile", exact: true }).click();
+  await expect(page.getByLabel("Credit balance")).toContainText("300");
+  await page.getByLabel("Launch power").fill("0.65");
+  await started(page);
+  await expect(page.getByRole("link", { name: "View results", exact: true })).toBeVisible({ timeout: 100000 });
+  await expect(page.locator(".reward-notice")).toContainText("Match reward saved");
+  const initialRewardBalance = Number((await page.getByLabel("Credit balance").innerText()).replace(/\D/g, ""));
+  expect([315, 340]).toContain(initialRewardBalance);
+  await page.getByRole("link", { name: "Market & garage", exact: true }).click();
+  await page.getByRole("button", { name: "Buy Fang · 120 credits", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Equip Fang", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Equip Fang", exact: true }).click();
+  await page.getByRole("button", { name: "Upgrade attack to L2 · 40 credits", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "attack upgraded to L2" })).toBeVisible();
+  await page.getByLabel("Upgrade attribute").selectOption("defense");
+  await page.getByRole("button", { name: "Upgrade defense to L2 · 40 credits", exact: true }).click();
+  await expect(page.getByLabel("Credit balance")).toContainText(String(initialRewardBalance - 200));
+  await page.screenshot({ path: "docs/measurements/sprint5-market-desktop.png", fullPage: true });
+  await page.reload();
+  await expect(page.getByLabel("Credit balance")).toContainText(String(initialRewardBalance - 200));
+  await page.locator(".part-cards button").filter({ hasText: "Fang" }).click();
+  await expect(page.getByRole("button", { name: "Fang equipped", exact: true })).toBeDisabled();
+  await expect(page.locator(".owned-levels")).toContainText("attackL2");
+  await expect(page.locator(".owned-levels")).toContainText("defenseL2");
+  await page.getByRole("link", { name: "Battle with equipped blade", exact: true }).click();
+  await started(page);
+  await expect(page.locator(".rpm-card").first()).toContainText("FANG");
+  const beforePractice = await page.getByLabel("Credit balance").innerText();
+  await page.getByRole("link", { name: "Practice arena", exact: true }).click();
+  await page.getByLabel("Practice fixture").selectOption("recovery");
+  await started(page);
+  await expect(page.getByRole("link", { name: "View results", exact: true })).toBeVisible({ timeout: 30000 });
+  expect(await page.getByLabel("Credit balance").innerText()).toBe(beforePractice);
+  expect(errors).toEqual([]);
+});
+test("actual IndexedDB transactions serialize cross-tab spends and retries; starter grant survives repeated create", async ({ page, context }) => {
+  await page.goto("/#market");
+  const other = await context.newPage(); await other.goto("/#market");
+  const id = await page.evaluate(async () => {
+    const path = "/src/services/repository.ts", r = await import(path);
+    const p = await r.newProfile("Atomic test"); await r.newProfile("Atomic retry", p.id); return p.id as string;
+  });
+  const spend = (tab: typeof page, partId: string) => tab.evaluate(async ({ id, partId }) => {
+    const path = "/src/services/repository.ts", r = await import(path);
+    return r.transact(id, { type: "purchase", partId }, "purchase-" + partId);
+  }, { id, partId });
+  const outcomes = await Promise.allSettled([spend(page, "reserve"), spend(other, "surge")]);
+  expect(outcomes.filter(o => o.status === "fulfilled")).toHaveLength(1);
+  const saved = await page.evaluate(async id => { const path = "/src/services/repository.ts", r = await import(path); return r.readProfile(id); }, id);
+  expect([80, 120]).toContain(saved.balance); expect(saved.ledger).toHaveLength(2);
+  expect(saved.ledger.filter((t: { reason: string }) => t.reason === "starter-grant")).toHaveLength(1);
+  const retryId = await page.evaluate(async () => { const path = "/src/services/repository.ts", r = await import(path); return (await r.newProfile("Retry test")).id as string; });
+  const retry = (tab: typeof page) => tab.evaluate(async id => { const path = "/src/services/repository.ts", r = await import(path);
+    return r.transact(id, { type: "purchase", partId: "fang" }, "same-request"); }, retryId);
+  await Promise.all([retry(page), retry(other)]);
+  const retried = await page.evaluate(async id => { const path = "/src/services/repository.ts", r = await import(path); return r.readProfile(id); }, retryId);
+  expect(retried.balance).toBe(180); expect(retried.events.filter((e: { type: string }) => e.type === "part-purchased")).toHaveLength(1);
+  const upgrade = (tab: typeof page, opId: string) => tab.evaluate(async ({ id, opId }) => {
+    const path = "/src/services/repository.ts", r = await import(path);
+    return r.transact(id, { type: "upgrade", partId: "fang", stat: "attack", expectedLevel: 1 }, opId);
+  }, { id: retryId, opId });
+  const upgrades = await Promise.allSettled([upgrade(page, "tab-upgrade-a"), upgrade(other, "tab-upgrade-b")]);
+  expect(upgrades.filter(o => o.status === "fulfilled")).toHaveLength(1);
+  const upgraded = await page.evaluate(async id => { const path = "/src/services/repository.ts", r = await import(path); return r.readProfile(id); }, retryId);
+  expect(upgraded.balance).toBe(140); expect(upgraded.inventory.fang.statLevels.attack).toBe(2);
+  const profileId = await page.getByLabel("Active local profile").inputValue();
+  writeFileSync("docs/measurements/sprint5-transactions.json", JSON.stringify({
+    competingSpends: outcomes.map(o => o.status), finalBalance: saved.balance, ledgerEntries: saved.ledger.length,
+    retryBalance: retried.balance, retryPurchaseEvents: 1, staleUpgradeRequests: upgrades.map(o => o.status), upgradeBalance: upgraded.balance,
+    upgradeLevel: upgraded.inventory.fang.statLevels.attack, activeProfileUnaffected: profileId === "", recordedAt: new Date().toISOString() }, null, 2));
+  await other.close();
+});
+test("four-top browser match, measured frames, responsive controls and ten rematches", async ({ page, browser }) => {
+  test.setTimeout(190000);
+  const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto("/#practice");
+  await page.getByLabel("Arena format").selectOption("4");
+  await page.getByRole("checkbox", { name: "Mute audio", exact: true }).uncheck();
+  await started(page);
+  await page.getByRole("button", { name: "Telemetry", exact: true }).click();
+  await expect(page.locator(".opponent-strip > div")).toHaveCount(2);
+  await page.waitForTimeout(5500);
+  const counters = await page.getByTestId("performance-readout").innerText();
+  await page.screenshot({ path: "docs/measurements/sprint4-four-top-desktop.png", fullPage: true });
+  await expect(page.getByRole("link", { name: "View results", exact: true })).toBeVisible({ timeout: 105000 });
+  const outcome = await page.locator(".result-overlay").innerText();
+  for (let n = 0; n < 10; n++) {
+    await page.getByRole("button", { name: "Restart match", exact: true }).click();
+    await expect(page.locator(".launch-countdown")).toHaveCount(0, { timeout: 8000 });
+  }
+  await expect(page.getByTestId("performance-readout")).toContainText("active worlds 1");
+  await page.getByRole("link", { name: "Workshop", exact: true }).click();
+  const worlds = await page.evaluate(async () => { const path = "/src/engine/physics.ts", r = await import(path); return r.physicsDiagnostics(); });
+  expect(worlds.active).toBe(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("link", { name: "Market & garage", exact: true }).click();
+  await page.screenshot({ path: "docs/measurements/sprint5-mobile.png", fullPage: true });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  writeFileSync("docs/measurements/sprint4-browser.json", JSON.stringify({ browser: browser.version(), counters,
+    outcome, rematches: 10, afterRouteWorlds: worlds, pageErrors: errors, recordedAt: new Date().toISOString(),
+    note: "Local headless Chrome; sampled RAF delivery and CPU step timing, not physical device or GPU frame-time proof." }, null, 2));
+  expect(errors).toEqual([]);
+});

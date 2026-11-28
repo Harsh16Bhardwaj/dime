@@ -1,0 +1,77 @@
+import { expect, test } from "@playwright/test";
+import { writeFileSync } from "node:fs";
+test("desktop workshop, real WebGL, discharge, replay and route lifecycle", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
+  await page.goto("/#workshop");
+  await expect(page.getByText("15 PARTS / 243 RECIPES")).toBeVisible();
+  await expect(page.locator(".render-stats")).toContainText("draws", { timeout: 20000 });
+  await page.getByRole("button", { name: "Explode assembly" }).click();
+  await page.getByLabel("Component variant").selectOption("halo");
+  await page.getByLabel("attack level", { exact: true }).selectOption("5");
+  await expect(page.getByLabel("attack level", { exact: true })).toHaveValue("5");
+  await page.screenshot({ path: "docs/measurements/workshop-desktop.png", fullPage: true });
+  await page.getByRole("link", { name: "Test this assembly" }).click();
+  await page.getByLabel("Practice fixture").selectOption("recovery");
+  await page.getByRole("button", { name: "Launch match", exact: true }).click(); await expect(page.locator(".launch-countdown")).toHaveCount(0, { timeout: 8000 });
+  await page.getByRole("button", { name: "Telemetry", exact: true }).click();
+  await expect(page.locator(".rpm-card").first()).toContainText(/[1-9][0-9,]+\s*RPM/);
+  await page.keyboard.down("Space"); await page.waitForTimeout(450); await page.keyboard.up("Space");
+  await expect(page.locator(".event-log")).toContainText("discharge-started");
+  await expect(page.locator(".event-log")).toContainText("discharge-stopped");
+  await page.keyboard.down("KeyW"); await page.waitForTimeout(300); await page.keyboard.up("KeyW");
+  await page.screenshot({ path: "docs/measurements/practice-desktop.png", fullPage: true });
+  await page.keyboard.press("Escape"); await expect(page.getByRole("button", { name: "Resume practice", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Resume practice", exact: true }).click();
+  for (let i = 0; i < 10; i++) { await page.getByRole("button", { name: "Restart match", exact: true }).click(); await page.waitForTimeout(60); }
+  await page.getByRole("link", { name: "Workshop", exact: true }).click();
+  await expect(page.getByLabel("Component variant")).toHaveValue("halo");
+  await expect(page.getByText("Halo", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Run matchup simulator" }).click();
+  await expect(page.getByText(/243 validated recipes/)).toBeVisible({ timeout: 60000 });
+  expect(errors).toEqual([]);
+});
+test("full standard fight, result history and deterministic replay outcome", async ({ page, browser }) => {
+  test.setTimeout(230000);
+  const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto("/#practice");
+  await page.getByLabel("Practice fixture").selectOption("standard");
+  await page.getByRole("button", { name: "Launch match", exact: true }).click(); await expect(page.locator(".launch-countdown")).toHaveCount(0, { timeout: 8000 });
+  await expect(page.getByRole("link", { name: "View results", exact: true })).toBeVisible({ timeout: 100000 });
+  const original = await page.locator(".result-overlay p").last().textContent();
+  await page.getByRole("button", { name: "Replay inputs", exact: true }).click(); await expect(page.locator(".launch-countdown")).toHaveCount(0, { timeout: 8000 });
+  await expect(page.getByRole("link", { name: "View results", exact: true })).toBeVisible({ timeout: 100000 });
+  expect(await page.locator(".result-overlay p").last().textContent()).toBe(original);
+  await page.getByRole("link", { name: "View results", exact: true }).click();
+  await expect(page.getByText(/recorded input ticks/)).toBeVisible();
+  await expect(page.locator(".history-charts figure")).toHaveCount(4);
+  await page.screenshot({ path: "docs/measurements/results-desktop.png", fullPage: true });
+  writeFileSync("docs/measurements/browser.json", JSON.stringify({ browser: browser.version(), platform: process.platform,
+    desktop: { width: 1440, height: 1000 }, mobileEmulation: { width: 390, height: 844 },
+    resultText: original, pageErrors: errors, recordedAt: new Date().toISOString(),
+    note: "Headless local Chrome with real WebGL; mouse pointer at mobile viewport, no physical touch device or FPS benchmark." }, null, 2));
+  expect(errors).toEqual([]);
+});
+test("mobile viewport joystick release and pointer-held Discharge", async ({ page }) => {
+  const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#practice");
+  await page.getByRole("button", { name: "Launch match", exact: true }).click(); await expect(page.locator(".launch-countdown")).toHaveCount(0, { timeout: 8000 });
+  const stick = page.getByRole("group", { name: /Analog steering pad/ });
+  await stick.scrollIntoViewIfNeeded();
+  const box = (await stick.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down(); await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2);
+  await page.waitForTimeout(200); await page.mouse.up();
+  await expect(page.locator(".joystick-knob")).toHaveAttribute("style", /translate\(0px,\s*0px\)/);
+  const discharge = page.getByRole("button", { name: "Hold Discharge", exact: true });
+  await discharge.scrollIntoViewIfNeeded(); const button = (await discharge.boundingBox())!;
+  await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
+  await page.mouse.down(); await page.waitForTimeout(400); await page.mouse.up();
+  await page.getByRole("button", { name: "Telemetry", exact: true }).click();
+  await expect(page.locator(".event-log")).toContainText("discharge-started");
+  await page.screenshot({ path: "docs/measurements/practice-mobile.png", fullPage: true });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
