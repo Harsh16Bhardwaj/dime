@@ -430,7 +430,7 @@ export function App() {
           onClose={finishTutorial}
           onPractice={() => {
             finishTutorial();
-            location.hash = "arena";
+            commitRoute("arena");
             start("practice", 2);
           }}
         />
@@ -444,7 +444,7 @@ export function App() {
         </div>
         <div className="game-top-actions">
           <button
-            disabled={active || !!online?.session}
+            disabled={active || !!online?.session || dirty || !!online?.lobby}
             onClick={() => setTutorial(true)}
           >
             HELP

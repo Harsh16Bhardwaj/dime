@@ -40,6 +40,10 @@ test("first play teaches heat and power, fits compact screens, and can be replay
   await page.screenshot({ path: "docs/measurements/tutorial-power-0.10.png" });
   await dialog.getByRole("button", { name: "PRACTICE", exact: true }).click();
   await expect(dialog).toHaveCount(0);
+  await expect(page.locator('.practice-stage')).toBeVisible({timeout:20000});
+  await page.getByRole('button',{name:'‹ ARENA / EXIT',exact:true}).click();
+  const leave=page.getByRole('dialog',{name:'Leave match',exact:true});if(await leave.isVisible())await leave.getByRole('button',{name:'Leave',exact:true}).click();
+  await expect(page.locator('.practice-stage')).toHaveCount(0);
   await page.reload();
   await expect(dialog).toHaveCount(0);
   await page.getByRole("button", { name: "HELP", exact: true }).click();

@@ -23,7 +23,7 @@ export function Tutorial({
     [cooldown, setCooldown] = useState(0);
   const power = powerFor(build),
     counter = power.power.kind === "contact_counter",
-    maxCasts = Math.floor(power.coreJ / power.power.costJ);
+    maxCasts = Math.floor((power.coreJ + 1e-9) / power.power.costJ);
   const move = (dx: number, dz: number) => {
     setX((v) => Math.max(-100, Math.min(100, v + dx)));
     setZ((v) => Math.max(-50, Math.min(50, v + dz)));
