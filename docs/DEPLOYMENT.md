@@ -24,10 +24,10 @@ Runtime source: `server/cloud-gateway.ts`, `server/cloud-worker.ts`, `server/mat
 
 1. Run typecheck, lint, unit tests and the relevant server/browser suites.
 2. Commit and push `main` to the private repository.
-3. Run `npx vercel@latest deploy --prod --yes` from the linked checkout.
+3. Ensure the release commit uses an email verified on the Vercel project owner account. Do not rewrite existing commits or change global Git identity. Run `npx vercel@latest deploy --prod --yes` from the linked checkout.
 4. Verify the public API, signup/login, purchasing and WebSocket matches before announcing completion.
 
-Automatic Git deployment could not be linked because Vercel requires the account owner to add a GitHub login connection. The current production release is deployed through the authenticated CLI; GitHub pushes alone do not currently publish it. No account login methods were changed automatically.
+Automatic Git deployment could not be linked because Vercel requires the account owner to add a GitHub login connection. The current production release is deployed through the authenticated CLI; GitHub pushes alone do not currently publish it. No account login methods were changed automatically. The 0.9 release used a new validation commit under the already verified hosting-owner email, resolving manual deployment attribution.
 
 ## Operational limits
 

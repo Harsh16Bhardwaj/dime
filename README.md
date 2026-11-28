@@ -1,6 +1,6 @@
 # DIME
 
-Play online: **https://dime-kappa.vercel.app/** · [0.9 guide](docs/RELEASE_0.9.md) · [Hosting](docs/DEPLOYMENT.md)
+Play online: **https://dime-kappa.vercel.app/** · [0.9 guide](docs/RELEASE_0.9.md) · [Hosting](docs/DEPLOYMENT.md) · [Demo](docs/DEMO.md) · [Validation](docs/VALIDATION_0.9.md)
 
 A full-window 3D spinning-top game with a modular workshop, eight stadiums, persistent accounts, a credit economy and server-run duels.
 

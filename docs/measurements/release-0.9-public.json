@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-28T15:57:49.196Z",
+  "url": "https://dime-kappa.vercel.app/",
+  "deployment": "dpl_5awMAFsMZoG7g343HFeygMTu5tWj",
+  "deployedSource": "87f58e1",
+  "pageStatus": 200,
+  "expectedAsset": "index-jlKhB2Cx.js",
+  "unit": {
+    "files": 30,
+    "passed": 151
+  },
+  "publicServer": {
+    "passed": 3,
+    "roomClients": 4,
+    "roomPassed": true
+  },
+  "publicBrowser": {
+    "passed": 3,
+    "flows": [
+      "account and two-player match",
+      "four-browser team rooms",
+      "shop purchase and responsive bounds"
+    ]
+  },
+  "syntheticBalance": {
+    "samples": 56,
+    "medianSeconds": 62.5833,
+    "underTenSeconds": 0,
+    "zeroContactMatches": 0
+  },
+  "limits": [
+    "Synthetic tuning is not human balance evidence",
+    "Single match worker, no large audience load claim",
+    "Mid-match joining and spectating not implemented",
+    "Automatic Git deployment is not connected"
+  ]
+}
