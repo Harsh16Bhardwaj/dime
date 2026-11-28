@@ -1,7 +1,8 @@
+import {discAbility} from '../domain/discs';
 import type { ArenaId } from "../engine/arenas";
 import { physics3DDiagnostics } from "../engine/physics3d";
 import { FightHud } from "./FightHud";
-import { familyBuild, powerFor } from "../domain/families";
+import { familyBuild } from "../domain/families";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CATALOGUE_VERSION } from "../domain/catalogue";
 import type { BladeBuild } from "../domain/catalogue";
@@ -288,7 +289,7 @@ export function Practice({
   };
   const result = hud?.result,
     player = hud?.blades[0],
-    powerName = powerFor(session?.engine.config.builds[0]??build).power.name;
+    powerName = discAbility(session?.engine.config.builds[0]??build).name;
   return (
     <section className={`practice-section ${session && !result ? "playing" : "setup"}`}>
       <div className="launch-settings">
@@ -365,7 +366,7 @@ export function Practice({
               }}
             >
               Resume match
-            </button><button className="pause-exit" onClick={onExit}>Return to Arena</button>
+            </button><button className="pause-exit" onClick={onExit}>ARENA</button>
           </div>
         )}
         {result && (
@@ -477,10 +478,10 @@ export function Practice({
             {pause ? "Resume" : "Pause"}
           </button>
           <button disabled={!session} onClick={download}>
-            Save replay JSON
+            REPLAY
           </button>
           <button aria-pressed={debug} onClick={e => { setDebug(!debug); e.currentTarget.blur(); }}>
-            Telemetry
+            STATS
           </button>
         </div>
       </div>

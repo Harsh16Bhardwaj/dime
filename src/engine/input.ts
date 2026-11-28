@@ -27,10 +27,13 @@ export function keyboardInput(keys: ReadonlySet<string>): ControlInput {
       Number(keys.has("KeyW") || keys.has("ArrowUp")),
   );
 }
+let activeYaw = Math.atan2(1.1, 3.2);
+export function setCameraYaw(yaw: number) {
+  if (Number.isFinite(yaw)) activeYaw = yaw;
+}
 export function cameraRelative(input: ControlInput): ControlInput {
-  const hyp = Math.hypot(1.1, 3.2),
-    rightX = 3.2 / hyp,
-    rightZ = -1.1 / hyp;
+  const rightX = Math.cos(activeYaw),
+    rightZ = -Math.sin(activeYaw);
   return {
     ...input,
     x: input.x * rightX - input.z * rightZ,

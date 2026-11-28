@@ -1,0 +1,138 @@
+{
+  "traffic": "Synthetic control fixtures, not human balance evidence",
+  "rows": [
+    {
+      "opponent": "razor",
+      "winner": "gyro",
+      "reason": "spin-out",
+      "seconds": 53.766666666666666,
+      "hits": 11,
+      "blades": [
+        {
+          "rpm": 264,
+          "integrity": 70,
+          "heat": 65
+        },
+        {
+          "rpm": 405,
+          "integrity": 35,
+          "heat": 75
+        }
+      ]
+    },
+    {
+      "opponent": "vector",
+      "winner": "vector",
+      "reason": "spin-out",
+      "seconds": 27.283333333333335,
+      "hits": 6,
+      "blades": [
+        {
+          "rpm": 2665,
+          "integrity": 80,
+          "heat": 79
+        },
+        {
+          "rpm": 0,
+          "integrity": 66,
+          "heat": 90
+        }
+      ]
+    },
+    {
+      "opponent": "bulwark",
+      "winner": "gyro",
+      "reason": "spin-out",
+      "seconds": 53.4,
+      "hits": 7,
+      "blades": [
+        {
+          "rpm": 0,
+          "integrity": 92,
+          "heat": 77
+        },
+        {
+          "rpm": 2203,
+          "integrity": 58,
+          "heat": 62
+        }
+      ]
+    },
+    {
+      "opponent": "hammer",
+      "winner": "gyro",
+      "reason": "spin-out",
+      "seconds": 38.516666666666666,
+      "hits": 11,
+      "blades": [
+        {
+          "rpm": 0,
+          "integrity": 69,
+          "heat": 89
+        },
+        {
+          "rpm": 2296,
+          "integrity": 43,
+          "heat": 71
+        }
+      ]
+    },
+    {
+      "opponent": "needle",
+      "winner": "gyro",
+      "reason": "spin-out",
+      "seconds": 12.15,
+      "hits": 4,
+      "blades": [
+        {
+          "rpm": 0,
+          "integrity": 96,
+          "heat": 32
+        },
+        {
+          "rpm": 3912,
+          "integrity": 92,
+          "heat": 58
+        }
+      ]
+    },
+    {
+      "opponent": "viper",
+      "winner": "gyro",
+      "reason": "spin-out",
+      "seconds": 11.716666666666667,
+      "hits": 4,
+      "blades": [
+        {
+          "rpm": 273,
+          "integrity": 84,
+          "heat": 78
+        },
+        {
+          "rpm": 4046,
+          "integrity": 81,
+          "heat": 68
+        }
+      ]
+    },
+    {
+      "opponent": "monolith",
+      "winner": "gyro",
+      "reason": "spin-out",
+      "seconds": 43.416666666666664,
+      "hits": 10,
+      "blades": [
+        {
+          "rpm": 0,
+          "integrity": 81,
+          "heat": 81
+        },
+        {
+          "rpm": 916,
+          "integrity": 50,
+          "heat": 78
+        }
+      ]
+    }
+  ]
+}

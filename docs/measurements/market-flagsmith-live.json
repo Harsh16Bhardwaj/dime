@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28T10:37:47.843Z",
+  "at": "2026-11-28T15:43:02.201Z",
   "projectId": 56844,
   "environmentId": 121614,
   "features": [
@@ -18,6 +18,14 @@
       "weights": {
         "standard": 50,
         "premium": 50
+      }
+    },
+    {
+      "name": "market_featured_v1",
+      "id": 308263,
+      "weights": {
+        "strike-v1": 50,
+        "fort-v1": 50
       }
     }
   ],
@@ -44,39 +52,11 @@
       },
       "market_roster_v2": {
         "enabled": true,
-        "value": "balanced"
-      },
-      "market_economy_v2": {
-        "enabled": true,
-        "value": "standard"
-      }
-    },
-    {
-      "ads_enabled": {
-        "enabled": false,
-        "value": null
-      },
-      "market_roster_v2": {
-        "enabled": true,
-        "value": "balanced"
-      },
-      "market_economy_v2": {
-        "enabled": true,
-        "value": "standard"
-      }
-    },
-    {
-      "ads_enabled": {
-        "enabled": false,
-        "value": null
-      },
-      "market_roster_v2": {
-        "enabled": true,
         "value": "endurance"
       },
       "market_economy_v2": {
         "enabled": true,
-        "value": "standard"
+        "value": "premium"
       }
     },
     {
@@ -90,35 +70,7 @@
       },
       "market_economy_v2": {
         "enabled": true,
-        "value": "standard"
-      }
-    },
-    {
-      "ads_enabled": {
-        "enabled": false,
-        "value": null
-      },
-      "market_roster_v2": {
-        "enabled": true,
-        "value": "endurance"
-      },
-      "market_economy_v2": {
-        "enabled": true,
-        "value": "standard"
-      }
-    },
-    {
-      "ads_enabled": {
-        "enabled": false,
-        "value": null
-      },
-      "market_roster_v2": {
-        "enabled": true,
-        "value": "endurance"
-      },
-      "market_economy_v2": {
-        "enabled": true,
-        "value": "standard"
+        "value": "premium"
       }
     },
     {
@@ -132,7 +84,7 @@
       },
       "market_economy_v2": {
         "enabled": true,
-        "value": "standard"
+        "value": "premium"
       }
     },
     {
@@ -143,34 +95,6 @@
       "market_roster_v2": {
         "enabled": true,
         "value": "balanced"
-      },
-      "market_economy_v2": {
-        "enabled": true,
-        "value": "standard"
-      }
-    },
-    {
-      "ads_enabled": {
-        "enabled": false,
-        "value": null
-      },
-      "market_roster_v2": {
-        "enabled": true,
-        "value": "endurance"
-      },
-      "market_economy_v2": {
-        "enabled": true,
-        "value": "standard"
-      }
-    },
-    {
-      "ads_enabled": {
-        "enabled": false,
-        "value": null
-      },
-      "market_roster_v2": {
-        "enabled": true,
-        "value": "endurance"
       },
       "market_economy_v2": {
         "enabled": true,
@@ -212,6 +136,132 @@
       },
       "market_roster_v2": {
         "enabled": true,
+        "value": "balanced"
+      },
+      "market_economy_v2": {
+        "enabled": true,
+        "value": "premium"
+      }
+    },
+    {
+      "ads_enabled": {
+        "enabled": false,
+        "value": null
+      },
+      "market_roster_v2": {
+        "enabled": true,
+        "value": "assault"
+      },
+      "market_economy_v2": {
+        "enabled": true,
+        "value": "standard"
+      }
+    },
+    {
+      "ads_enabled": {
+        "enabled": false,
+        "value": null
+      },
+      "market_roster_v2": {
+        "enabled": true,
+        "value": "endurance"
+      },
+      "market_economy_v2": {
+        "enabled": true,
+        "value": "premium"
+      }
+    },
+    {
+      "ads_enabled": {
+        "enabled": false,
+        "value": null
+      },
+      "market_roster_v2": {
+        "enabled": true,
+        "value": "balanced"
+      },
+      "market_economy_v2": {
+        "enabled": true,
+        "value": "premium"
+      }
+    },
+    {
+      "ads_enabled": {
+        "enabled": false,
+        "value": null
+      },
+      "market_roster_v2": {
+        "enabled": true,
+        "value": "endurance"
+      },
+      "market_economy_v2": {
+        "enabled": true,
+        "value": "standard"
+      }
+    },
+    {
+      "ads_enabled": {
+        "enabled": false,
+        "value": null
+      },
+      "market_roster_v2": {
+        "enabled": true,
+        "value": "balanced"
+      },
+      "market_economy_v2": {
+        "enabled": true,
+        "value": "premium"
+      }
+    },
+    {
+      "ads_enabled": {
+        "enabled": false,
+        "value": null
+      },
+      "market_roster_v2": {
+        "enabled": true,
+        "value": "balanced"
+      },
+      "market_economy_v2": {
+        "enabled": true,
+        "value": "premium"
+      }
+    },
+    {
+      "ads_enabled": {
+        "enabled": false,
+        "value": null
+      },
+      "market_roster_v2": {
+        "enabled": true,
+        "value": "endurance"
+      },
+      "market_economy_v2": {
+        "enabled": true,
+        "value": "premium"
+      }
+    },
+    {
+      "ads_enabled": {
+        "enabled": false,
+        "value": null
+      },
+      "market_roster_v2": {
+        "enabled": true,
+        "value": "endurance"
+      },
+      "market_economy_v2": {
+        "enabled": true,
+        "value": "standard"
+      }
+    },
+    {
+      "ads_enabled": {
+        "enabled": false,
+        "value": null
+      },
+      "market_roster_v2": {
+        "enabled": true,
         "value": "endurance"
       },
       "market_economy_v2": {
@@ -227,48 +277,6 @@
       "market_roster_v2": {
         "enabled": true,
         "value": "assault"
-      },
-      "market_economy_v2": {
-        "enabled": true,
-        "value": "standard"
-      }
-    },
-    {
-      "ads_enabled": {
-        "enabled": false,
-        "value": null
-      },
-      "market_roster_v2": {
-        "enabled": true,
-        "value": "assault"
-      },
-      "market_economy_v2": {
-        "enabled": true,
-        "value": "premium"
-      }
-    },
-    {
-      "ads_enabled": {
-        "enabled": false,
-        "value": null
-      },
-      "market_roster_v2": {
-        "enabled": true,
-        "value": "balanced"
-      },
-      "market_economy_v2": {
-        "enabled": true,
-        "value": "standard"
-      }
-    },
-    {
-      "ads_enabled": {
-        "enabled": false,
-        "value": null
-      },
-      "market_roster_v2": {
-        "enabled": true,
-        "value": "balanced"
       },
       "market_economy_v2": {
         "enabled": true,

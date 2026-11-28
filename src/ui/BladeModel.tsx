@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { MutableRefObject } from 'react';
 import { Group, Mesh, MeshStandardMaterial, CylinderGeometry, TorusGeometry, ExtrudeGeometry, Shape, BoxGeometry, Color } from 'three';
-import { componentShape, familyOf, FAMILY_COLORS } from '../domain/families';
+import { assemblyShapes,componentShape, familyOf, FAMILY_COLORS } from '../domain/families';
 import type { BladeBuild, Slot } from '../domain/catalogue';
 
 const steel = '#68717b', dark = '#191f26';
@@ -69,7 +69,7 @@ export function createComponentModel(id:string,slot:Slot) {
 }
 export function createBladeModel(build:BladeBuild) {
  const root=new Group();root.name='DIME '+familyOf(build.ring.definitionId).toUpperCase();
- for(const slot of ['tip','disc','hub','ring','core'] as Slot[]){const id=build[slot].definitionId,o=createComponentModel(id,slot);o.position.y=componentShape(id,slot).y;o.userData.homeY=o.position.y;root.add(o);}
+ const shapes=assemblyShapes(build);for(const slot of ['tip','disc','hub','ring','core'] as Slot[]){const id=build[slot].definitionId,o=createComponentModel(id,slot);o.position.y=shapes[slot].y;o.userData.collisionEnvelope=shapes[slot];o.userData.homeY=o.position.y;root.add(o);}
  return root;
 }
 export function disposeModel(root:Group) {root.traverse(o=>{if(o instanceof Mesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});}

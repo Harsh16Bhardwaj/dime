@@ -1,6 +1,6 @@
 {
   "name": "dime",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,13 +11,15 @@
     "lint": "eslint .",
     "preview": "vite preview --host 0.0.0.0",
     "dev:open": "vite --host 127.0.0.1 --port 5183 --strictPort --open",
-    "test:browser": "playwright test",
+    "test:browser": "node --env-file=.env.server node_modules/@playwright/test/cli.js test",
     "balance:design": "node --test design/power-system-v1/checks.mjs && node design/power-system-v1/audit.mjs",
     "models:export": "node design/export-models.mjs",
     "server": "tsx --env-file=.env.server server/index.ts",
     "dev:game": "node scripts/dev.mjs --open",
-    "test:server": "tsx --env-file=.env.server --test --test-concurrency=1 server-tests/integration.ts server-tests/rewards.ts",
-    "market:report": "tsx --env-file=.env.server server/report.ts"
+    "test:server": "tsx --env-file=.env.server --test --test-concurrency=1 server-tests/integration.ts server-tests/rewards.ts server-tests/storefront.ts",
+    "market:report": "tsx --env-file=.env.server server/report.ts",
+    "sim:duels": "tsx design/simulate-duels.ts",
+    "test:rooms": "tsx --env-file=.env.server --test server-tests/rooms.ts"
   },
   "dependencies": {
     "@dimforge/rapier2d-compat": "0.21.0",

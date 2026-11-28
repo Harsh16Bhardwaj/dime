@@ -1,0 +1,830 @@
+{
+  "at": "2026-11-28T14:20:42.640Z",
+  "traffic": "Synthetic seeded bot fixtures, not human matches or population balance conclusions",
+  "tuningVersion": "0.9.0-disc-teams",
+  "samples": 56,
+  "elapsedMs": 457697,
+  "medianSeconds": 62.583333333333336,
+  "underTenSeconds": 0,
+  "zeroContactMatches": 0,
+  "winRates": {
+    "bulwark": {
+      "wins": 12,
+      "played": 14
+    },
+    "monolith": {
+      "wins": 6,
+      "played": 14
+    },
+    "gyro": {
+      "wins": 5,
+      "played": 14
+    },
+    "needle": {
+      "wins": 1,
+      "played": 14
+    },
+    "razor": {
+      "wins": 10,
+      "played": 14
+    },
+    "hammer": {
+      "wins": 9,
+      "played": 14
+    },
+    "viper": {
+      "wins": 7,
+      "played": 14
+    },
+    "vector": {
+      "wins": 6,
+      "played": 14
+    }
+  },
+  "rows": [
+    {
+      "names": [
+        "bulwark",
+        "monolith"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 71.91666666666667,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 21,
+      "casts": 4,
+      "maxHeat": 99.5
+    },
+    {
+      "names": [
+        "bulwark",
+        "monolith"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 65.41666666666667,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 16,
+      "casts": 4,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "bulwark",
+        "gyro"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 58.5,
+      "winner": "bulwark",
+      "reason": "burst",
+      "contacts": 20,
+      "casts": 5,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "bulwark",
+        "gyro"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 73.2,
+      "winner": "gyro",
+      "reason": "spin-out",
+      "contacts": 17,
+      "casts": 6,
+      "maxHeat": 98.7
+    },
+    {
+      "names": [
+        "bulwark",
+        "needle"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 45.86666666666667,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 13,
+      "casts": 4,
+      "maxHeat": 97.5
+    },
+    {
+      "names": [
+        "bulwark",
+        "needle"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 64,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 10,
+      "casts": 5,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "bulwark",
+        "razor"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 53.5,
+      "winner": "razor",
+      "reason": "spin-out",
+      "contacts": 19,
+      "casts": 3,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "bulwark",
+        "razor"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 58.1,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 12,
+      "casts": 3,
+      "maxHeat": 99.5
+    },
+    {
+      "names": [
+        "bulwark",
+        "hammer"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 61.666666666666664,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 21,
+      "casts": 4,
+      "maxHeat": 96.5
+    },
+    {
+      "names": [
+        "bulwark",
+        "hammer"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 56.85,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 15,
+      "casts": 4,
+      "maxHeat": 99.6
+    },
+    {
+      "names": [
+        "bulwark",
+        "viper"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 45.25,
+      "winner": "bulwark",
+      "reason": "burst",
+      "contacts": 16,
+      "casts": 5,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "bulwark",
+        "viper"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 72.66666666666667,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 18,
+      "casts": 6,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "bulwark",
+        "vector"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 73.41666666666667,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 20,
+      "casts": 5,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "bulwark",
+        "vector"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 56.9,
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "contacts": 15,
+      "casts": 4,
+      "maxHeat": 95.8
+    },
+    {
+      "names": [
+        "monolith",
+        "gyro"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 63.4,
+      "winner": "gyro",
+      "reason": "spin-out",
+      "contacts": 18,
+      "casts": 6,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "gyro"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 64.46666666666667,
+      "winner": "monolith",
+      "reason": "burst",
+      "contacts": 16,
+      "casts": 6,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "needle"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 58.4,
+      "winner": "needle",
+      "reason": "spin-out",
+      "contacts": 22,
+      "casts": 6,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "needle"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 82.36666666666666,
+      "winner": "monolith",
+      "reason": "spin-out",
+      "contacts": 18,
+      "casts": 6,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "razor"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 77.28333333333333,
+      "winner": "monolith",
+      "reason": "spin-out",
+      "contacts": 23,
+      "casts": 4,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "razor"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 62.916666666666664,
+      "winner": "razor",
+      "reason": "spin-out",
+      "contacts": 16,
+      "casts": 3,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "hammer"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 82.35,
+      "winner": "hammer",
+      "reason": "spin-out",
+      "contacts": 22,
+      "casts": 4,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "hammer"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 78.98333333333333,
+      "winner": "hammer",
+      "reason": "spin-out",
+      "contacts": 18,
+      "casts": 4,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "viper"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 66.23333333333333,
+      "winner": "monolith",
+      "reason": "spin-out",
+      "contacts": 18,
+      "casts": 6,
+      "maxHeat": 97.9
+    },
+    {
+      "names": [
+        "monolith",
+        "viper"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 58.11666666666667,
+      "winner": "viper",
+      "reason": "spin-out",
+      "contacts": 16,
+      "casts": 6,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "vector"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 62.583333333333336,
+      "winner": "monolith",
+      "reason": "spin-out",
+      "contacts": 20,
+      "casts": 4,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "monolith",
+        "vector"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 76.38333333333334,
+      "winner": "monolith",
+      "reason": "spin-out",
+      "contacts": 15,
+      "casts": 4,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "gyro",
+        "needle"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 39.68333333333333,
+      "winner": "gyro",
+      "reason": "spin-out",
+      "contacts": 13,
+      "casts": 3,
+      "maxHeat": 95.3
+    },
+    {
+      "names": [
+        "gyro",
+        "needle"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 54.95,
+      "winner": "gyro",
+      "reason": "spin-out",
+      "contacts": 12,
+      "casts": 4,
+      "maxHeat": 92.1
+    },
+    {
+      "names": [
+        "gyro",
+        "razor"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 51.1,
+      "winner": "razor",
+      "reason": "burst",
+      "contacts": 16,
+      "casts": 4,
+      "maxHeat": 94.3
+    },
+    {
+      "names": [
+        "gyro",
+        "razor"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 55.9,
+      "winner": "razor",
+      "reason": "burst",
+      "contacts": 15,
+      "casts": 4,
+      "maxHeat": 92.8
+    },
+    {
+      "names": [
+        "gyro",
+        "hammer"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 61.1,
+      "winner": "hammer",
+      "reason": "burst",
+      "contacts": 17,
+      "casts": 4,
+      "maxHeat": 93.6
+    },
+    {
+      "names": [
+        "gyro",
+        "hammer"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 59.53333333333333,
+      "winner": "hammer",
+      "reason": "burst",
+      "contacts": 17,
+      "casts": 5,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "gyro",
+        "viper"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 48.6,
+      "winner": "viper",
+      "reason": "burst",
+      "contacts": 18,
+      "casts": 5,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "gyro",
+        "viper"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 80.76666666666667,
+      "winner": "viper",
+      "reason": "burst",
+      "contacts": 17,
+      "casts": 6,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "gyro",
+        "vector"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 46.1,
+      "winner": "vector",
+      "reason": "burst",
+      "contacts": 16,
+      "casts": 4,
+      "maxHeat": 92.9
+    },
+    {
+      "names": [
+        "gyro",
+        "vector"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 53.06666666666667,
+      "winner": "gyro",
+      "reason": "spin-out",
+      "contacts": 13,
+      "casts": 5,
+      "maxHeat": 98.3
+    },
+    {
+      "names": [
+        "needle",
+        "razor"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 65.93333333333334,
+      "winner": "razor",
+      "reason": "spin-out",
+      "contacts": 12,
+      "casts": 3,
+      "maxHeat": 93.6
+    },
+    {
+      "names": [
+        "needle",
+        "razor"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 49.55,
+      "winner": "razor",
+      "reason": "burst",
+      "contacts": 10,
+      "casts": 4,
+      "maxHeat": 98.4
+    },
+    {
+      "names": [
+        "needle",
+        "hammer"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 76.18333333333334,
+      "winner": "hammer",
+      "reason": "spin-out",
+      "contacts": 16,
+      "casts": 5,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "needle",
+        "hammer"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 64.68333333333334,
+      "winner": "hammer",
+      "reason": "spin-out",
+      "contacts": 6,
+      "casts": 3,
+      "maxHeat": 93.9
+    },
+    {
+      "names": [
+        "needle",
+        "viper"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 59.53333333333333,
+      "winner": "viper",
+      "reason": "spin-out",
+      "contacts": 12,
+      "casts": 6,
+      "maxHeat": 97.3
+    },
+    {
+      "names": [
+        "needle",
+        "viper"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 58.9,
+      "winner": "viper",
+      "reason": "spin-out",
+      "contacts": 9,
+      "casts": 4,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "needle",
+        "vector"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 60.46666666666667,
+      "winner": "vector",
+      "reason": "spin-out",
+      "contacts": 10,
+      "casts": 2,
+      "maxHeat": 90.9
+    },
+    {
+      "names": [
+        "needle",
+        "vector"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 84.4,
+      "winner": "vector",
+      "reason": "spin-out",
+      "contacts": 17,
+      "casts": 5,
+      "maxHeat": 98.3
+    },
+    {
+      "names": [
+        "razor",
+        "hammer"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 52.3,
+      "winner": "razor",
+      "reason": "spin-out",
+      "contacts": 15,
+      "casts": 1,
+      "maxHeat": 92.8
+    },
+    {
+      "names": [
+        "razor",
+        "hammer"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 90,
+      "winner": "razor",
+      "reason": "timeout",
+      "contacts": 19,
+      "casts": 4,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "razor",
+        "viper"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 81.1,
+      "winner": "razor",
+      "reason": "spin-out",
+      "contacts": 20,
+      "casts": 4,
+      "maxHeat": 95.5
+    },
+    {
+      "names": [
+        "razor",
+        "viper"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 48.28333333333333,
+      "winner": "viper",
+      "reason": "spin-out",
+      "contacts": 15,
+      "casts": 2,
+      "maxHeat": 98.8
+    },
+    {
+      "names": [
+        "razor",
+        "vector"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 57.18333333333333,
+      "winner": "razor",
+      "reason": "spin-out",
+      "contacts": 16,
+      "casts": 2,
+      "maxHeat": 92.9
+    },
+    {
+      "names": [
+        "razor",
+        "vector"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 90,
+      "winner": "vector",
+      "reason": "timeout",
+      "contacts": 14,
+      "casts": 4,
+      "maxHeat": 97.7
+    },
+    {
+      "names": [
+        "hammer",
+        "viper"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 68.65,
+      "winner": "viper",
+      "reason": "spin-out",
+      "contacts": 16,
+      "casts": 3,
+      "maxHeat": 94.5
+    },
+    {
+      "names": [
+        "hammer",
+        "viper"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 41.96666666666667,
+      "winner": "hammer",
+      "reason": "spin-out",
+      "contacts": 17,
+      "casts": 2,
+      "maxHeat": 91.6
+    },
+    {
+      "names": [
+        "hammer",
+        "vector"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 57.2,
+      "winner": "hammer",
+      "reason": "spin-out",
+      "contacts": 20,
+      "casts": 3,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "hammer",
+        "vector"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 75.6,
+      "winner": "hammer",
+      "reason": "spin-out",
+      "contacts": 19,
+      "casts": 4,
+      "maxHeat": 98
+    },
+    {
+      "names": [
+        "viper",
+        "vector"
+      ],
+      "arena": "classic",
+      "seed": 101,
+      "seconds": 78.15,
+      "winner": "vector",
+      "reason": "spin-out",
+      "contacts": 20,
+      "casts": 5,
+      "maxHeat": 100
+    },
+    {
+      "names": [
+        "viper",
+        "vector"
+      ],
+      "arena": "rotor",
+      "seed": 307,
+      "seconds": 73.01666666666667,
+      "winner": "vector",
+      "reason": "spin-out",
+      "contacts": 16,
+      "casts": 5,
+      "maxHeat": 100
+    }
+  ]
+}

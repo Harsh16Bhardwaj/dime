@@ -1,0 +1,181 @@
+{
+  "traffic": "Synthetic tuning fixtures, not human balance evidence",
+  "rows": [
+    {
+      "names": [
+        "vector",
+        "razor"
+      ],
+      "winner": "razor",
+      "reason": "spin-out",
+      "seconds": 63.03333333333333,
+      "hits": 17,
+      "blades": [
+        {
+          "rpm": 294,
+          "integrity": 34,
+          "heat": 62
+        },
+        {
+          "rpm": 3173,
+          "integrity": 43,
+          "heat": 65
+        }
+      ]
+    },
+    {
+      "names": [
+        "gyro",
+        "razor"
+      ],
+      "winner": "razor",
+      "reason": "burst",
+      "seconds": 51.1,
+      "hits": 16,
+      "blades": [
+        {
+          "rpm": 1409,
+          "integrity": 0,
+          "heat": 93
+        },
+        {
+          "rpm": 1920,
+          "integrity": 48,
+          "heat": 71
+        }
+      ]
+    },
+    {
+      "names": [
+        "vector",
+        "gyro"
+      ],
+      "winner": "gyro",
+      "reason": "spin-out",
+      "seconds": 69.16666666666667,
+      "hits": 18,
+      "blades": [
+        {
+          "rpm": 309,
+          "integrity": 30,
+          "heat": 59
+        },
+        {
+          "rpm": 678,
+          "integrity": 3,
+          "heat": 68
+        }
+      ]
+    },
+    {
+      "names": [
+        "needle",
+        "gyro"
+      ],
+      "winner": "gyro",
+      "reason": "spin-out",
+      "seconds": 57.333333333333336,
+      "hits": 13,
+      "blades": [
+        {
+          "rpm": 102,
+          "integrity": 6,
+          "heat": 52
+        },
+        {
+          "rpm": 1869,
+          "integrity": 34,
+          "heat": 75
+        }
+      ]
+    },
+    {
+      "names": [
+        "viper",
+        "razor"
+      ],
+      "winner": "razor",
+      "reason": "spin-out",
+      "seconds": 43.483333333333334,
+      "hits": 13,
+      "blades": [
+        {
+          "rpm": 0,
+          "integrity": 29,
+          "heat": 72
+        },
+        {
+          "rpm": 2790,
+          "integrity": 46,
+          "heat": 70
+        }
+      ]
+    },
+    {
+      "names": [
+        "bulwark",
+        "vector"
+      ],
+      "winner": "bulwark",
+      "reason": "spin-out",
+      "seconds": 73.41666666666667,
+      "hits": 20,
+      "blades": [
+        {
+          "rpm": 601,
+          "integrity": 51,
+          "heat": 59
+        },
+        {
+          "rpm": 302,
+          "integrity": 37,
+          "heat": 63
+        }
+      ]
+    },
+    {
+      "names": [
+        "hammer",
+        "monolith"
+      ],
+      "winner": "monolith",
+      "reason": "spin-out",
+      "seconds": 57.483333333333334,
+      "hits": 19,
+      "blades": [
+        {
+          "rpm": 315,
+          "integrity": 59,
+          "heat": 58
+        },
+        {
+          "rpm": 551,
+          "integrity": 56,
+          "heat": 68
+        }
+      ]
+    },
+    {
+      "names": [
+        "bulwark",
+        "gyro"
+      ],
+      "winner": "bulwark",
+      "reason": "burst",
+      "seconds": 58.5,
+      "hits": 20,
+      "blades": [
+        {
+          "rpm": 523,
+          "integrity": 46,
+          "heat": 80
+        },
+        {
+          "rpm": 1229,
+          "integrity": 0,
+          "heat": 77
+        }
+      ]
+    }
+  ]
+}

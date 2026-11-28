@@ -1,12 +1,14 @@
 # DIME
 
+Play online: **https://dime-kappa.vercel.app/** · [0.9 guide](docs/RELEASE_0.9.md) · [Hosting](docs/DEPLOYMENT.md)
+
 A full-window 3D spinning-top game with a modular workshop, eight stadiums, persistent accounts, a credit economy and server-run duels.
 
 ## Run locally
 
 Install Node.js 22.12+ and run `npm ci`. Configure `DATABASE_URL` in the ignored `.env.server` (this computer is already configured). Keep the public Flagsmith client environment ID in `.env.local`; never put database credentials or management tokens in Vite variables.
 
-Double-click **Start-DIME.cmd**, or run `npm run dev:game`. This starts the account/match server on 127.0.0.1:5184 and Vite on port 5183. Open **http://127.0.0.1:5183/**. Use that same origin consistently. For another device on the same trusted network, use the host computer's LAN address with port 5183. Windows Firewall must allow that port. Internet play needs a deployed HTTPS/WSS host; localhost is not a public multiplayer URL.
+Double-click **Start-DIME.cmd**, or run `npm run dev:game`. This starts the account/match server on 127.0.0.1:5184 and Vite on port 5183. Open **http://127.0.0.1:5183/**. Use that same origin consistently. For another device on the same trusted network, use the host computer's LAN address with port 5183. Windows Firewall must allow that port. Use the public Vercel link above for Internet play; localhost is only the local development instance.
 
 For development in separate terminals: `npm run server` and `npm run dev`. The latter binds only to localhost. Do not launch a second copy while those ports are occupied.
 
@@ -42,6 +44,6 @@ The integration/browser tests create clearly named temporary test accounts and d
 
 ## Deployment limits
 
-This is a working single-process multiplayer foundation. Rooms, queue and invitation state are in memory; restarting the API interrupts unfinished matches without rewards. It is not a distributed match service. Before an Internet launch, configure HTTPS/WSS with secure cookies (`DIME_SECURE_COOKIE=true`), secret management, database backups, email verification/password recovery, operational monitoring and a load-tested hosting plan. Neither public deployment nor human balance acceptance is implied. Large Three/Rapier bundle warnings remain.
+The public deployment uses Vercel HTTP/WebSocket functions and one continuously running, leased match worker. Rooms, queue and invitation state are in memory; restarting the API interrupts unfinished matches without rewards. It is not a distributed match service. HTTPS/WSS and Secure cookies are configured in production. Database backups, email verification/password recovery, operational monitoring and large-player load validation remain release work. Human balance acceptance is not implied. Large Three/Rapier bundle warnings remain.
 
 Historical physics/art specifications and test evidence are retained in `docs/`, `design/` and `public/models/`. The older browser-local experiment/ad system is still available in Settings for historical previews; the PostgreSQL report is the source for the new account-based market experiment.

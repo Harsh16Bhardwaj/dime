@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {WebSocket} from 'ws';
 import {Store} from '../server/store';
 import {bladeQuote,ownedFamilies} from '../src/domain/market';
-const base='http://127.0.0.1:'+ (process.env.DIME_PORT??5184);
+const base=process.env.DIME_TEST_URL??('http://127.0.0.1:'+ (process.env.DIME_PORT??5184));
 const store=new Store(process.env.DATABASE_URL!);
 interface User {id:string;name:string;cookie:string;profile:Awaited<ReturnType<Store['profile']>>}
 const users:User[]=[];const sockets:WebSocket[]=[];

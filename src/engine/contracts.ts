@@ -18,12 +18,22 @@ export interface EnergyLedger {
   remainingJ: number;
 }
 export interface BladeState {
+  forfeited?: boolean;
+  discAbility?: string;
+  discActive?: boolean;
+  discEffect?: string;
+  team?: number;
   tactic?: string;
   dashReady?: number;
   rivalStyle?: string;
   heatCause?: string;
   heatCauseUntil?: number;
-  pose?: { yM: number; q: {x:number;y:number;z:number;w:number}; tilt: number; grounded: boolean };
+  pose?: {
+    yM: number;
+    q: { x: number; y: number; z: number; w: number };
+    tilt: number;
+    grounded: boolean;
+  };
   strain?: number;
   powerName?: string;
   powerPhase?: string;
@@ -70,6 +80,7 @@ export interface LaunchSpec {
 }
 /** Initial overrides are for headless calibration/practice fixtures, never account rewards. */
 export interface InitialState {
+  powerReadyAt?: number;
   yM?: number;
   tiltRad?: number;
   xM?: number;
@@ -82,9 +93,11 @@ export interface InitialState {
   chargeJ?: number;
 }
 export interface MatchConfig {
+  teams?: readonly number[];
+  playerNames?: readonly string[];
   arenaId?: ArenaId;
-  rivalStyle?: "raider"|"warden"|"wisp";
-  engineVersion?: '3d-1';
+  rivalStyle?: "raider" | "warden" | "wisp";
+  engineVersion?: "3d-1";
   seed: number;
   catalogueVersion: string;
   tuningVersion: string;
@@ -94,19 +107,28 @@ export interface MatchConfig {
   durationSeconds?: number;
 }
 export interface MatchResult {
+  winnerTeam?: number;
   winnerId: string | null;
   reason: "spin-out" | "ring-out" | "burst" | "timeout" | "draw" | "disconnect";
   tick: number;
 }
 export interface GameEvent {
   severity?: number;
-  point?: {x:number;y:number;z:number};
-  normal?: {x:number;y:number;z:number};
+  point?: { x: number; y: number; z: number };
+  normal?: { x: number; y: number; z: number };
   ownSlot?: string;
   otherSlot?: string;
   id: string;
   tick: number;
-  type: "hazard" | "contact" | "wall-contact" | "eliminated" | "result" | "discharge-started" | "discharge-stopped" | "discharge-limited";
+  type:
+    | "hazard"
+    | "contact"
+    | "wall-contact"
+    | "eliminated"
+    | "result"
+    | "discharge-started"
+    | "discharge-stopped"
+    | "discharge-limited";
   participantId?: string;
   otherId?: string;
   impulseNs?: number;
@@ -119,6 +141,7 @@ export interface MatchSnapshot {
 }
 export interface MatchEngine {
   readonly config: MatchConfig;
+  forfeit?(id: string): void;
   step(dt: number, inputs: Readonly<Record<string, ControlInput>>): void;
   snapshot(): MatchSnapshot;
   drainEvents(): GameEvent[];

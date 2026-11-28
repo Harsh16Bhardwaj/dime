@@ -27,7 +27,7 @@ export class Store{
  CREATE TABLE IF NOT EXISTS dime.rt_host(namespace TEXT PRIMARY KEY,owner TEXT NOT NULL,heartbeat BIGINT NOT NULL);
  CREATE INDEX IF NOT EXISTS rt_delivery_connection_idx ON dime.rt_delivery(namespace,connection_id);
  CREATE TABLE IF NOT EXISTS dime.schema_migrations(version INTEGER PRIMARY KEY,applied_at TIMESTAMPTZ NOT NULL DEFAULT now());
- INSERT INTO dime.schema_migrations(version) VALUES(1) ON CONFLICT DO NOTHING;`);}
+ INSERT INTO dime.schema_migrations(version) VALUES(1),(2) ON CONFLICT DO NOTHING;`);}
  async all<T=Record<string,unknown>>(sql:string,...args:unknown[]):Promise<T[]>{let n=0;const statement=sql.replace(/\?/g,()=>'$'+(++n));const result=await (this.context.getStore()??this.pool).query(statement,args);return result.rows as T[];}
  async one<T=Record<string,unknown>>(sql:string,...args:unknown[]):Promise<T|undefined>{return (await this.all<T>(sql,...args))[0];}
  async run(sql:string,...args:unknown[]){let n=0;const result=await (this.context.getStore()??this.pool).query(sql.replace(/\?/g,()=>'$'+(++n)),args);return {changes:result.rowCount??0};}

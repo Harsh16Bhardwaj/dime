@@ -23,11 +23,11 @@ it('dash moves farther, heats up and consumes spin without consuming core reserv
 });
 it('bracing reduces ordinary impact damage and lets the opponent retain consequences',()=>{
  const run=(brace:boolean)=>{const e=createMatch3D({...config,initial:[{xM:-.04,zM:0,vxMps:.8,vzMps:0,tiltRad:0},{xM:.04,zM:0,vxMps:-.8,vzMps:0,tiltRad:0}]});try{e.step(1/60,{player:{x:0,z:0,discharge:false,brace}});return e.snapshot().blades;}finally{e.dispose();}};
- const regular=run(false),braced=run(true);expect(braced[0].impactDamage).toBeLessThan(regular[0].impactDamage);expect(braced[1].impactDamage).toBeGreaterThan(0);
+ const regular=run(false),braced=run(true);expect(braced[0].impactDamage).toBeLessThan(regular[0].impactDamage);expect(braced[0].rpm).toBeGreaterThanOrEqual(regular[0].rpm);expect(braced[1].impactDamage).toBeGreaterThan(0);
 });
 it('rivals expose different readable choices through the shared input API',()=>{
  const e=createMatch3D(config);try{const s=e.snapshot();s.tick=180;s.blades[0].xM=.2;s.blades[0].zM=0;s.blades[0].vxMps=-1;s.blades[1].xM=0;s.blades[1].zM=0;
-  expect(botInput(s,'rival',9,'warden').brace).toBe(true);expect(botInput(s,'rival',9,'raider').dash).toBe(true);
+  expect(botInput(s,'rival',9,'warden').brace).toBe(true);expect(botInput({...s,tick:276},'rival',9,'raider').dash).toBe(true);
   const wisp=botInput(s,'rival',9,'wisp');expect(wisp.x).toBeLessThan(0);expect(wisp.dash).toBe(false);
  }finally{e.dispose();}
 });

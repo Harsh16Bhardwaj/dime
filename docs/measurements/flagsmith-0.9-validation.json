@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-28T15:43:41.193Z",
+  "traffic": "Synthetic opaque UUID probes; no emails or player identities",
+  "samples": 24,
+  "sticky": true,
+  "rosters": [
+    "endurance",
+    "balanced",
+    "assault"
+  ],
+  "economies": [
+    "premium",
+    "standard"
+  ],
+  "featuredOffers": [
+    "strike-v1",
+    "fort-v1"
+  ],
+  "dealsEnabled": true,
+  "adsEnabled": false
+}

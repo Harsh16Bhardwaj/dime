@@ -1,27 +1,41 @@
 # DIME demo
 
-Run in the existing local folder; no new download is required. Double-click Start-DIME.cmd or run npm run dev, then open http://127.0.0.1:5183/. Use the same origin for saved profiles.
+Play: https://dime-kappa.vercel.app/
 
-1. On Menu, hover/tap the large assembly to separate its five layers. Enter Workshop, change a component, attempt to leave, then choose Save & continue. Re-enter and verify the saved blueprint. Details retains the technical specifications.
-2. Open Profile and create a local player. The starter grant is 300 fictional credits once. Close the overlay and enter Market. Purchases are optional. Settings → Experience preview shows connection, original assignment and progress.
-3. In Flagsmith, use DIME → DIME Local Demo. The three focus values use equal weights and four ad values use equal weights. The UUID/arm observations in measurements/flagsmith-live-identities.json are actual service evaluations of synthetic test identities. Creating arbitrary new profiles samples those weights; their names do not determine the result.
-4. Choose Arena → Starting Bowl → Duel. Observe the ripcord countdown. Steer with WASD or the joystick. Wait for lightning readiness, hold Space/the lightning control, then release. Core joules decrease; readiness rebuilds, while the core remains finite. Sensitivity is beside the controls.
-5. Finish a match, return to the arena lobby and inspect Results. Career grants 15 participation plus 25 for a victory once; Practice grants nothing. Buy/equip Fang in Market, upgrade attack alone, then inspect another stat and fixed mass to verify they did not also increase. Refresh and verify the exact level/save. Career refuses unowned blueprint components.
-6. Complete two career matches. The initial spotlight ends; full catalogue/prices remain identical across arms. Subsequent purchases are tagged separately. Early purchases, abandoned games and Practice do not count as subsequent behavior/onboarding completions.
-7. Settings → Analytics opens the local report. Recorded play, saved test fixtures and temporary Example data are separate. Inspect the three focus cohorts, first later slot, spend, stat choices and diversification. Switch Assigned/Exposed and observe the denominator change. Continuation & D1 reports immature cohorts honestly; a fresh profile cannot establish D1.
-8. For ads, start with ads_enabled OFF. The first two career completions are always excluded. On a post_match profile, enable it in Flagsmith during a third match: no ad should appear over gameplay. At completion a five-second mock creative appears. Turn ads_enabled OFF remotely; polling cancels it. Refresh must not repeat it. none never shows one; menu_return waits for a deliberate Menu return; post_win requires victory. The cap is two per tab session and one per match.
-9. Inspect Analytics → Ads, Matches and Events. The assumed $2/1k mock value is simulated, not income. Export is an explicit local JSON download. Example events are illustrative and never written to player saves. Recorded local traffic is editable and cannot support production or causal claims.
-10. Restore ads_enabled OFF. Verify save/reload and the keyboard overlay close/focus behavior. Detailed models, further human balancing, physical-device/audio acceptance and online play remain future review work.
+## Four-minute route
 
-## Developer reproduction
+1. Start on the menu, open Workshop and switch blades. Explore the component layers, select a saved owned build, then enter Market.
+2. Show BLADES, PARTS and DEALS. A new account owns three full blades and has 700 or 770 credits. Select STRIKE, show the actual saving, buy once and refresh. The wallet and ownership persist. Owned components are deducted from combo prices; their upgrades survive.
+3. Open Arena and HOST. Select TEAMS, share the code with three teammates and have everyone join. Show side switching, READY, LEAD and KICK while waiting. Start 2v2. Use AUTO, LOW or WIDE, dash, brace and the equipped power. Completed matches return to the room.
+4. Show Results and the earned credits. For the engineering portion, show the Flagsmith controls and the server economy report below.
 
-- npm ci
-- npm run typecheck
-- npm run lint
-- npm test
-- npm run build
-- npm run test:browser
+## Flagsmith walkthrough
 
-Use Windows Chrome by default; PLAYWRIGHT_CHROME_PATH overrides its path. The deterministic preview acceptance files initialize a development-only preview setting, leaving ordinary tabs connected live. The default suite makes no management-API mutations. Preview/analytics test profiles are explicitly synthetic. The separate live-service report records actual remote switch operations and their final off state; do not claim preview fixtures as live traffic. Test-browser contexts are isolated and temporary, so their sample profiles are not automatically imported into your personal browser.
+Use the existing DIME project. Do not display management credentials, database strings or private environment files during screen sharing.
 
-No repository or public submission is created automatically. Publishing code/video or submitting a hackathon entry remains a separate user action.
+| Flag | Purpose | When applied |
+| --- | --- | --- |
+| `market_roster_v2` | Balanced, assault or endurance starter inventory | New account; saved permanently |
+| `market_economy_v2` | Standard or premium prices and starting credits | New account; saved permanently |
+| `market_featured_v1` | STRIKE or FORT as the initial featured deal | New account; saved permanently |
+| `market_deals_enabled` | Live pause/resume of deal claims | Server checks within 30 seconds |
+
+Changing a roster or price flag does not retroactively change a player's inventory, wallet or prices. Existing accounts without a featured assignment use STRIKE. The feature experiment changes presentation, not discounts or combat strength.
+
+The deals switch affects new claims; committed transaction retries still return their original receipt. When the provider is unavailable the server pauses deal claims and retries the provider after five seconds. Ordinary blade/part buying and existing owned gear remain available. The market polls controls every 30 seconds, so an already open screen may lag the authority by a polling interval; the server always checks claims.
+
+For a live switch demonstration, turn `market_deals_enabled` off in Flagsmith, wait 30 seconds and refresh Market: BUY becomes PAUSED. Turn it back on immediately after the demonstration. Do this outside an audience purchase session. Other flags and ads stay unchanged; ads remain disabled.
+
+## Evidence
+
+- `node scripts/check-market-flags.mjs`: checks real remote assignments for opaque synthetic identities, stable repeat evaluations, all assignment arms and the enabled deals switch.
+- `npm run market:report`: private operator CLI using the server environment. Reports account/exposure/buyer counts, spend, match earnings, remaining credits and offer views/claims, separated by assignment source and cohort. Reserved `example.test` accounts are excluded; pass `-- --synthetic` to report only test fixtures. It does not reveal emails or usernames.
+- `npm run test:server`, `npm run test:rooms`: temporary accounts, real HTTP/WebSockets, real database transactions and settlement.
+- `npm run test:browser -- browser-tests/online.spec.ts browser-tests/shop.spec.ts browser-tests/rooms.spec.ts`: separate browser contexts and responsive checks.
+- `npm run sim:duels`: 56 seeded synthetic bot games. Latest recorded median 62.6 seconds, no rounds under ten seconds and no contact-free rounds. These are tuning fixtures, not human playtest results.
+
+Offer-view events are deduplicated once per account and offer. Purchases and match rewards are written transactionally with deduplicated receipts. Counts are descriptive; the sample does not establish conversion lift or statistical significance. No real revenue is collected.
+
+## Practical limits
+
+Private rooms support DUEL, 2v2 TEAMS and 2–4 player FFA. Players join/switch before a match; mid-match joining and spectating are not implemented. Rooms are held by one authoritative match worker. Physical-device performance, large-audience load, email verification and password recovery remain future work. This is a working game demo, not a claim of complete Deadshot parity or final competitive balance.
