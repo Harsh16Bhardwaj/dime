@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-29T03:33:51.053Z",
+  "release": "0.11.0",
+  "sourceCommit": "bff464c",
+  "deployment": "dpl_8ayQRsLcXyQvtGYTVtg4mpiipPnm",
+  "url": "https://dime-kappa.vercel.app",
+  "demo": {
+    "duration": 129.48,
+    "currentTime": 1.5474,
+    "readyState": 4,
+    "error": null,
+    "width": 1440,
+    "height": 900
+  },
+  "browser": {
+    "passed": 3,
+    "checks": [
+      "Guest dashboard, six tabs and responsive no-scroll layout",
+      "Private operator login; live Flagsmith toggle and restore; persisted 24-agent live simulation",
+      "Native sandbox purchase and HTTP 202 conversion-event acceptance"
+    ]
+  },
+  "status": "Public production acceptance passed"
+}
