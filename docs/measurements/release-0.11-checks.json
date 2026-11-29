@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-29T03:28:55.158Z",
+  "release": "0.11.0",
+  "unit": {
+    "baselinePassed": 165,
+    "additionalNativeEvidence": 1
+  },
+  "integration": [
+    "Neon accounts, atomic economy, friends and authoritative WebSocket match",
+    "Real engine rewards settled once, forfeit XP excluded",
+    "Live storefront claims persisted once",
+    "Four clients: room permissions, invites, sides and team settlement"
+  ],
+  "browser": [
+    "Public native dashboard at desktop, portrait and short landscape; all six tabs have no document scroll",
+    "Private operator login, unauthorized rejection, real probe toggle and verified restore",
+    "24-agent live-evaluated simulation saved and fetched from PostgreSQL",
+    "Isolated market purchase with HTTP 202 native conversion acceptance",
+    "Account, workshop save, market and two-player end-to-end arena",
+    "Shop cards, deal receipts, wallet persistence and responsive controls"
+  ],
+  "secretScan": {
+    "files": 385,
+    "literalPrivateValueMatches": 0
+  },
+  "limits": [
+    "All experiment outcome data is explicitly synthetic.",
+    "Provider results shown are timestamped captures; browser demo visits can change later native counts.",
+    "Portal requires owner sign-in before form fields are visible; no submission performed.",
+    "Repository is private; judge access remains to be arranged.",
+    "Build keeps the existing large lazy-loaded physics asset warning."
+  ],
+  "artifacts": {
+    "public/native-traffic.json": {
+      "sha256": "d0400e776f4afb6e31ded72f999daed7e0925dc6f5666b37f4175c03fbaab269",
+      "bytes": 83631
+    },
+    "public/native-provider.json": {
+      "sha256": "397e69a69c44ceb232280d466a70517489b6b0b6516924f334b3ac166508d6ae",
+      "bytes": 4453
+    },
+    "public/demo/dime-walkthrough.webm": {
+      "sha256": "78cb20f8d909b1bd7ac89208f7b6326c97e8b5dd4eee9f34d51a8ae20e0b8695",
+      "bytes": 27456143
+    }
+  }
+}

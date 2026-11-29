@@ -1,3 +1,4 @@
+import {matchCredits} from '../src/domain/rewards';
 import { receiveInput, consumeInput, type PlayerInput } from "./player-input";
 import { randomUUID } from "node:crypto";
 import type { WebSocket } from "ws";
@@ -420,9 +421,7 @@ export class Matches {
                 : result.winnerId === bladeId(i)),
             draw = !forfeit && !result.winnerId,
             credits =
-              result.reason === "disconnect" || forfeit
-                ? 0
-                : 60 + (won ? 30 : 0);
+              matchCredits(won,result.reason === "disconnect" || forfeit);
           p.balance += credits;
           p.revision++;
           if (credits)

@@ -1,0 +1,160 @@
+{
+  "at": "2026-11-29T03:13:02.742Z",
+  "traffic": "Synthetic only",
+  "experiment": {
+    "id": 2056,
+    "feature": {
+      "id": 308397,
+      "name": "dime_shop_entry_v1",
+      "type": "MULTIVARIATE",
+      "initial_value": "control",
+      "multivariate_options": [
+        {
+          "id": 38773,
+          "uuid": "914dcc52-6303-49bd-ba0e-d0a7946e6ebd",
+          "type": "unicode",
+          "integer_value": null,
+          "string_value": "deals_first",
+          "boolean_value": null,
+          "default_percentage_allocation": 0,
+          "key": "deals_first"
+        }
+      ]
+    },
+    "name": "DIME synthetic shop entry",
+    "hypothesis": "In a clearly synthetic fixed-wallet shop visit, showing an affordable combo first rather than a full blade will increase the first successful purchase occurrence because more modeled spending caps can cover its actual price. This is not a human preference claim.",
+    "status": "running",
+    "metrics": [
+      {
+        "id": 2785,
+        "metric": 1879,
+        "metric_name": "DIME synthetic first purchase",
+        "aggregation": "occurrence",
+        "direction": "up",
+        "expected_direction": "increase",
+        "created_at": "2026-11-29T03:10:32.647991Z"
+      }
+    ],
+    "experiment_rollout": {
+      "enabled": true,
+      "rollout_percentage": 100,
+      "feature_state_value": {
+        "type": "string",
+        "value": "control"
+      },
+      "multivariate_feature_state_values": [
+        {
+          "multivariate_feature_option": 38773,
+          "percentage_allocation": 50
+        }
+      ],
+      "audience": {
+        "match": "any",
+        "segments": []
+      }
+    },
+    "created_at": "2026-11-29T03:10:32.635825Z",
+    "updated_at": "2026-11-29T03:10:34.270809Z",
+    "started_at": "2026-11-29T03:10:34.265358Z",
+    "ended_at": null,
+    "rollout_decision": null,
+    "rollout_variant": null
+  },
+  "exposures": {
+    "exposures": {
+      "as_of": "2026-11-29T03:13:02.088199Z",
+      "last_error_at": null,
+      "refresh_requested_at": "2026-11-29T03:13:01.984172Z",
+      "payload": {
+        "timeseries": {
+          "points": [
+            {
+              "bucket": "2026-11-29T03:00:00+00:00",
+              "new_identities": {
+                "control": 181,
+                "deals_first": 179
+              }
+            }
+          ],
+          "granularity": "hour"
+        },
+        "excluded_identities": 0
+      },
+      "is_final": false
+    }
+  },
+  "results": {
+    "results": {
+      "as_of": "2026-11-29T03:13:02.788029Z",
+      "last_error_at": null,
+      "refresh_requested_at": "2026-11-29T03:13:02.680175Z",
+      "payload": {
+        "metrics": [
+          {
+            "variants": {
+              "control": {
+                "n": 181,
+                "sum": 40,
+                "sum_squares": 40
+              },
+              "deals_first": {
+                "n": 179,
+                "sum": 155,
+                "sum_squares": 155
+              }
+            },
+            "inference": {
+              "deals_first": {
+                "lift": 2.9182960893854752,
+                "ci_low": 1.8199830996980213,
+                "ci_high": 4.016609079072929,
+                "chance_to_win": 0.999999904435281
+              }
+            },
+            "metric_id": 1879,
+            "conversions_timeseries": {
+              "points": [
+                {
+                  "bucket": "2026-11-29T03:00:00+00:00",
+                  "converted_identities": {
+                    "control": 40,
+                    "deals_first": 155
+                  }
+                }
+              ],
+              "granularity": "hour"
+            }
+          }
+        ],
+        "srm_p_value": null,
+        "exposures_timeseries": {
+          "points": [
+            {
+              "bucket": "2026-11-29T03:00:00+00:00",
+              "new_identities": {
+                "control": 181,
+                "deals_first": 179
+              }
+            }
+          ],
+          "granularity": "hour"
+        }
+      },
+      "is_final": false
+    }
+  },
+  "warehouse": [
+    {
+      "id": 13583,
+      "warehouse_type": "flagsmith",
+      "status": "created",
+      "status_detail": null,
+      "name": "Flagsmith",
+      "config": null,
+      "created_at": "2026-11-27T17:15:18.900313Z",
+      "total_events_received": 561,
+      "unique_events_count": 3,
+      "last_event_received_at": "2026-11-29T03:11:43.746000+00:00"
+    }
+  ]
+}

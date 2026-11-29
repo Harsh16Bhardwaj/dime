@@ -1,3 +1,4 @@
+import { onboardingPhase } from "../domain/onboarding";
 import { Tutorial } from "./Tutorial";
 import { uiSound } from "./feedback";
 import { useAccount } from "../services/useAccount";
@@ -42,7 +43,17 @@ import type { PracticeReport } from "./Practice";
 const Practice = lazy(() =>
   import("./Practice").then((m) => ({ default: m.Practice })),
 );
-const routes = ["home", "workshop", "arena", "market", "results"] as const;
+const ExperimentLab = lazy(() =>
+  import("./ExperimentLab").then((m) => ({ default: m.ExperimentLab })),
+);
+const routes = [
+  "home",
+  "workshop",
+  "arena",
+  "market",
+  "results",
+  "lab",
+] as const;
 type Route = (typeof routes)[number];
 const fromHash = (): Route => {
   const h = location.hash.slice(1);
@@ -58,6 +69,7 @@ const labels = {
   arena: "Arena",
   market: "Market",
   results: "Results",
+  lab: "Lab",
 };
 
 export function App() {
@@ -424,7 +436,7 @@ export function App() {
       className={`game-shell route-${route} ${reducedMotion ? "reduced-motion" : ""} ${playing || online?.session ? "match-open" : online?.lobby ? "room-open" : ""}`}
     >
       {auth.loading && <div className="game-loading account-loading">DIME</div>}
-      {tutorial && !auth.loading && (
+      {tutorial && !auth.loading && route !== "lab" && (
         <Tutorial
           build={saved}
           onClose={finishTutorial}
@@ -443,6 +455,12 @@ export function App() {
           {route === "home" ? "" : labels[route]}
         </div>
         <div className="game-top-actions">
+          <button
+            disabled={dirty || active || !!online?.session || !!online?.lobby}
+            onClick={() => navigate("lab")}
+          >
+            LAB
+          </button>
           <button
             disabled={active || !!online?.session || dirty || !!online?.lobby}
             onClick={() => setTutorial(true)}
@@ -522,6 +540,13 @@ export function App() {
             act={trackedAct}
             onFriends={() => setFriendsOpen(true)}
           />
+        ) : route === "lab" ? (
+          <Suspense fallback={<div className="game-loading">LAB</div>}>
+            <ExperimentLab
+              operator={auth.data?.operator === true}
+              onSignIn={() => setAuthOpen(true)}
+            />
+          </Suspense>
         ) : route === "home" ? (
           <section className="game-menu">
             <div
@@ -778,8 +803,12 @@ export function App() {
               authenticated={!!auth.profile}
               onSignIn={() => setAuthOpen(true)}
               focus={
-                auth.profile?.marketCohort?.focus ??
-                (experience.state.completed.length < 2
+                (auth.profile
+                  ? onboardingPhase(auth.profile) === "onboarding"
+                    ? auth.profile.marketCohort?.focus
+                    : undefined
+                  : undefined) ??
+                (!auth.profile && experience.state.completed.length < 2
                   ? experience.state.assignment.focus
                   : undefined)
               }
@@ -903,19 +932,21 @@ export function App() {
         </div>
       )}
       <nav className="game-nav" aria-label="Game navigation">
-        {routes.map((r) => (
-          <a
-            key={r}
-            href={`#${r}`}
-            aria-disabled={dirty || active || !!online?.session || settling}
-            aria-current={route === r ? "page" : undefined}
-          >
-            <span aria-hidden="true">
-              <GameIcon name={r} />
-            </span>
-            {labels[r]}
-          </a>
-        ))}
+        {routes
+          .filter((r) => r !== "lab")
+          .map((r) => (
+            <a
+              key={r}
+              href={`#${r}`}
+              aria-disabled={dirty || active || !!online?.session || settling}
+              aria-current={route === r ? "page" : undefined}
+            >
+              <span aria-hidden="true">
+                <GameIcon name={r} />
+              </span>
+              {labels[r]}
+            </a>
+          ))}
       </nav>
       {notice && (
         <div className="game-scrim">

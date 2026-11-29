@@ -1,3 +1,7 @@
+import {operatorRoute} from './operator';
+import {isOperator} from './operator-env';
+import {onboardingPhase} from '../src/domain/onboarding';
+import {PARTS} from '../src/domain/catalogue';
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -112,8 +116,10 @@ const server = createServer(async (req, res) => {
         profile,
         stats,
         prices: quotedPrices(profile),
+        operator:isOperator(id),
       };
     };
+    if(path.startsWith('/api/ops/')){limited((identity??ip)+':ops',60,60000);await operatorRoute(store,path,req.method??'GET',body,identity,requestUrl.searchParams,send,environmentKey);return;}
     if (path === "/api/register" && req.method === "POST") {
       limited(ip + ":register", 20, 3600000);
       const username = String(body.username ?? "").trim(),
@@ -265,6 +271,8 @@ const server = createServer(async (req, res) => {
             event?.type ?? op.type,
             {
               operation: op,
+              phase:onboardingPhase(before),
+              slot:event?.partId?PARTS[event.partId]?.slot:undefined,
               parts:
                 event?.partIds ?? (event?.partId ? [event.partId] : undefined),
               offerId: event?.offerId,
@@ -279,6 +287,7 @@ const server = createServer(async (req, res) => {
       send(200, await me(identity));
       return;
     }
+    if(path==='/api/market/onboarding-exposure'&&req.method==='POST'){const p=await store.profile(identity);if(onboardingPhase(p)!=='onboarding')throw Error('Onboarding is complete.');await store.event(identity,'onboarding_exposed',{surface:'market',variant:p.marketCohort?.focus,phase:'onboarding'},'exposure:onboarding-server-v1');send(200,{ok:true});return;}
     if (path === "/api/market/exposure" && req.method === "POST") {
       await store.event(
         identity,

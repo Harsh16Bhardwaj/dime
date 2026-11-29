@@ -1,5 +1,6 @@
 import type { LocalProfile } from "../domain/economy";
 export interface AccountData {
+  operator?:boolean;
   user: { id: string; username: string; email: string };
   profile: LocalProfile;
   stats: { wins: number; losses: number; draws: number };

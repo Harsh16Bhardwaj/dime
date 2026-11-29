@@ -96,6 +96,9 @@ export interface LocalProfile {
     focus: "ring_first" | "disc_first" | "balanced";
     featuredOffer?: "strike-v1" | "fort-v1";
     featuredSource?: "flagsmith" | "fallback";
+    focusSource?: "flagsmith" | "fallback";
+    adPolicy?: "none"|"menu_return"|"post_win"|"post_match";
+    adSource?: "flagsmith" | "fallback";
   };
   marketVersion?: 2;
   archived?: boolean;

@@ -4,6 +4,10 @@ Play online: **https://dime-kappa.vercel.app/** · [Latest guide](docs/RELEASE_0
 
 A full-window 3D spinning-top game with a modular workshop, eight stadiums, persistent accounts, a credit economy and server-run duels.
 
+## Toggle Wars demo
+
+Open **[Lab](https://dime-kappa.vercel.app/#lab)** for the native Flagsmith experiment and isolated shop demo. The primary evidence uses 360 explicitly synthetic visits, successful game receipts, SDK exposure/conversion events and provider-computed results. It is not a human preference study. See [submission](docs/SUBMISSION.md), [three-minute demo](docs/DEMO_SUBMISSION.md) and [evidence](docs/EVIDENCE.md). Operator controls require a separate privately supplied account.
+
 ## Run locally
 
 Install Node.js 22.12+ and run `npm ci`. Configure `DATABASE_URL` in the ignored `.env.server` (this computer is already configured). Keep the public Flagsmith client environment ID in `.env.local`; never put database credentials or management tokens in Vite variables.

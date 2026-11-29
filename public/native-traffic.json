@@ -1,0 +1,3636 @@
+{
+  "at": "2026-11-29T03:11:43.914Z",
+  "batch": "submission-v1",
+  "size": 360,
+  "traffic": "SYNTHETIC ONLY",
+  "model": "independent-budget-cap-v1",
+  "hypothesis": "Affordable Deals-first entry increases first purchase within this declared spending-cap model.",
+  "assumptions": [
+    "One initial shop card inspected per visit. No browsing or human behavior inferred.",
+    "Identical 700-credit wallet and starter inventory; cap drawn 200–850 independently of assignment.",
+    "Control initial card: Needle full blade. Treatment initial card: STRIKE component combo.",
+    "Only successful shared economy receipts produce conversion events. Real account wallets untouched.",
+    "SDK event timestamps are actual send times; provider results are separate and may process later."
+  ],
+  "groups": [
+    {
+      "arm": "control",
+      "exposed": 181,
+      "buyers": 40,
+      "spent": 28000
+    },
+    {
+      "arm": "deals_first",
+      "exposed": 179,
+      "buyers": 155,
+      "spent": 48050
+    }
+  ],
+  "ingestion": {
+    "requests": 360,
+    "accepted": 360,
+    "other": []
+  },
+  "records": [
+    {
+      "id": "dime-native-synth-submission-v1-5",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 512,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-3",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 754,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-4",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 430,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-1",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 694,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-2",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 724,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-0",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 577,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-6",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 759,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-7",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 396,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-8",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 232,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-9",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 286,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-10",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 614,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-11",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 708,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-12",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 552,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-14",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 289,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-13",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 681,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-16",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 213,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-15",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 403,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-17",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 518,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-18",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 579,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-20",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 684,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-19",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 377,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-21",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 490,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-22",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 557,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-23",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 672,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-24",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 719,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-26",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 364,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-25",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 517,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-28",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 751,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-27",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 352,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-29",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 398,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-30",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 783,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-32",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 730,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-31",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 711,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-34",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 410,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-33",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 371,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-35",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 479,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-36",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 336,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-38",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 556,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-37",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 414,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-40",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 581,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-39",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 362,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-41",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 359,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-42",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 410,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-44",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 698,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-43",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 508,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-45",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 236,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-46",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 376,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-47",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 705,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-48",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 702,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-49",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 532,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-50",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 207,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-52",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 317,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-51",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 807,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-53",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 566,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-54",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 300,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-56",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 531,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-55",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 295,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-57",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 313,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-58",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 467,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-59",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 448,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-60",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 344,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-62",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 445,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-61",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 501,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-63",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 504,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-64",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 635,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-65",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 310,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-66",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 430,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-68",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 377,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-67",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 287,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-69",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 640,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-70",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 609,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-71",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 424,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-72",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 413,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-74",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 732,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-73",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 497,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-76",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 249,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-75",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 731,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-77",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 301,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-78",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 347,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-80",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 293,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-79",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 366,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-82",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 580,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-83",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 584,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-81",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 683,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-84",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 776,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-85",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 806,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-86",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 336,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-87",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 608,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-89",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 796,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-88",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 755,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-90",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 458,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-92",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 233,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-91",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 763,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-93",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 848,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-94",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 737,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-95",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 437,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-96",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 667,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-98",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 232,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-97",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 482,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-100",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 658,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-99",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 789,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-101",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 374,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-102",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 445,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-104",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 323,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-103",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 527,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-106",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 741,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-105",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 334,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-107",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 413,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-108",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 221,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-110",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 250,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-109",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 776,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-113",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 559,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-112",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 785,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-111",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 478,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-114",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 371,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-116",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 246,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-115",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 525,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-118",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 360,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-117",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 551,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-119",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 308,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-120",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 414,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-121",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 256,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-122",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 477,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-125",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 621,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-123",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 597,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-124",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 357,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-126",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 757,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-127",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 798,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-128",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 742,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-133",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 761,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-135",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 605,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-130",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 519,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-131",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 789,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-129",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 418,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-134",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 420,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-132",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 811,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-136",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 574,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-137",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 788,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-138",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 377,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-139",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 603,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-140",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 497,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-141",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 436,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-142",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 213,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-143",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 793,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-144",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 283,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-146",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 473,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-145",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 445,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-147",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 531,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-148",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 439,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-149",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 843,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-151",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 415,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-152",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 524,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-150",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 568,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-153",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 318,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-154",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 226,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-155",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 601,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-158",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 714,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-156",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 734,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-157",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 433,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-159",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 591,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-160",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 563,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-161",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 749,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-162",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 504,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-163",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 239,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-164",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 460,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-165",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 267,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-166",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 640,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-167",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 207,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-168",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 502,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-169",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 447,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-170",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 410,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-171",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 661,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-172",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 472,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-173",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 715,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-175",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 410,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-174",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 554,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-176",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 511,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-177",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 721,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-178",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 283,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-179",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 632,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-180",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 290,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-181",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 251,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-182",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 693,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-183",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 429,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-184",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 339,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-185",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 628,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-187",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 658,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-186",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 479,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-188",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 849,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-189",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 689,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-190",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 273,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-191",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 480,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-193",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 458,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-192",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 210,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-194",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 777,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-195",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 664,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-196",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 695,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-197",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 537,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-199",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 373,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-198",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 518,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-200",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 818,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-201",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 603,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-202",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 387,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-203",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 484,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-204",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 493,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-205",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 203,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-207",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 362,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-206",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 741,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-208",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 825,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-209",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 732,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-210",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 694,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-211",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 696,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-212",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 655,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-213",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 754,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-214",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 626,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-215",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 284,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-216",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 613,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-217",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 451,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-219",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 259,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-218",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 407,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-220",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 523,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-221",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 252,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-222",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 447,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-223",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 461,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-224",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 399,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-225",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 346,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-226",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 288,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-227",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 648,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-229",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 820,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-228",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 271,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-231",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 577,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-230",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 577,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-232",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 817,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-233",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 582,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-235",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 445,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-234",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 531,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-236",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 404,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-237",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 516,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-238",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 744,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-239",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 548,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-240",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 735,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-241",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 368,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-242",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 243,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-243",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 750,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-244",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 412,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-245",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 361,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-246",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 387,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-247",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 520,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-248",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 434,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-249",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 560,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-250",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 399,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-251",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 686,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-252",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 440,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-253",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 470,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-254",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 434,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-255",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 272,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-256",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 616,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-258",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 626,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-257",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 403,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-259",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 424,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-260",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 698,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-261",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 662,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-262",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 430,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-263",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 810,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-264",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 353,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-265",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 540,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-266",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 410,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-267",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 414,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-268",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 340,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-269",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 321,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-271",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 850,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-270",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 251,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-273",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 307,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-272",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 712,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-274",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 672,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-275",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 412,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-276",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 604,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-277",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 450,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-278",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 653,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-279",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 643,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-280",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 499,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-281",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 551,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-282",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 317,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-284",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 206,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-283",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 410,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-285",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 300,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-286",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 484,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-288",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 430,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-287",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 822,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-291",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 439,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-289",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 810,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-290",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 240,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-292",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 761,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-293",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 429,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-294",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 466,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-296",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 809,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-295",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 735,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-297",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 762,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-298",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 713,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-300",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 405,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-299",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 617,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-301",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 487,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-302",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 423,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-303",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 669,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-304",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 485,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-306",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 571,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-305",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 644,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-308",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 581,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-307",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 574,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-309",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 807,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-310",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 311,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-311",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 217,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-312",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 256,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-315",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 249,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-313",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 260,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-314",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 695,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-316",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 549,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-318",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 233,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-317",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 477,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-320",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 597,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-319",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 843,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-321",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 416,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-322",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 304,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-324",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 671,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-323",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 643,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-326",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 290,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-325",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 732,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-327",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 781,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-328",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 434,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-329",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 443,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-330",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 406,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-331",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 775,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-333",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 452,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-332",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 431,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-334",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 680,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-335",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 540,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-336",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 840,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-337",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 652,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-339",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 567,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-338",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 694,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-341",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 723,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-340",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 640,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-342",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 498,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-343",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 777,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-344",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 728,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-345",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 516,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-346",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 575,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-347",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 479,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-348",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 592,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-349",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 789,
+      "price": 700,
+      "purchased": true,
+      "spent": 700
+    },
+    {
+      "id": "dime-native-synth-submission-v1-351",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 567,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-350",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 228,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-353",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 726,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-352",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 210,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-354",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 363,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-355",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 745,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-356",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 496,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-357",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 260,
+      "price": 310,
+      "purchased": false,
+      "spent": 0
+    },
+    {
+      "id": "dime-native-synth-submission-v1-358",
+      "arm": "deals_first",
+      "variant": "deals_first",
+      "experimentId": 2056,
+      "cap": 483,
+      "price": 310,
+      "purchased": true,
+      "spent": 310
+    },
+    {
+      "id": "dime-native-synth-submission-v1-359",
+      "arm": "control",
+      "variant": "control",
+      "experimentId": 2056,
+      "cap": 419,
+      "price": 700,
+      "purchased": false,
+      "spent": 0
+    }
+  ]
+}

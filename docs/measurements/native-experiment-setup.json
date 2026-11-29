@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-29T03:10:33.560Z",
+  "featureId": 308397,
+  "metricId": 1879,
+  "experimentId": 2056,
+  "status": "running",
+  "ingestion": [
+    {
+      "host": "events.api.flagsmith.com",
+      "status": 202
+    }
+  ],
+  "traffic": "Synthetic only; separate identities from player accounts",
+  "event": "dime_native_purchase",
+  "warehouse": [
+    {
+      "id": 13583,
+      "warehouse_type": "flagsmith",
+      "status": "created",
+      "status_detail": null,
+      "name": "Flagsmith",
+      "config": null,
+      "created_at": "2026-11-27T17:15:18.900313Z",
+      "total_events_received": 5,
+      "unique_events_count": 1,
+      "last_event_received_at": "2026-11-29T03:10:11.201000+00:00"
+    }
+  ]
+}

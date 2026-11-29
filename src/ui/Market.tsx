@@ -39,6 +39,8 @@ export function Market({
   onMetrics,
   focus,
   onExposure,
+  sandbox = false,
+  initialTab,
 }: {
   profile: LocalProfile | null;
   act: (
@@ -53,9 +55,13 @@ export function Market({
   onMetrics: (c: number, t: number) => void;
   focus?: "ring_first" | "disc_first" | "balanced";
   onExposure?: () => void;
+  sandbox?: boolean;
+  initialTab?: "blades" | "deals";
 }) {
-  const [tab, setTab] = useState<"blades" | "parts" | "deals">("blades"),
-    [slot, setSlot] = useState<Slot>("ring"),
+  const [tab, setTab] = useState<"blades" | "parts" | "deals">(
+      () => initialTab ?? (focus && focus !== "balanced" ? "parts" : "blades"),
+    ),
+    [slot, setSlot] = useState<Slot>(focus === "disc_first" ? "disc" : "ring"),
     [familyIndex, setFamilyIndex] = useState(() =>
       profile
         ? Math.max(
@@ -70,19 +76,24 @@ export function Market({
     [offerId, setOfferId] = useState<string>(
       profile?.marketCohort?.featuredOffer ?? MARKET_OFFERS[0].id,
     ),
-    [dealsEnabled, setDealsEnabled] = useState(!authenticated),
+    [dealsEnabled, setDealsEnabled] = useState(!authenticated || sandbox),
     [stat, setStat] = useState<Stat>("attack"),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [bought, setBought] = useState(false);
   useEffect(() => {
-    if (profile && focus) onExposure?.();
-  }, [profile?.id, focus, onExposure]);
+    if (profile && focus && (focus === "balanced" || tab === "parts")) {
+      onExposure?.();
+      if (authenticated && !sandbox)
+        void api("/market/onboarding-exposure", {}).catch(() => {});
+    }
+  }, [profile?.id, focus, tab, authenticated, onExposure]);
   useEffect(() => {
-    if (authenticated) void api("/market/exposure", {}).catch(() => {});
+    if (authenticated && !sandbox)
+      void api("/market/exposure", {}).catch(() => {});
   }, [authenticated, profile?.id]);
   useEffect(() => {
-    if (!authenticated) return;
+    if (!authenticated || sandbox) return;
     let live = true;
     const refresh = () =>
       void api<{ dealsEnabled: boolean }>("/market/config")
@@ -100,7 +111,7 @@ export function Market({
     };
   }, [authenticated]);
   useEffect(() => {
-    if (authenticated && tab === "deals" && dealsEnabled)
+    if (authenticated && !sandbox && tab === "deals" && dealsEnabled)
       void api("/market/view", { offerId }).catch(() => {});
   }, [authenticated, tab, offerId, dealsEnabled]);
   useEffect(() => {
@@ -227,14 +238,21 @@ export function Market({
             <button
               className="showroom-arrow previous"
               aria-label="Previous market blade"
-              onClick={() => setFamilyIndex((familyIndex + MARKET_FAMILIES.length - 1) % MARKET_FAMILIES.length)}
+              onClick={() =>
+                setFamilyIndex(
+                  (familyIndex + MARKET_FAMILIES.length - 1) %
+                    MARKET_FAMILIES.length,
+                )
+              }
             >
               ‹
             </button>
             <button
               className="showroom-arrow next"
               aria-label="Next market blade"
-              onClick={() => setFamilyIndex((familyIndex + 1) % MARKET_FAMILIES.length)}
+              onClick={() =>
+                setFamilyIndex((familyIndex + 1) % MARKET_FAMILIES.length)
+              }
             >
               ›
             </button>
@@ -328,6 +346,12 @@ export function Market({
               {SLOTS.map((s) => (
                 <button
                   key={s}
+                  className={
+                    (focus === "ring_first" && s === "ring") ||
+                    (focus === "disc_first" && s === "disc")
+                      ? "spotlit"
+                      : ""
+                  }
                   aria-pressed={slot === s}
                   onClick={() => {
                     setSlot(s);

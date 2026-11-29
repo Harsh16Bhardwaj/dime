@@ -1,3 +1,4 @@
+import { FOCUS, POLICIES } from "../src/domain/experiments";
 import { hashIdentity } from "../src/domain/experiments";
 import { starterInventory, MARKET_PRICES } from "../src/domain/market";
 import { familyBuild } from "../src/domain/families";
@@ -9,6 +10,9 @@ export const ROSTERS = {
   endurance: ["gyro", "needle", "monolith"],
 } as const;
 export interface Cohort {
+  focusSource?:"flagsmith"|"fallback";
+  adPolicy?:typeof POLICIES[number];
+  adSource?:"flagsmith"|"fallback";
   version: "market-v2";
   roster: keyof typeof ROSTERS;
   economy: "standard" | "premium";
@@ -72,6 +76,9 @@ export async function assignCohort(id: string, key?: string): Promise<Cohort> {
         : "fallback",
       featuredOffer:
         values.market_featured_v1 === "fort-v1" ? "fort-v1" : "strike-v1",
+      focusSource:FOCUS.includes(values.onboarding_focus_v1 as typeof FOCUS[number])?'flagsmith':'fallback',
+      adPolicy:POLICIES.includes(values.ad_policy_v1 as typeof POLICIES[number])?values.ad_policy_v1 as typeof POLICIES[number]:'none',
+      adSource:POLICIES.includes(values.ad_policy_v1 as typeof POLICIES[number])?'flagsmith':'fallback',
       focus: ["ring_first", "disc_first", "balanced"].includes(
         String(values.onboarding_focus_v1),
       )

@@ -1,0 +1,119 @@
+{
+  "at": "2026-11-28T18:36:38.095Z",
+  "traffic": "synthetic",
+  "assignments": "Real Flagsmith evaluations; alternatives replay the pinned assignment set",
+  "runs": [
+    {
+      "id": "5c4f86ce-b8c1-4cb6-9f92-219a2e4235fa",
+      "params": {
+        "seed": 42,
+        "size": 360,
+        "scenario": "neutral",
+        "mockAds": false,
+        "adFriction": false
+      },
+      "status": "complete",
+      "created": 1795890994591,
+      "totals": {
+        "agents": 360,
+        "exposed": 339,
+        "buyers": 281,
+        "spend": 160555,
+        "earned": 93090,
+        "balance": 196365,
+        "matches": 1238,
+        "attempts": 848,
+        "rejected": 114,
+        "impressions": 0,
+        "mockValueUsd": 0,
+        "mature": 181,
+        "returned": 61
+      },
+      "url": "/demo-study.json"
+    },
+    {
+      "id": "172cf443-e4ab-494e-a714-836f83a934bd",
+      "params": {
+        "seed": 42,
+        "size": 360,
+        "scenario": "spotlight",
+        "mockAds": false,
+        "adFriction": false
+      },
+      "status": "complete",
+      "created": 1795890996050,
+      "totals": {
+        "agents": 360,
+        "exposed": 339,
+        "buyers": 280,
+        "spend": 163430,
+        "earned": 93090,
+        "balance": 193490,
+        "matches": 1238,
+        "attempts": 848,
+        "rejected": 114,
+        "impressions": 0,
+        "mockValueUsd": 0,
+        "mature": 181,
+        "returned": 61
+      },
+      "url": "/demo-study-spotlight.json"
+    },
+    {
+      "id": "6deae2a8-18f9-4b02-995c-b7975d40de1f",
+      "params": {
+        "seed": 42,
+        "size": 360,
+        "scenario": "budget",
+        "mockAds": false,
+        "adFriction": false
+      },
+      "status": "complete",
+      "created": 1795890997236,
+      "totals": {
+        "agents": 360,
+        "exposed": 339,
+        "buyers": 263,
+        "spend": 127975,
+        "earned": 93090,
+        "balance": 228945,
+        "matches": 1238,
+        "attempts": 713,
+        "rejected": 88,
+        "impressions": 0,
+        "mockValueUsd": 0,
+        "mature": 181,
+        "returned": 61
+      },
+      "url": "/demo-study-budget.json"
+    },
+    {
+      "id": "0199e2da-4292-4318-b076-a30269e16275",
+      "params": {
+        "seed": 42,
+        "size": 360,
+        "scenario": "neutral",
+        "mockAds": true,
+        "adFriction": true
+      },
+      "status": "complete",
+      "created": 1795890998093,
+      "totals": {
+        "agents": 360,
+        "exposed": 339,
+        "buyers": 280,
+        "spend": 155985,
+        "earned": 89670,
+        "balance": 197515,
+        "matches": 1192,
+        "attempts": 821,
+        "rejected": 109,
+        "impressions": 253,
+        "mockValueUsd": 0.506,
+        "mature": 181,
+        "returned": 57
+      },
+      "url": "/demo-study-ads.json"
+    }
+  ]
+}
