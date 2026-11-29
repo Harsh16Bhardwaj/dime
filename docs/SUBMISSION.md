@@ -6,7 +6,7 @@ Captioned demo: https://dime-kappa.vercel.app/demo/
 
 - Game: https://dime-kappa.vercel.app/
 - Experiment demo: https://dime-kappa.vercel.app/#lab
-- Source: https://github.com/Harsh16Bhardwaj/dime (currently private; judges need access)
+- Source: https://github.com/Harsh16Bhardwaj/dime (public; anonymous access verified)
 - Native experiment: DIME synthetic shop entry, Flagsmith experiment **2056**, feature `dime_shop_entry_v1`, primary metric `dime_native_purchase` (occurrence).
 
 ## Pitch
@@ -40,7 +40,7 @@ The RESULTS/RUNS views contain four explicitly modeled scenarios: neutral, spotl
 
 Follow [the three-minute script](DEMO_SUBMISSION.md). Read [the evidence index](EVIDENCE.md). The normal game is public; the operator account is handed over privately and must never be included in source, screenshots or recordings. Real ads remain off. No real currency or paid purchase is involved.
 
-Before submitting: use the hosted demo URL above (or upload the supplied WebM if the form requires a video platform), grant judges repository access (or publish an audited repository), check the portal's required team/contact fields, and verify the site in a fresh browser. The portal form itself has not been submitted.
+Before submitting: use the hosted demo URL above (or upload the supplied WebM if the form requires a video platform), check the portal's required team/contact fields, and verify the site in a fresh browser. The portal form itself has not been submitted.
 
 ## Official references
 

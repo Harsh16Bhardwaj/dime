@@ -27,7 +27,7 @@
     "All experiment outcome data is explicitly synthetic.",
     "Provider results shown are timestamped captures; browser demo visits can change later native counts.",
     "Portal requires owner sign-in before form fields are visible; no submission performed.",
-    "Repository is private; judge access remains to be arranged.",
+    "Repository is public; anonymous repository and README access verified.",
     "Build keeps the existing large lazy-loaded physics asset warning."
   ],
   "artifacts": {

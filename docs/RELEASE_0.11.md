@@ -14,4 +14,4 @@ Video: https://dime-kappa.vercel.app/demo/
 
 Validation: 165 existing unit tests passed plus the native-evidence replay test; account/economy/friends/reward integrations passed; four-client room/team integration passed; rendered account/shop/two-player and Lab paths passed. The native browser purchase was accepted by the event-ingestion endpoint with HTTP 202. Lint, typecheck and build passed. The existing lazy physics bundle remains large; mobile GPU/network quality can affect first practice launch. Production validation is recorded separately after deployment.
 
-The portal requires owner sign-in before its fields appear. The form has not been submitted. GitHub source was private at release preparation; arrange judge access before final submission. Operator secrets are available only in the ignored local private access file.
+The portal requires owner sign-in before its fields appear. The form has not been submitted. GitHub source is public; anonymous repository and README access were verified. Operator secrets are available only in the ignored local private access file.
