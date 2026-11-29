@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-29T04:04:45.303Z",
+  "release": "0.12.0",
+  "sourceCommit": "ad5494c",
+  "deployment": "dpl_2S8Z7jsb3BQRc1RDuJZVYDrTE6xU",
+  "url": "https://dime-kappa.vercel.app",
+  "narration": {
+    "url": "https://dime-kappa.vercel.app/demo/narration.txt",
+    "status": 200,
+    "matchesSource": true
+  },
+  "browser": {
+    "passed": 1,
+    "checks": [
+      "Camera switch then Space activates power",
+      "Finite uses and heat threshold meters",
+      "No document scrolling in desktop, portrait and short landscape",
+      "Power cue and camera do not overlap",
+      "Pause explains the ability and exits to Arena"
+    ]
+  }
+}
