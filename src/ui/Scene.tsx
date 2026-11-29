@@ -299,11 +299,11 @@ function RunningBlade({
       exitAge.current = 0;
       owner.current = practice;
     }
-    const current = (practice.renderCurrent??practice.current).blades[index],
-      previous = (practice.renderPrevious??practice.previous).blades[index];
+    const current = (practice.renderCurrent ?? practice.current).blades[index],
+      previous = (practice.renderPrevious ?? practice.previous).blades[index];
     if (!current || !previous || !anchor.current || !rotor.current) return;
     anchor.current.visible = !current.forfeited;
-    const a = practice.renderAlpha??practice.alpha;
+    const a = practice.renderAlpha ?? practice.alpha;
     if (indicator.current)
       (indicator.current.material as MeshBasicMaterial).color.set(
         current.tactic === "brace"
@@ -733,7 +733,8 @@ export function Scene({
           className="camera-toggle"
           aria-label="Camera view"
           title="Camera view"
-          onClick={() => {
+          onClick={(e) => {
+            e.currentTarget.blur();
             const next =
               cameraView === "auto"
                 ? "wide"

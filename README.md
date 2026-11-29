@@ -1,8 +1,10 @@
 # DIME
 
-Play online: **https://dime-kappa.vercel.app/** · [Latest guide](docs/RELEASE_0.11.md) · [Hosting](docs/DEPLOYMENT.md) · [Demo](docs/DEMO.md) · [Validation](docs/measurements/release-0.11-public.json)
+Play online: **https://dime-kappa.vercel.app/** · [Latest guide](docs/RELEASE_0.12.md) · [Hosting](docs/DEPLOYMENT.md) · [Demo](docs/DEMO.md) · [Validation](docs/measurements/release-0.11-public.json)
 
 A full-window 3D spinning-top game with a modular workshop, eight stadiums, persistent accounts, a credit economy and server-run duels.
+
+Narration: [read the script](docs/NARRATION.txt) or open [the hosted copy](https://dime-kappa.vercel.app/demo/narration.txt).
 
 ## Toggle Wars demo
 

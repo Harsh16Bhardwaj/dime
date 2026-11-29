@@ -8,11 +8,15 @@ function Gauge({
   value,
   max = 100,
   kind = "",
+  valueText,
+  threshold,
 }: {
   label: string;
   value: number;
   max?: number;
   kind?: string;
+  valueText?: string;
+  threshold?: number;
 }) {
   const [trail, setTrail] = useState(value);
   useEffect(() => {
@@ -28,7 +32,7 @@ function Gauge({
       <div
         title={
           kind.includes("heat")
-            ? "Hits, dash, turns and powers add heat. At 100% steering is reduced; cool to 60% to unlock powers."
+            ? `Power heat limit: ${threshold??85}%. Hits, hard turns, dash and powers add heat. Release steering to cool. At 100% drive is reduced until heat falls to 60%.`
             : kind === "core"
               ? "Finite power reserve. It does not refill during a round."
               : "Integrity: lose it all and the top bursts."
@@ -37,8 +41,16 @@ function Gauge({
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={max}
-        aria-valuenow={Math.max(0, value)}
+        aria-valuenow={Math.min(max, Math.max(0, value))}
+        aria-valuetext={valueText}
       >
+        {threshold !== undefined && (
+          <b
+            className="gauge-threshold"
+            style={{ left: threshold + "%" }}
+            aria-hidden="true"
+          />
+        )}
         <em
           style={{
             width: `${Math.min(100, Math.max(0, (trail / max) * 100))}%`,
@@ -105,11 +117,29 @@ function Fighter({
             value={state?.chargeJ ?? power.coreJ}
             max={power.coreJ}
             kind="core"
+            valueText={
+              Math.max(
+                0,
+                Math.floor(
+                  ((state?.chargeJ ?? power.coreJ) + 1e-9) / power.power.costJ,
+                ),
+              ) + " full power uses remaining; core does not refill this round"
+            }
           />
           <Gauge
             label={rival ? "Rival heat" : "Player heat"}
             value={state?.strain ?? 0}
-            kind={`heat ${(state?.strain ?? 0) > 75 ? "critical" : ""}`}
+            kind={`heat ${state?.thermalLatched || state?.powerStatus === "TOO HOT" ? "critical" : ""}`}
+            threshold={Math.min(85, 100 - power.power.strain)}
+            valueText={
+              Math.round(state?.strain ?? 0) +
+              "% heat; " +
+              (state?.thermalLatched
+                ? "drive reduced; coast until 60%"
+                : state?.powerStatus === "TOO HOT"
+                  ? "power blocked; coast to cool"
+                  : (state?.heatCause ?? "release steering to cool"))
+            }
           />
         </div>
       </div>

@@ -1,3 +1,5 @@
+import { PowerReadout } from "./PowerReadout";
+import { dashAvailable, powerFeedback } from "../domain/combatFeedback";
 import { discAbility } from "../domain/discs";
 import type { ArenaId } from "../engine/arenas";
 import { physics3DDiagnostics } from "../engine/physics3d";
@@ -184,7 +186,9 @@ export function Practice({
     const down = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
       if (
-        target.closest("input,select,textarea,button,a") ||
+        target.closest("input,select,textarea,a") ||
+        (target.closest("button") &&
+          !/^(Key[WASDQ]|ShiftLeft|ShiftRight|Escape)$/.test(e.code)) ||
         !active.current ||
         active.current.paused ||
         active.current.current.result
@@ -568,6 +572,24 @@ export function Practice({
           >
             <h2>Paused</h2>
             <p>{pause === "Paused" ? "" : pause}</p>
+            <div className="pause-power">
+              <strong>{powerName}</strong>
+              <span>
+                {
+                  discAbility(session?.engine.config.builds[0] ?? build)
+                    .description
+                }
+              </span>
+              <small>
+                {
+                  powerFeedback(
+                    player,
+                    session?.engine.config.builds[0] ?? build,
+                  ).uses
+                }{" "}
+                uses left · Core does not refill this round.
+              </small>
+            </div>
             <div className="pause-guide">
               <span>
                 <b>STEER</b>WASD / joystick
@@ -584,6 +606,7 @@ export function Practice({
             </div>
             <button
               className="button primary"
+              aria-label="Resume match"
               onClick={() => {
                 clear();
                 session?.setPaused(false);
@@ -591,7 +614,7 @@ export function Practice({
                 (document.activeElement as HTMLElement | null)?.blur();
               }}
             >
-              Resume match
+              RESUME
             </button>
             <button className="pause-exit" onClick={onExit}>
               ARENA
@@ -601,9 +624,11 @@ export function Practice({
         {result && (
           <div className="practice-overlay result-overlay" role="status">
             <p className="eyebrow">
-              {mode === "career" && !session?.replay
-                ? "BATTLE COMPLETE / LOCAL REWARD"
-                : "PRACTICE OR REPLAY / NO REWARDS"}
+              {session?.replay
+                ? "REPLAY"
+                : mode === "career"
+                  ? "BATTLE"
+                  : "PRACTICE"}
             </p>
             <h2>
               {result.winnerId === "player"
@@ -613,8 +638,8 @@ export function Practice({
                   : "DRAW"}
             </h2>
             <p>
-              {result.reason} · {(result.tick / 60).toFixed(1)} seconds · Seed{" "}
-              {session?.engine.config.seed}
+              {result.reason.replaceAll("-", " ").toUpperCase()} ·{" "}
+              {(result.tick / 60).toFixed(1)}s
             </p>
             <div>
               <button className="button primary" onClick={() => launch()}>
@@ -708,6 +733,19 @@ export function Practice({
             Tap Space to activate your core power.
           </p>
         </div>
+        <PowerReadout
+          blocked={
+            result
+              ? "ROUND OVER"
+              : pause
+                ? "PAUSED"
+                : session?.replay
+                  ? "REPLAY"
+                  : undefined
+          }
+          state={player}
+          build={session?.engine.config.builds[0] ?? build}
+        />
         <button
           className={`discharge-button ${(player?.dischargeReady ?? 0) >= 0.999 && (player?.chargeJ ?? 0) > 0 && !player?.limiter ? "charged" : ""}`}
           style={
@@ -716,6 +754,9 @@ export function Practice({
             } as React.CSSProperties
           }
           aria-label="Activate power"
+          title={
+            discAbility(session?.engine.config.builds[0] ?? build).description
+          }
           disabled={
             !session ||
             !!pause ||
@@ -758,7 +799,12 @@ export function Practice({
         >
           <span className="power-symbol">◈</span>
           <b>{powerName}</b>
-          <small>{player?.powerStatus ?? "WAIT"}</small>
+          <small>
+            {
+              powerFeedback(player, session?.engine.config.builds[0] ?? build)
+                .status
+            }
+          </small>
           <kbd>SPACE</kbd>
         </button>
         <div className="tactic-controls">
@@ -770,9 +816,7 @@ export function Practice({
               !!pause ||
               !!result ||
               !!session.replay ||
-              (player?.dashReady ?? 1) < 1 ||
-              (player?.strain ?? 0) >= 80 ||
-              player?.pose?.grounded === false
+              !dashAvailable(player)
             }
             onClick={(e) => {
               pendingDash.current = true;
@@ -784,7 +828,13 @@ export function Practice({
           <button
             aria-label="Brace"
             aria-pressed={bracePointer || player?.tactic === "brace"}
-            disabled={!session || !!pause || !!result || !!session.replay}
+            disabled={
+              !session ||
+              !!pause ||
+              !!result ||
+              !!session.replay ||
+              !player?.active
+            }
             onPointerDown={(e) => {
               braceRef.current = true;
               setBracePointer(true);

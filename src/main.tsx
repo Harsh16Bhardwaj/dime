@@ -14,3 +14,4 @@ import "./interface.css";
 import "./bold.css";
 
 import "./ui/styles.css";
+import "./ui/refinements.css";

@@ -1,0 +1,46 @@
+DIME — NARRATION
+Approx. 2 minutes 15 seconds at a confident, conversational pace.
+Read DIME as “dime”. Read Flagsmith as “flag-smith”.
+
+Build a monster. Drop it into an arena. Find out if your genius survives the first collision.
+
+This is DIME.
+
+A three-dimensional spinning-top battler where your build changes the fight. Go heavy. Go aggressive. Build for endurance. Mix your components and see what survives.
+
+Then launch.
+
+Steer into a hit. Brace for the counter. Time your core power. Push too hard and heat starts costing you control. Every clash creates another decision: attack again, or give your top room to recover?
+
+And every battle feeds the next build.
+
+That brought us to a surprisingly important question: what should a new player see when they open the market?
+
+A complete blade for seven hundred credits? Or a useful component combo for three hundred and ten?
+
+We built both experiences, then put the choice behind a native Flagsmith experiment.
+
+Flagsmith assigns the variant. The shop records the exposure. A successful purchase triggers the conversion event. The warehouse connects the dots, and our Lab makes the evidence visible.
+
+For this demo, we ran three hundred and sixty synthetic visits with independently generated spending limits.
+
+The affordable combo converted more often under that model. Exactly what you would expect when more budgets can cover the price.
+
+That tells us the experiment pipeline works. Real player preference still needs real players.
+
+So the dashboard keeps the assumptions in view. You can inspect the results, compare sensitivity models, try the actual shop with an isolated wallet, and download the evidence.
+
+Behind the scenes, operator controls verify flag changes and keep an audit trail. Accounts, equipment and credits persist. Multiplayer fights are resolved by the server.
+
+The next step is a real-player pilot: fixed economics, clear success metrics, and decisions we can explain.
+
+DIME.
+
+Build. Battle. Learn. Come back sharper.
+
+DELIVERY NOTES
+- Give the opening three short beats. Pause after “This is DIME.”
+- Keep the fight section energetic; slow down slightly for the experiment.
+- Say “synthetic visits” clearly. Do not replace it with “players”.
+- Let the final four lines breathe. Avoid reading the dashboard percentages as a victory claim.
+- The current captioned video is about 2:09. Trim the sentence beginning “Behind the scenes” if you want a quicker take, or hold the final screen for the last line.

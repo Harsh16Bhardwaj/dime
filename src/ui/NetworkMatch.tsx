@@ -1,3 +1,5 @@
+import { PowerReadout } from "./PowerReadout";
+import { dashAvailable } from "../domain/combatFeedback";
 import { discAbility } from "../domain/discs";
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { OnlineClient } from "../services/online";
@@ -188,16 +190,14 @@ export function NetworkMatch({
         >
           <span>WASD</span>
         </div>
-        <div className="network-power-info">
-          <strong>{discAbility(session.engine.config.builds[0]).name}</strong>
-          <span>
-            {discAbility(session.engine.config.builds[0]).description}
-          </span>
-          {player.powerPhase === "armed" && <b>TAKE A HIT</b>}
-        </div>
+        <PowerReadout
+          blocked={result ? "ROUND OVER" : undefined}
+          state={player}
+          build={session.engine.config.builds[0]}
+        />
         <div className="network-actions">
           <button
-            disabled={!!result || (player.dashReady ?? 1) < 1}
+            disabled={!!result || !dashAvailable(player)}
             onClick={(e) => {
               dash.current = true;
               e.currentTarget.blur();
@@ -207,7 +207,7 @@ export function NetworkMatch({
           </button>
           <button
             aria-pressed={player.tactic === "brace"}
-            disabled={!!result}
+            disabled={!!result || !player.active}
             onPointerDown={(e) => {
               e.preventDefault();
               brace.current = true;

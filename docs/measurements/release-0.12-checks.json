@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-29T04:02:51.868Z",
+  "release": "0.12.0",
+  "tests": {
+    "focusedUnit": {
+      "files": 2,
+      "passed": 4
+    },
+    "browser": [
+      "Power activation immediately after camera switching; finite core feedback; threshold markers; pause and exit; portrait and landscape bounds",
+      "Account, garage save, market purchase, friends and two-player arena; both players activate power"
+    ]
+  },
+  "checks": [
+    "Typecheck/build passed",
+    "Lint passed",
+    "398 source files scanned: no literal management key, database URI or private operator password"
+  ],
+  "notes": [
+    "One development browser run timed out while UI modules were being edited; the completed rerun against settled source passed in 1.1 minutes.",
+    "Physics and authoritative economy rules are unchanged; this release improves controls, feedback and presentation.",
+    "Submission remains owner-managed."
+  ]
+}
